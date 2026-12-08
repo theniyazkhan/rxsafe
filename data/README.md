@@ -185,3 +185,21 @@ data/interim/*
 !**/.gitkeep
 
 ```
+---
+
+## 7. Full Bangladeshi product catalogue (in use from 2026-12-08)
+
+- Source: https://github.com/WSAyan/medicinedb (MIT licence), an SQLite export of
+  the medex.com.bd brand listing (about 4 years old at download).
+- Downloaded: 2026-12-08 (git clone). Stored at `data/external/medicinedb_2026-12-08/`.
+- 17,589 brand rows, 1,435 generics, therapeutic and system classes.
+- Processed by `python -m src.build_catalogue` into `data/processed/catalogue_bd.csv`
+  (17,540 rows, 11,999 unique brands). Generic strings are split into components
+  and mapped to DDInter names (salt stripping, BAN->USAN synonyms) by
+  `src/generic_names.py`. Coverage stats: `results/tables/catalogue_stats.json`.
+- Replace with the 2024 Mendeley dataset (#4) when available; rerun the build.
+
+## 8. Simulated prescriptions
+
+- `data/processed/prescriptions.csv`, `data/processed/rx_drugs.csv` are generated
+  by `python -m src.make_rx --seed 42`. They are simulated, not real records.

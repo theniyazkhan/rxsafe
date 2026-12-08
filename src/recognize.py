@@ -1,0 +1,251 @@
+"""Stage R: medicine-name recognition with a vision-language model (Gemini).
+
+Runs on YOUR laptop (needs internet + a free Gemini API key from
+https://aistudio.google.com/apikey). Set it once per terminal:
+    Windows PowerShell:  $env:GEMINI_API_KEY = "your-key"
+    bash:                export GEMINI_API_KEY=your-key
+Install:  pip install google-genai pillow
+
+Commands
+--------
+1. Crop medicine-name boxes from the 200-page dataset (YOLO labels):
+   python -m src.recognize crop --images data/raw/prescriptions_200/images \
+          --labels data/raw/prescriptions_200/labels
+
+2. Read the crops with Gemini (resumable: re-run to continue after rate limits):
+   python -m src.recognize run --index data/interim/crops_index.csv \
+          --out results/recognition/gemini_pages.csv
+
+3. Read RxHandBD test crops (these have gold labels, so CER is measurable):
+   python -m src.recognize rxhandbd --dir data/raw/rxhandbd --split test --limit 1115
+
+4. Score predictions against gold and save the confusion model used by inject.py:
+   python -m src.recognize score --pred results/recognition/gemini_rxhandbd.csv
+
+5. Make the hand-correction sheet for the 200 pages (gold transcription):
+   python -m src.recognize goldsheet --pred results/recognition/gemini_pages.csv
+   -> data/processed/rx_drugs_real_TODO.csv. Fill `gold_brand` by looking at each
+   crop yourself (do not just accept Gemini's reading), then save as
+   data/processed/rx_drugs_real.csv.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import time
+
+import pandas as pd
+
+DEFAULT_MODEL = os.environ.get("RXSAFE_VLM_MODEL", "gemini-2.5-flash")
+
+
+# ----------------------------------------------------------------------------
+# Cropping
+# ----------------------------------------------------------------------------
+
+def crop_boxes(images_dir: str, labels_dir: str, out_dir: str = "data/interim/crops",
+               pad: float = 0.01) -> pd.DataFrame:
+    """Cut every YOLO box into its own PNG, ordered top-to-bottom per page."""
+    from PIL import Image
+
+    os.makedirs(out_dir, exist_ok=True)
+    rows = []
+    for lab in sorted(glob.glob(os.path.join(labels_dir, "*.txt")),
+                      key=lambda p: (len(p), p)):
+        stem = os.path.splitext(os.path.basename(lab))[0]
+        if stem == "classes":
+            continue
+        imgs = [p for p in glob.glob(os.path.join(images_dir, stem + ".*"))]
+        if not imgs:
+            continue
+        im = Image.open(imgs[0]).convert("RGB")
+        W, H = im.size
+        boxes = []
+        with open(lab, encoding="utf-8") as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) != 5:
+                    continue
+                _, cx, cy, w, h = map(float, parts)
+                boxes.append((cy, cx, w, h))
+        for pos, (cy, cx, w, h) in enumerate(sorted(boxes), start=1):
+            x0 = max(0, int((cx - w / 2 - pad) * W))
+            x1 = min(W, int((cx + w / 2 + pad) * W))
+            y0 = max(0, int((cy - h / 2 - pad) * H))
+            y1 = min(H, int((cy + h / 2 + pad) * H))
+            path = os.path.join(out_dir, f"rx{int(stem):03d}_{pos:02d}.png")
+            im.crop((x0, y0, x1, y1)).save(path)
+            rows.append({"rx_id": f"R_{int(stem):03d}", "position": pos,
+                         "crop_path": path.replace("\\", "/")})
+    df = pd.DataFrame(rows)
+    df.to_csv("data/interim/crops_index.csv", index=False)
+    print(f"{len(df)} crops from {df.rx_id.nunique() if len(df) else 0} pages")
+    return df
+
+
+# ----------------------------------------------------------------------------
+# Gemini wrapper
+# ----------------------------------------------------------------------------
+
+class GeminiRecognizer:
+    """recognize(image_path) -> string, via the google-genai SDK."""
+
+    def __init__(self, model: str = DEFAULT_MODEL,
+                 prompt_file: str = "prompts/vlm_crop.txt") -> None:
+        from google import genai  # pip install google-genai
+
+        key = os.environ.get("GEMINI_API_KEY")
+        if not key:
+            raise RuntimeError("Set GEMINI_API_KEY first (see module docstring).")
+        self.client = genai.Client(api_key=key)
+        self.model = model
+        with open(prompt_file, encoding="utf-8") as f:
+            self.prompt = f.read()
+
+    def recognize(self, image_path: str, retries: int = 5) -> str:
+        from PIL import Image
+
+        img = Image.open(image_path)
+        delay = 4.0
+        for attempt in range(retries):
+            try:
+                resp = self.client.models.generate_content(
+                    model=self.model, contents=[img, self.prompt])
+                return (resp.text or "").strip().splitlines()[0].strip(" \"'`")
+            except Exception as e:  # rate limit / transient
+                if attempt == retries - 1:
+                    raise
+                print(f"  retry {attempt + 1} after error: {str(e)[:80]}")
+                time.sleep(delay)
+                delay *= 2
+        return ""
+
+
+def run_batch(index_csv: str, out_csv: str, path_col: str = "crop_path",
+              model: str = DEFAULT_MODEL, sleep: float = 4.5) -> None:
+    """Resumable batch run. Free tier: ~10-15 requests/min, hence the sleep."""
+    idx = pd.read_csv(index_csv)
+    done = set()
+    if os.path.exists(out_csv):
+        done = set(pd.read_csv(out_csv)[path_col])
+    os.makedirs(os.path.dirname(out_csv) or ".", exist_ok=True)
+    rec = GeminiRecognizer(model=model)
+    todo = idx[~idx[path_col].isin(done)]
+    print(f"{len(done)} done, {len(todo)} to go with {model}")
+    for i, row in enumerate(todo.itertuples(), start=1):
+        text = rec.recognize(getattr(row, path_col))
+        out = {**row._asdict(), "vlm_text": text, "model": model}
+        out.pop("Index", None)
+        pd.DataFrame([out]).to_csv(out_csv, mode="a", index=False,
+                                   header=not os.path.exists(out_csv))
+        if i % 25 == 0:
+            print(f"  {i}/{len(todo)}")
+        time.sleep(sleep)
+
+
+def rxhandbd_index(root: str, split: str = "test", limit: int | None = None
+                   ) -> str:
+    """Build an index CSV (crop_path, gold) for RxHandBD whatever its column names."""
+    lab = glob.glob(os.path.join(root, "**", f"{split}_labels.csv"), recursive=True)
+    if not lab:
+        raise FileNotFoundError(f"{split}_labels.csv not found under {root}")
+    df = pd.read_csv(lab[0])
+    cols = {c.lower(): c for c in df.columns}
+    fcol = next(cols[c] for c in cols if c in ("filename", "file", "image", "image_name", "img", "path"))
+    tcol = next(cols[c] for c in cols if c in ("label", "text", "word", "transcription", "name"))
+    base = os.path.dirname(lab[0])
+    def find(fn):
+        for cand in (os.path.join(base, fn), os.path.join(base, split, fn),
+                     os.path.join(root, split, fn)):
+            if os.path.exists(cand):
+                return cand.replace("\\", "/")
+        hits = glob.glob(os.path.join(root, "**", os.path.basename(fn)), recursive=True)
+        return hits[0].replace("\\", "/") if hits else None
+    df["crop_path"] = df[fcol].astype(str).map(find)
+    df["gold"] = df[tcol].astype(str)
+    df = df.dropna(subset=["crop_path"])[["crop_path", "gold"]]
+    if limit:
+        df = df.sample(n=min(limit, len(df)), random_state=42).sort_index()
+    out = f"data/interim/rxhandbd_{split}_index.csv"
+    df.to_csv(out, index=False)
+    print(f"{len(df)} RxHandBD {split} crops indexed -> {out}")
+    return out
+
+
+# ----------------------------------------------------------------------------
+# Scoring
+# ----------------------------------------------------------------------------
+
+def score(pred_csv: str, gold_col: str = "gold", pred_col: str = "vlm_text",
+          out_json: str = "results/recognition/confusion_gemini.json") -> dict:
+    from src.catalogue import clean_name
+    from src.inject import ConfusionModel, cer, corpus_cer
+
+    df = pd.read_csv(pred_csv, keep_default_na=False)
+    pairs = [(clean_name(g), clean_name(p)) for g, p in zip(df[gold_col], df[pred_col])]
+    pairs = [(g, p) for g, p in pairs if g]
+    model = ConfusionModel.from_pairs(pairs)
+    res = {
+        "n": len(pairs),
+        "corpus_cer": corpus_cer(pairs),
+        "mean_word_cer": sum(cer(g, p) for g, p in pairs) / len(pairs),
+        "word_accuracy": sum(g == p for g, p in pairs) / len(pairs),
+        "op_weights": model.op_weights,
+    }
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
+    with open(out_json, "w") as f:
+        json.dump({**res, "sub_table": model.sub_table}, f, indent=1)
+    print(json.dumps(res, indent=2))
+    return res
+
+
+def goldsheet(pred_csv: str, out_csv: str = "data/processed/rx_drugs_real_TODO.csv") -> None:
+    df = pd.read_csv(pred_csv, keep_default_na=False)
+    df["gold_brand"] = ""
+    df["notes"] = ""
+    df[["rx_id", "position", "crop_path", "vlm_text", "gold_brand", "notes"]].to_csv(
+        out_csv, index=False)
+    print(f"Fill gold_brand in {out_csv}, then save as data/processed/rx_drugs_real.csv")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("crop")
+    c.add_argument("--images", default="data/raw/prescriptions_200/images")
+    c.add_argument("--labels", default="data/raw/prescriptions_200/labels")
+    r = sub.add_parser("run")
+    r.add_argument("--index", default="data/interim/crops_index.csv")
+    r.add_argument("--out", default="results/recognition/gemini_pages.csv")
+    r.add_argument("--model", default=DEFAULT_MODEL)
+    r.add_argument("--sleep", type=float, default=4.5)
+    h = sub.add_parser("rxhandbd")
+    h.add_argument("--dir", default="data/raw/rxhandbd")
+    h.add_argument("--split", default="test")
+    h.add_argument("--limit", type=int, default=None)
+    h.add_argument("--model", default=DEFAULT_MODEL)
+    h.add_argument("--sleep", type=float, default=4.5)
+    s = sub.add_parser("score")
+    s.add_argument("--pred", default="results/recognition/gemini_rxhandbd.csv")
+    g = sub.add_parser("goldsheet")
+    g.add_argument("--pred", default="results/recognition/gemini_pages.csv")
+    a = ap.parse_args()
+    if a.cmd == "crop":
+        crop_boxes(a.images, a.labels)
+    elif a.cmd == "run":
+        run_batch(a.index, a.out, model=a.model, sleep=a.sleep)
+    elif a.cmd == "rxhandbd":
+        idx = rxhandbd_index(a.dir, a.split, a.limit)
+        run_batch(idx, "results/recognition/gemini_rxhandbd.csv", model=a.model,
+                  sleep=a.sleep)
+    elif a.cmd == "score":
+        score(a.pred)
+    elif a.cmd == "goldsheet":
+        goldsheet(a.pred)
+
+
+if __name__ == "__main__":
+    main()

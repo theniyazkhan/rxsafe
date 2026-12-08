@@ -1,0 +1,8 @@
+This is a de-identified handwritten Bangladeshi medical prescription.
+List every medicine prescribed after the Rx symbol, in the order written, top to bottom.
+For each medicine give the name exactly as written (letter by letter, do not correct it to a
+known drug), the dosage form abbreviation if present, and the strength if present.
+Ignore diagnoses, investigations, advice and Bangla instructions.
+
+Answer with JSON only, in this shape:
+[{"position": 1, "form": "Tab.", "name": "Methotrex", "strength": "15 mg"}, ...]

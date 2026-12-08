@@ -57,3 +57,18 @@
 2. **Implement `src/inject.py`:** Seeded character-level error injection (insertions, deletions, substitutions, transpositions) calibrated to target CER 0–20%.
 3. **Implement CER propagation experiment in `src/experiment.py` and integration tests in `tests/test_pipeline.py`:** Run repeated seeded evaluations, compute bootstrap CIs, perform error decomposition, and export reproducible CSV/JSON tables and figures under `results/tables/` and `results/figures/`.
 4. **GitHub remote synchronization:** Resolve environment SSL/network access (`schannel: SEC_E_UNTRUSTED_ROOT` encountered during `git fetch`/`ls-remote`) if pushing from a local terminal outside the sandbox.
+
+## 2026-12-08 (afternoon, with Claude)
+
+- Planned: get the propagation curve, decomposition and control done today.
+- Did: full BD catalogue from medicinedb (11,999 brands) with DDInter name
+  mapping (`src/build_catalogue.py`, `src/generic_names.py`); `src/inject.py`
+  (seeded visual/uniform/estimated confusion); rx-scoped `src/metrics.py` with
+  SWR + bootstrap; simulated Rx (`src/make_rx.py`); experiment engine
+  (`src/propagation.py`) and CLI modes; figures/tables (`src/figures.py`);
+  Gemini Stage R (`src/recognize.py`). 31 tests pass. Results: `results/RESULTS.md`.
+- Pre-registration note (written after the first pass, so not a true
+  pre-registration): expected a knee in the curve; observed a near-linear decline.
+- Blocked by: real Stage R numbers need Gemini runs on my laptop; 2024 catalogue.
+- Tomorrow: Gemini on RxHandBD test set -> measured CER + confusion model ->
+  rerun propagation with `results/recognition/confusion_gemini.json`; start Ch. 4-5.

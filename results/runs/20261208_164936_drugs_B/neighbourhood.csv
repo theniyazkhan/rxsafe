@@ -1,0 +1,301 @@
+gold_brand,name_len,in_catalogue,neighbours_d1,neighbours_d2
+Acetor,6,True,2,19
+Aggra,5,True,0,10
+Alaron,6,True,0,29
+Alba,4,True,1,21
+Albazol DS,10,True,0,0
+Alfa E,6,True,0,0
+Alopin,6,True,2,52
+Alsium,6,True,0,7
+Amdopril 10/20,14,True,0,2
+Ametil,6,True,3,26
+Amzith,6,True,0,11
+Ancor Plus 5,12,True,0,1
+Angitan,7,True,1,7
+Angyr,5,True,0,3
+Apcard,6,True,1,12
+Aptrim,6,True,1,17
+Arbit,5,True,1,12
+Aristofol Fe,12,True,0,0
+Arlin,5,True,2,45
+Arofil 400 SR,13,True,2,2
+Arpolax,7,True,1,3
+Arthrofen 75/200,16,True,0,1
+Asiclin,7,True,0,4
+Asilee,6,True,0,3
+Asmaloc SR,10,True,0,1
+Asurel,6,True,0,10
+Atasin,6,True,0,15
+Ateval,6,True,0,2
+Avocard,7,True,0,10
+Avotil,6,True,0,19
+Azo,3,True,4,64
+Bactin,6,True,1,24
+Betabis,7,True,0,5
+Betacor 2.5,11,True,0,1
+Betasef DS,10,True,0,0
+Beuflox 125,11,True,0,0
+Bredicon,8,True,0,4
+Broad,5,True,0,5
+Bronil-S,8,True,0,1
+Cabolin,7,True,2,9
+Calcitate,9,True,1,2
+Calcium DS,10,True,1,4
+Calium-500,10,True,1,1
+Camlosart 5/20,14,True,2,2
+Capcee TR,9,True,0,0
+Captabine,9,True,0,0
+Cardil,6,True,3,15
+Cardizem SR,11,True,0,0
+Cardobis Plus,13,True,0,1
+Cavazide 75/12.5,16,True,0,1
+Cefad,5,True,1,18
+Cefasia DS,10,True,0,0
+Cefaten,7,True,0,3
+Cefixim,7,True,1,11
+Cefticlor,9,True,0,0
+Centrim DS,10,True,0,3
+Cephalexine,11,True,1,1
+Cetal Plus,10,True,1,3
+Cetril,6,True,5,27
+Cipro,5,True,5,35
+Clarex,6,True,2,22
+Clont,5,True,1,15
+Clopigel,8,True,1,5
+Conaz,5,True,1,19
+Cosat DS,8,True,0,0
+Cotrim DS,9,True,0,8
+Cubimox,7,True,0,1
+Deprofen,8,True,0,5
+Deslor,6,True,0,17
+Destadin,8,True,1,4
+Dexodel,7,True,1,3
+Dexpoten,8,True,1,2
+Diaformin,9,True,0,0
+Dialon,6,True,2,20
+Diapizi,7,True,0,0
+Diclopain,9,True,0,1
+Diclora,7,True,0,7
+Dilgard,7,True,0,2
+Diproxen CR,11,True,0,0
+Ditrim,6,True,3,18
+Dormitol,8,True,0,1
+Doxyzen,7,True,0,5
+Droxigel S,10,True,0,0
+Duo-5,5,True,0,0
+E V V,5,True,0,0
+E-200,5,True,1,3
+Elo,3,True,9,70
+Elygyl,6,True,0,3
+Emodol,6,True,0,10
+Eprox Plus,10,True,0,0
+Epson,5,True,1,21
+Eromycin,8,True,1,7
+Erythro,7,True,1,4
+Esolok-,6,True,0,8
+Esonix 40 tablet,16,True,1,1
+Esoz,4,True,1,32
+Euro,4,True,1,35
+Exor 40,7,True,1,1
+Famiclav,8,True,0,0
+Fast,4,True,0,15
+Fastact,7,True,0,2
+Febus,5,True,1,6
+Fenatrol,8,True,0,6
+Fixocard 5/50,13,True,0,1
+Flagyl,6,True,0,6
+Folin SR,8,True,0,2
+G Diazepam,10,True,0,1
+G Hyoscine,10,True,0,0
+G Morphine SR,13,True,0,0
+G-Atorvastatin,14,True,0,0
+Gatpro,6,True,1,9
+Gevit,5,True,3,24
+Glimerol,8,True,0,3
+Glovocef,8,True,0,1
+Glutec,6,True,1,5
+Griseofulvin FP,15,True,0,0
+H Ben,5,True,2,13
+HI-Trol,7,True,0,4
+Helben,6,True,0,6
+Hemosaf,7,True,0,3
+Hepa plus,9,True,0,5
+Hi Clox,7,True,0,7
+Hi-Fenac,8,True,1,7
+Histaphen,9,True,0,0
+Hitagen,7,True,0,3
+Ibf,3,True,0,18
+Ilodon,6,True,0,11
+Immense,7,True,0,0
+Incrit M,8,True,0,1
+Indicontin,10,True,0,1
+Indomethacin,12,True,0,0
+Indotetra,9,True,0,0
+Informet,8,True,0,2
+Infud,5,True,0,2
+Inopil PLUS 2/625,17,True,0,0
+Intracef,8,True,0,3
+Intracef DS,11,True,0,1
+J Zinc,6,True,2,4
+Jamoxil,7,True,2,9
+Janvia,6,True,0,2
+Jasotrim,8,True,1,1
+Kerolac,7,True,0,24
+Kitorex,7,True,0,3
+Lanozole,8,True,0,4
+Lansec,6,True,1,7
+Lansozol,8,True,0,3
+Lee 500,7,True,0,0
+Leozinc,7,True,0,4
+Lequin,6,True,2,9
+Lescol XL,9,True,0,0
+Letrol,6,True,2,23
+Levamisole M,12,True,0,0
+Levocos,7,True,0,8
+Levodon,7,True,1,11
+Levorex,7,True,1,14
+Lipigent Plus,13,True,0,0
+Losa,4,True,5,48
+Losart,6,True,2,18
+Lotas,5,True,0,20
+M-Card,6,True,3,11
+Maxcal,6,True,1,10
+Maxiflox,8,True,1,6
+Maxolax,7,True,1,4
+Maxpro,6,True,0,12
+Mecol,5,True,2,47
+Mecozol,7,True,1,10
+Mecpy,5,True,0,3
+Medifen,7,True,1,14
+Megadox,7,True,0,3
+Megalrat Plus,13,True,0,1
+Melizin,7,True,0,10
+Methotrax,9,True,0,2
+Minipril,8,True,0,2
+Misofen 75/200,14,True,0,0
+Moneka,6,True,0,6
+Monocard,8,True,0,6
+Moxacil,7,True,1,9
+Mudiral,7,True,0,0
+Napren,6,True,1,12
+Nelvir,6,True,0,3
+Neoflox,7,True,4,20
+Neofloxin,9,True,0,3
+Nexcap DR,9,True,0,0
+Nexcital,8,True,0,1
+Niagra,6,True,0,5
+Nidipine SR,11,True,0,0
+Nimocal,7,True,0,3
+Nispore 50mg/5ml,16,True,0,0
+Nitrocap,8,True,0,3
+Novagra,7,True,0,1
+Ocimax,6,True,0,8
+Oditen,6,True,0,10
+Ogli,4,True,0,5
+Olanap 10,9,True,0,1
+Olmezest H 20,13,True,0,0
+Omegut,6,True,0,6
+Omicum,6,True,0,4
+Omitin,6,True,0,21
+Onbrez Breezhaler 150mg,23,True,0,1
+Onstar ODT,10,True,0,0
+Opmax,5,True,0,14
+Orbapin,7,True,0,2
+Orgy,4,True,0,14
+Osartil 25,10,True,0,1
+Osecton,7,True,0,5
+Ossi 500,8,True,0,1
+Oxapro,6,True,0,6
+Palnox,6,True,0,12
+Paloron,7,True,0,8
+Pamel,5,True,0,13
+Panoral,7,True,0,5
+Pantobex,8,True,0,4
+Parotin,7,True,0,15
+Peocal 500,10,True,1,5
+Pep-2,5,True,0,8
+Perilac,7,True,0,8
+Perkinil,8,True,0,1
+Phyton,6,True,0,1
+Pink-Bismol,11,True,0,0
+Pivalo,6,True,0,2
+Plavix,6,True,1,10
+Pregaben,8,True,0,5
+Prelica,7,True,0,5
+Preloc,6,True,0,12
+Pricard,7,True,1,6
+Promargan,9,True,0,0
+Prosma,6,True,0,9
+Protobit,8,True,0,3
+Purinethol,10,True,1,1
+Purisal,7,True,0,2
+Pyredol,7,True,1,5
+Pyrica,6,True,1,6
+Pza Ciba,8,True,0,0
+Qnol,4,True,2,19
+Rabepes,7,True,0,1
+Rabium,6,True,0,8
+Raciprox,8,True,0,4
+Ranit,5,True,4,29
+Rapine,6,True,0,6
+Rasilez HCT 150/12.5,20,True,0,0
+Ratinol FORTE,13,True,0,0
+Relafin,7,True,0,14
+Remacin,7,True,3,30
+Renosart Plus,13,True,0,0
+Reovan A 160/5,14,True,0,1
+Reovan A 80/5,13,True,0,1
+Repanid,7,True,0,7
+Repopain,8,True,0,4
+Ricofast,8,True,1,1
+Rifagut,7,True,0,0
+Ritch Plus,10,True,0,0
+Rocal 500,9,True,0,13
+Rofurox,7,True,0,1
+Rosicard,8,True,0,3
+Rosuva,6,True,0,4
+Rotamin DS 4,12,True,1,1
+Rovacap,7,True,0,1
+Rovantin,8,True,0,3
+Roxicef DS,10,True,0,0
+Salmolin,8,True,0,6
+Scabo,5,True,0,4
+Seemaxyl,8,True,1,1
+Sergel,6,True,0,6
+Seroquet-100,12,True,0,0
+Setic,5,True,1,13
+Sitrim,6,True,3,19
+Sk Cef,6,True,0,6
+Sofenib,7,True,0,0
+Spasmozen,9,True,0,1
+Supracef,8,True,0,6
+Sytrim,6,True,1,14
+Temfin,6,True,1,15
+Teolex,6,True,0,15
+Terbifin,8,True,0,2
+Tetracyn,8,True,0,7
+Theonate,8,True,0,1
+Ticoflex,8,True,0,5
+Tramavir,8,True,0,0
+Trufen,6,True,1,10
+Tumy 250,8,True,0,0
+Urobak,6,True,0,5
+Urocare,7,True,3,11
+Urocure,7,True,1,4
+Urosin SR,9,True,0,0
+Vastin,6,True,4,23
+Veniz XR,8,True,0,0
+Vertigan,8,True,0,3
+Viev,4,True,0,9
+Vircet,6,True,1,9
+Voltid,6,True,0,4
+Xerova,6,True,0,7
+Xinc,4,True,0,19
+Xpro,4,True,0,25
+Zantac,6,True,2,7
+Zedoxim,7,True,0,5
+Zeptol CR,9,True,0,0
+Zincoral,8,True,0,3
+Zinsul,6,True,1,4
+Zolen,5,True,2,30
+Zym,3,True,0,29

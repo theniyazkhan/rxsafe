@@ -1,0 +1,9 @@
+run_id,date,script,git_commit,seed,config_file,output_folder,one_line_result
+20261208_164420_propagation_A,2026-12-08,src.experiment --mode propagation --pool A,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164420_propagation_A,SWR cer0=0.506 cer0.05=0.404
+20261208_164633_decomposition_A,2026-12-08,src.experiment --mode decomposition --pool A,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164633_decomposition_A,"(0.02, 'gold', 'gold'):1.000; (0.02, 'gold', 'live'):0.506; (0.02, 'live', 'gold'):0.774; (0.02, 'live', 'live'):0.470; (0.05, 'gold', 'gold'):1.000; (0.05, 'gold', 'live'):0.506; (0.05, 'live', 'gold"
+20261208_164420_propagation_B,2026-12-08,src.experiment --mode propagation --pool B,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164420_propagation_B,SWR cer0=1.000 cer0.05=0.843
+20261208_164723_decomposition_B,2026-12-08,src.experiment --mode decomposition --pool B,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164723_decomposition_B,"(0.02, 'gold', 'gold'):1.000; (0.02, 'gold', 'live'):1.000; (0.02, 'live', 'gold'):0.767; (0.02, 'live', 'live'):0.946; (0.05, 'gold', 'gold'):1.000; (0.05, 'gold', 'live'):1.000; (0.05, 'live', 'gold"
+20261208_164658_control_A,2026-12-08,src.experiment --mode control --pool A,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164658_control_A,min SWR medicine=0.112 other=0.506
+20261208_164817_drugs_A,2026-12-08,src.experiment --mode drugs --pool A,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164817_drugs_A,drug outcomes n=49940
+20261208_164759_control_B,2026-12-08,src.experiment --mode control --pool B,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164759_control_B,min SWR medicine=0.275 other=1.000
+20261208_164936_drugs_B,2026-12-08,src.experiment --mode drugs --pool B,8cefd1c-dirty,42,config.yaml,results/runs/20261208_164936_drugs_B,drug outcomes n=52180

@@ -125,6 +125,11 @@ def get_model(name: str) -> ConfusionModel:
         return ConfusionModel.uniform()
     if name == "visual":
         return ConfusionModel.visual()
+    if name.endswith(".json"):  # measured model saved by `src.recognize score`
+        import json
+        with open(name, encoding="utf-8") as f:
+            d = json.load(f)
+        return ConfusionModel(d["sub_table"], d["op_weights"], "estimated")
     raise ValueError(f"unknown confusion model '{name}'")
 
 

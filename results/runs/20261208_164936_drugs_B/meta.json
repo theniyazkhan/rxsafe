@@ -1,0 +1,57 @@
+{
+  "mode": "drugs",
+  "pool": "B",
+  "seed": 42,
+  "reps": 10,
+  "config": {
+    "paths": {
+      "catalogue": "data/processed/gold_brands.csv",
+      "catalogue_external": "data/external/catalogue_2026-09-25/medicine.csv",
+      "catalogue_sample": "data/raw/medicine_sample_7rows.csv",
+      "ddinter": "data/processed/ddinter_cleaned.csv",
+      "gold_brands": "data/processed/gold_brands.csv",
+      "catalogue_bd": "data/processed/catalogue_bd.csv",
+      "rx_drugs": "data/processed/rx_drugs.csv",
+      "prescriptions": "data/processed/prescriptions.csv"
+    },
+    "normalize": {
+      "threshold": 0.85
+    },
+    "screen": {
+      "polypharmacy_threshold": 5,
+      "count_unknown_severity_as_alert": true,
+      "include_unknown": false
+    },
+    "experiment": {
+      "seed": 42,
+      "cers": [
+        0.0,
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.08,
+        0.1,
+        0.12,
+        0.15,
+        0.2
+      ],
+      "reps": 10,
+      "models": [
+        "visual",
+        "uniform"
+      ],
+      "decomp_cers": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "drug_cers": [
+        0.05,
+        0.1
+      ]
+    }
+  }
+}

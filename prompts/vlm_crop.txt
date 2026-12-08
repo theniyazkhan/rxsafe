@@ -1,0 +1,9 @@
+This image is a cropped word from a handwritten Bangladeshi medical prescription.
+It contains the name of ONE medicine (usually a local brand name, sometimes a generic name),
+possibly preceded by a dosage-form abbreviation such as "Tab.", "Cap.", "Syp." or "Inj."
+and possibly followed by a strength such as "500 mg".
+
+Transcribe ONLY the medicine name exactly as written, letter by letter.
+Do not correct spelling to a known drug. Do not add the form or the strength.
+If you cannot read it, answer with your best letter-level guess.
+Answer with the name only, no quotes, no explanation.

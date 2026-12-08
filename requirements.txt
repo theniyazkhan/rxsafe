@@ -17,6 +17,12 @@ transformers>=4.30.0
 # Experiment tracking & utils
 pyyaml>=6.0
 pydantic>=2.0
+statsmodels>=0.14
+matplotlib>=3.7
+scipy>=1.10
+
+# Stage R via Gemini (run on your own machine)
+google-genai>=1.0
 
 # Testing
 pytest>=7.3.0

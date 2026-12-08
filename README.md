@@ -63,9 +63,9 @@ rxsafe/
 | `src/ddi.py` | **Implemented & Tested** | Bidirectional `O(1)` DDInter lookup (`160,235` pairs), INN/BAN→DDInter synonym canonicalization (`paracetamol`→`acetaminophen`, `aluminium hydroxide`→`aluminum hydroxide`, `glibenclamide`→`glyburide`, `cephradine`→`cefradine`, `vitamin d3`→`cholecalciferol`, etc.), self-interaction guard, configurable unknown-severity filtering. |
 | `src/screen.py` | **Implemented & Tested** | Pairwise DDI detection, polypharmacy detection (`>= 5` unique canonical generics), and curated antimicrobial class screening (same-class `major` vs. cross-class `moderate`, excluding `clavulanic acid`). |
 | `src/metrics.py` | **Partial (Needs Fix)** | Computes precision, recall, severity-weighted recall, and abstention rate for DDIs, but currently ignores `rx_id` across multi-prescription inputs and excludes polypharmacy/antimicrobial alerts. |
-| `src/inject.py` | **Not Implemented** | Empty placeholder (0 bytes). Controlled CER 0–20% injection scheduled next. |
-| `src/experiment.py` | **Partial** | Supports basic `--mode normalize` and `--mode screen`; CER propagation loop, bootstrap CIs, error decomposition, and figure/table export are not yet implemented. |
-| `src/recognize.py` | **Not Implemented** | Empty placeholder (0 bytes). Deferred until core propagation experiments are complete. |
+| `src/inject.py` | **Implemented & Tested** | Seeded visual-confusion / uniform / measured (JSON) character error injection. |
+| `src/experiment.py` | **Implemented** | `--mode propagation|decomposition|control|drugs|all --pool A|B`. See `results/RESULTS.md`. Previously: | Supports basic `--mode normalize` and `--mode screen`; CER propagation loop, bootstrap CIs, error decomposition, and figure/table export are not yet implemented. |
+| `src/recognize.py` | **Implemented, needs a run** | YOLO-box cropping + Gemini VLM reader + CER/confusion scoring. Run on a machine with internet and `GEMINI_API_KEY`. |
 
 ---
 
