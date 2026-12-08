@@ -105,7 +105,7 @@ class GeminiRecognizer:
         with open(prompt_file, encoding="utf-8") as f:
             self.prompt = f.read()
 
-    def recognize(self, image_path: str, retries: int = 5) -> str:
+    def recognize(self, image_path: str, retries: int = 12) -> str:
         from PIL import Image
 
         img = Image.open(image_path)
@@ -128,7 +128,7 @@ class GeminiRecognizer:
                     raise
                 print(f"  retry {attempt + 1} after error: {str(e)[:80]}")
                 time.sleep(delay)
-                delay *= 2
+                delay = min(delay * 2, 120.0)
         return ""
 
 
