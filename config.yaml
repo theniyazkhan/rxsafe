@@ -1,10 +1,13 @@
 paths:
-  catalogue: data/external/catalogue_2026-09-25/medicine.csv
+  catalogue: data/processed/gold_brands.csv
+  catalogue_external: data/external/catalogue_2026-09-25/medicine.csv
   catalogue_sample: data/raw/medicine_sample_7rows.csv
-  ddinter: data/interim/ddinter_combined.csv
+  ddinter: data/processed/ddinter_cleaned.csv
   gold_brands: data/processed/gold_brands.csv
 normalize:
   threshold: 0.85
 screen:
   polypharmacy_threshold: 5
   count_unknown_severity_as_alert: true
+experiment:
+  seed: 42
