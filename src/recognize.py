@@ -39,7 +39,7 @@ import time
 
 import pandas as pd
 
-DEFAULT_MODEL = os.environ.get("RXSAFE_VLM_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.environ.get("RXSAFE_VLM_MODEL", "gemini-3.5-flash-lite")
 
 
 # ----------------------------------------------------------------------------
@@ -117,6 +117,10 @@ class GeminiRecognizer:
                 return (resp.text or "").strip().splitlines()[0].strip(" \"'`")
             except Exception as e:  # rate limit / transient
                 msg = str(e)
+                if "404" in msg or "NOT_FOUND" in msg or "API key not valid" in msg \
+                        or "PERMISSION_DENIED" in msg:
+                    raise SystemExit(f"Stopping (not a temporary error): {msg[:300]}\n"
+                                     "If the model name is retired, rerun with --model <new name>.")
                 if "PerDay" in msg or "per day" in msg.lower():
                     raise SystemExit("Daily free-tier quota used up. Progress is saved; "
                                      "run the same command again tomorrow to continue.")
