@@ -58,7 +58,7 @@
 3. **Implement CER propagation experiment in `src/experiment.py` and integration tests in `tests/test_pipeline.py`:** Run repeated seeded evaluations, compute bootstrap CIs, perform error decomposition, and export reproducible CSV/JSON tables and figures under `results/tables/` and `results/figures/`.
 4. **GitHub remote synchronization:** Resolve environment SSL/network access (`schannel: SEC_E_UNTRUSTED_ROOT` encountered during `git fetch`/`ls-remote`) if pushing from a local terminal outside the sandbox.
 
-## 2026-12-08 (afternoon, with Claude)
+## 2026-12-08 (afternoon)
 
 - Planned: get the propagation curve, decomposition and control done today.
 - Did: full BD catalogue from medicinedb (11,999 brands) with DDInter name
