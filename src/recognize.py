@@ -16,8 +16,8 @@ Commands
    python -m src.recognize run --index data/interim/crops_index.csv \
           --out results/recognition/gemini_pages.csv
 
-3. Read RxHandBD test crops (these have gold labels, so CER is measurable):
-   python -m src.recognize rxhandbd --dir data/raw/rxhandbd --split test --limit 1115
+3. Read RxHandBD medicine-name crops (gold labels, so CER is measurable):
+   python -m src.recognize rxhandbd --dir "C:/Users/<you>/Downloads/RxHand Original" --limit 600
 
 4. Score predictions against gold and save the confusion model used by inject.py:
    python -m src.recognize score --pred results/recognition/gemini_rxhandbd.csv
@@ -116,6 +116,10 @@ class GeminiRecognizer:
                     model=self.model, contents=[img, self.prompt])
                 return (resp.text or "").strip().splitlines()[0].strip(" \"'`")
             except Exception as e:  # rate limit / transient
+                msg = str(e)
+                if "PerDay" in msg or "per day" in msg.lower():
+                    raise SystemExit("Daily free-tier quota used up. Progress is saved; "
+                                     "run the same command again tomorrow to continue.")
                 if attempt == retries - 1:
                     raise
                 print(f"  retry {attempt + 1} after error: {str(e)[:80]}")
@@ -146,32 +150,48 @@ def run_batch(index_csv: str, out_csv: str, path_col: str = "crop_path",
         time.sleep(sleep)
 
 
-def rxhandbd_index(root: str, split: str = "test", limit: int | None = None
-                   ) -> str:
-    """Build an index CSV (crop_path, gold) for RxHandBD whatever its column names."""
-    lab = glob.glob(os.path.join(root, "**", f"{split}_labels.csv"), recursive=True)
-    if not lab:
-        raise FileNotFoundError(f"{split}_labels.csv not found under {root}")
-    df = pd.read_csv(lab[0])
-    cols = {c.lower(): c for c in df.columns}
-    fcol = next(cols[c] for c in cols if c in ("filename", "file", "image", "image_name", "img", "path"))
-    tcol = next(cols[c] for c in cols if c in ("label", "text", "word", "transcription", "name"))
-    base = os.path.dirname(lab[0])
-    def find(fn):
-        for cand in (os.path.join(base, fn), os.path.join(base, split, fn),
-                     os.path.join(root, split, fn)):
-            if os.path.exists(cand):
-                return cand.replace("\\", "/")
-        hits = glob.glob(os.path.join(root, "**", os.path.basename(fn)), recursive=True)
-        return hits[0].replace("\\", "/") if hits else None
-    df["crop_path"] = df[fcol].astype(str).map(find)
-    df["gold"] = df[tcol].astype(str)
-    df = df.dropna(subset=["crop_path"])[["crop_path", "gold"]]
-    if limit:
-        df = df.sample(n=min(limit, len(df)), random_state=42).sort_index()
-    out = f"data/interim/rxhandbd_{split}_index.csv"
+def rxhandbd_index(root: str, split: str = "all", limit: int | None = None,
+                   medicines_only: bool = True, seed: int = 42) -> str:
+    """Index RxHandBD word crops with their gold text.
+
+    Handles both layouts: the original release (one Prescription_Labels.csv with
+    columns Images, Text, and a folder of P####.jpg files) and split files
+    (<split>_labels.csv). With ``medicines_only`` only labels that are a brand in
+    the BD catalogue are kept, so CER is measured on medicine names, not on
+    words such as "tab" or "diet". VLM recognition is zero-shot, so no train/test
+    split is needed; a seeded random sample of ``limit`` crops is drawn.
+    """
+    from src.catalogue import clean_name
+
+    files = (glob.glob(os.path.join(root, "**", f"{split}_labels.csv"), recursive=True)
+             or glob.glob(os.path.join(root, "**", "Prescription_Labels.csv"), recursive=True))
+    if not files:
+        raise FileNotFoundError(f"No label CSV found under {root}")
+    df = pd.read_csv(files[0], encoding="utf-8-sig")
+    df = df.loc[:, ~df.columns.astype(str).str.startswith("Unnamed")]
+    cols = {c.strip().lower(): c for c in df.columns}
+    fcol = next(cols[c] for c in cols if c in ("images", "filename", "file", "image", "image_name", "img", "path"))
+    tcol = next(cols[c] for c in cols if c in ("text", "label", "word", "transcription", "name"))
+    images = {os.path.basename(p).lower(): p.replace("\\", "/")
+              for ext in ("jpg", "jpeg", "png")
+              for p in glob.glob(os.path.join(root, "**", f"*.{ext}"), recursive=True)}
+    df["crop_path"] = df[fcol].astype(str).str.strip().str.lower().map(images)
+    df["gold"] = df[tcol].astype(str).str.strip()
+    n_all = len(df)
+    df = df.dropna(subset=["crop_path"])
+    if medicines_only:
+        cat = pd.read_csv("data/processed/catalogue_bd.csv", keep_default_na=False)
+        gold = pd.read_csv("data/processed/gold_brands.csv")
+        brands = set(cat["brand_clean"]) | {clean_name(b) for b in gold["brand"]}
+        df = df[df["gold"].map(clean_name).isin(brands)]
+    df = df[["crop_path", "gold"]]
+    if limit and len(df) > limit:
+        df = df.sample(n=limit, random_state=seed).sort_index()
+    out = "data/interim/rxhandbd_index.csv"
+    os.makedirs("data/interim", exist_ok=True)
     df.to_csv(out, index=False)
-    print(f"{len(df)} RxHandBD {split} crops indexed -> {out}")
+    print(f"{n_all} labels, {len(images)} images found; kept {len(df)} "
+          f"{'medicine-name ' if medicines_only else ''}crops -> {out}")
     return out
 
 
@@ -224,10 +244,12 @@ def main() -> None:
     r.add_argument("--sleep", type=float, default=4.5)
     h = sub.add_parser("rxhandbd")
     h.add_argument("--dir", default="data/raw/rxhandbd")
-    h.add_argument("--split", default="test")
+    h.add_argument("--split", default="all")
+    h.add_argument("--all-words", action="store_true",
+                   help="keep non-medicine words too")
     h.add_argument("--limit", type=int, default=None)
     h.add_argument("--model", default=DEFAULT_MODEL)
-    h.add_argument("--sleep", type=float, default=4.5)
+    h.add_argument("--sleep", type=float, default=6.5)
     s = sub.add_parser("score")
     s.add_argument("--pred", default="results/recognition/gemini_rxhandbd.csv")
     g = sub.add_parser("goldsheet")
@@ -238,7 +260,7 @@ def main() -> None:
     elif a.cmd == "run":
         run_batch(a.index, a.out, model=a.model, sleep=a.sleep)
     elif a.cmd == "rxhandbd":
-        idx = rxhandbd_index(a.dir, a.split, a.limit)
+        idx = rxhandbd_index(a.dir, a.split, a.limit, medicines_only=not a.all_words)
         run_batch(idx, "results/recognition/gemini_rxhandbd.csv", model=a.model,
                   sleep=a.sleep)
     elif a.cmd == "score":
