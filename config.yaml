@@ -32,6 +32,7 @@ experiment:
   models:
   - visual
   - uniform
+  - results/recognition/confusion_gemini.json
   decomp_cers:
   - 0.02
   - 0.05

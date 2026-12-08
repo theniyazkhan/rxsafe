@@ -104,3 +104,43 @@ coef -2.96.)
 * 49 gold brands are absent from the catalogue
   (`tables/gold_brands_missing_from_catalogue.csv`); check each on medex.com.bd
   to separate "newer brand" from "gold-list error".
+
+## Finding 5: a real recogniser (Gemini, measured 2026-12-09)
+
+Model `gemini-3.5-flash-lite`, zero-shot, prompt `prompts/vlm_crop.txt`, on 464 of
+600 randomly sampled RxHandBD crops whose label is a catalogue medicine brand
+(run stopped at 464; resumable). Files: `results/recognition/gemini_rxhandbd.csv`,
+`results/recognition/confusion_gemini.json`, `results/tables/real_readings_*`,
+`results/tables/gemini_operating_point.csv`.
+
+| Measure | Value |
+|---|---|
+| Names read exactly right | 62.7% |
+| Character error rate (corpus) | 14.0% |
+| Edit mix (sub / del / ins) | 63% / 21% / 16% (hand-set prior was 65 / 20 / 15) |
+
+**Real readings through Stage N** (`python -m src.real_readings`): 73.9% of names
+resolve to the correct generic, 19.0% are dropped (no match), 7.1% resolve to a
+different real drug. Of the 173 misread names, the normaliser repaired 30%,
+dropped 51% and turned 19% into another drug; 76% of those substitutions change
+therapeutic system. Examples: Ecosprin (aspirin) read "Esopirin" -> esomeprazole;
+Iracet (levetiracetam) read "Iracef" -> cefradine; Barbit (phenobarbitone) read
+"darbit" -> irbesartan; Desolon (oral contraceptive) read "Denolon" ->
+triamcinolone; Flugal (fluconazole) read "Fluclox" -> flucloxacillin.
+
+**Safety screen at Gemini's measured CER** (Gemini confusion model, 10 reps):
+
+| Pool | SWR | DDI recall | DDI precision | Major-DDI recall | Antimicrobial presence |
+|---|---|---|---|---|---|
+| A (common brands) | 0.230 | 0.233 | 0.628 | 0.250 | 0.599 |
+| B (catalogue brands) | 0.508 | 0.508 | 0.939 | 0.468 | 0.820 |
+
+**Validation of the simulation:** with the measured error model, pool B predicts
+69.4% of names resolve correctly; Gemini's real readings resolved 73.9%. The
+Gemini-pattern curve lies on the visual and uniform curves (Fig. 1), so the
+propagation result does not depend on the injection model.
+
+Headline: a current general-purpose VLM reading Bangladeshi handwritten medicine
+names would let a downstream interaction screen catch about half of the
+severity-weighted interactions for catalogue brands, and under a quarter for
+common real-world brands.

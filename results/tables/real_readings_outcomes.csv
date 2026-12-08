@@ -1,0 +1,465 @@
+gold,gemini_read,read_exactly,resolved_brand,gold_generic,resolved_generic,outcome,class_switch
+Alcet,Alcef,False,palcef,levocetirizine + levocetrizine,cefdinir,substituted,True
+Alcet,Alcol,False,,levocetirizine + levocetrizine,,abstain,False
+Alcet,Alcat,False,,levocetirizine + levocetrizine,,abstain,False
+Algin,Algi'n,False,algin,tiemonium,tiemonium,correct,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Argin,False,,tiemonium,,abstain,False
+algin,Alzin,False,alin,tiemonium,ranitidine,substituted,False
+Algin,atmin,False,atin,tiemonium,atenolol,substituted,True
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Alvin,False,alin,tiemonium,ranitidine,substituted,False
+Algin,Alvin,False,alin,tiemonium,ranitidine,substituted,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Argen,False,,tiemonium,,abstain,False
+Algin,Algeb,False,,tiemonium,,abstain,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+Algin,Algin,True,algin,tiemonium,tiemonium,correct,False
+algin,Algry,False,,tiemonium,,abstain,False
+ambrox,Ambrox,True,ambrox,ambroxol,ambroxol,correct,False
+amdocal,Amdocal,True,amdocal,amlodipine,amlodipine,correct,False
+amilin,Amilin,True,amilin,amitriptyline,amitriptyline,correct,False
+Anadol,Anadol,True,anadol,tramadol,tramadol,correct,False
+Anadol,Anadol,True,anadol,tramadol,tramadol,correct,False
+Anadol,Anadol,True,anadol,tramadol,tramadol,correct,False
+Anfree,Anfree,True,anfree,flupenthixol + melitracen,flupenthixol + melitracen,correct,False
+anustat,Anustat,True,anustat,cinchocaine + esculin + hydrocortisone + neomycin,cinchocaine + esculin + hydrocortisone + neomycin,correct,False
+Apeclo,Apeclo,True,apeclo,aceclofenac,aceclofenac,correct,False
+Aristovit,Aristovit,True,aristovit b,vitamin b,vitamin b,correct,False
+Aristovit,Aristovit,True,aristovit b,vitamin b,vitamin b,correct,False
+Arlin,Arlin,True,arlin,linezolid,linezolid,correct,False
+Arlin,Arlin,True,arlin,linezolid,linezolid,correct,False
+Arlin,Arlin,True,arlin,linezolid,linezolid,correct,False
+Arlin,Arlin,True,arlin,linezolid,linezolid,correct,False
+Arlin,ARLIN,True,arlin,linezolid,linezolid,correct,False
+artica,ARTEA,False,artear,hydroxyzine,povidone,substituted,True
+Asynta,Asynta,True,asynta,alginate + potassium bicarbonate,alginate + potassium bicarbonate,correct,False
+Asynta,Asynta,True,asynta,alginate + potassium bicarbonate,alginate + potassium bicarbonate,correct,False
+Asynta,Asynta,True,asynta,alginate + potassium bicarbonate,alginate + potassium bicarbonate,correct,False
+Axim,Ayim,False,,cefuroxime,,abstain,False
+Barbit,Barbiſ,False,,phenobarbitone,,abstain,False
+Barbit,darbit,False,arbit,phenobarbitone,irbesartan,substituted,True
+Barbit,barbit,True,barbit,phenobarbitone,phenobarbitone,correct,False
+Barbit,Barbit,True,barbit,phenobarbitone,phenobarbitone,correct,False
+Beklo,Beklo,True,beklo,baclofen,baclofen,correct,False
+Beklo,Beklo,True,beklo,baclofen,baclofen,correct,False
+Beklo,Beklo,True,beklo,baclofen,baclofen,correct,False
+Bexitrol,Bexitrol,True,bexitrol,salmeterol,salmeterol,correct,False
+Bicozin,biotin,False,,vitamin + zinc,,abstain,False
+Bionic,Bionic,True,bionic,vitamin,vitamin,correct,False
+Bislol,Bisloc,False,bisoloc,bisoprolol,bisoprolol,correct,False
+Bislol,Bislol,True,bislol,bisoprolol,bisoprolol,correct,False
+Bislol,Bislol,True,bislol,bisoprolol,bisoprolol,correct,False
+Bislol,BiBiol,False,,bisoprolol,,abstain,False
+Bisoren,Biisoren,False,bisoren,bisoprolol,bisoprolol,correct,False
+Bisoren,Bisoren,True,bisoren,bisoprolol,bisoprolol,correct,False
+Bisoren,Bisoren,True,bisoren,bisoprolol,bisoprolol,correct,False
+Bizoran,Bizotean,False,,amlodipine + olmesartan,,abstain,False
+Bizoran,Biforan,False,bizoran,amlodipine + olmesartan,amlodipine + olmesartan,correct,False
+Brezofil,Brezofl,False,brezofil,doxofylline,doxofylline,correct,False
+budicort,Budicort,True,budicort,budesonide,budesonide,correct,False
+cabretol cr,Cabretol CR,True,cabretol cr,carbamazepine,carbamazepine,correct,False
+Calamine,Calamine,True,calamine,calamine + zinc,calamine + zinc,correct,False
+Calbo D,Calbo D,True,calbo d,calcium + calcium carbonate + cholecalciferol,calcium + calcium carbonate + cholecalciferol,correct,False
+Calbo-D,calbod,False,calbo d,calcium + calcium carbonate + cholecalciferol,calcium + calcium carbonate + cholecalciferol,correct,False
+Calbo-D,Calbo-D,True,calbo d,calcium + calcium carbonate + cholecalciferol,calcium + calcium carbonate + cholecalciferol,correct,False
+Calbo-D,Calbot-D,False,calbo d,calcium + calcium carbonate + cholecalciferol,calcium + calcium carbonate + cholecalciferol,correct,False
+Calboral D,Calboral D,True,calboral d,calcium carbonate,calcium carbonate,correct,False
+Calboral D,Carbond,False,,calcium carbonate,,abstain,False
+Calboral D,Calbon D,False,calbon d,calcium carbonate,calcium + cholecalciferol,substituted,True
+Calboral D,Calboral-D,True,calboral d,calcium carbonate,calcium carbonate,correct,False
+Ceevit,ceeurf,False,,ascorbic acid,,abstain,False
+Ceevit,cevit,False,cevit,ascorbic acid,ascorbic acid,correct,False
+Ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+Ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+Ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+Ceevit,uurtr,False,,ascorbic acid,,abstain,False
+ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+ceevit,cevit,False,cevit,ascorbic acid,ascorbic acid,correct,False
+ceevit,Ceent,False,,ascorbic acid,,abstain,False
+ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+ceevit,Ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+ceevit,ceevit,True,ceevit,ascorbic acid,ascorbic acid,correct,False
+Cefaclav,lefaclav,False,cefaclav,amoxicillin + cefuroxime + clavulanic acid,amoxicillin + cefuroxime + clavulanic acid,correct,False
+Cefaclav,Cefaclor,False,ceclor,amoxicillin + cefuroxime + clavulanic acid,cefaclor,substituted,False
+Clacef,dacef,False,odacef,cefuroxime + clavulanic acid,cefixime,substituted,False
+Clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+Clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+Clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+Clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+clonapex,Стирек,False,,clonazepam,,abstain,False
+clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+clonapex,Clonapex,True,clonapex,clonazepam,clonazepam,correct,False
+Clopid,Clopid,True,clopid,clopidogrel,clopidogrel,correct,False
+Cortan,Cortay,False,,prednisolone,,abstain,False
+Cortan,Cortan,True,cortan,prednisolone,prednisolone,correct,False
+Cortan,Contan,False,,prednisolone,,abstain,False
+Cosec,Coka,False,,omeprazole,,abstain,False
+Cotrim,Cotrim,True,cotrim,sulfamethoxazole + trimethoprim,sulfamethoxazole + trimethoprim,correct,False
+Cotrim,comim,False,,sulfamethoxazole + trimethoprim,,abstain,False
+Cotson,Cotson,True,cotson,hydrocortisone,hydrocortisone,correct,False
+Creston,Creston,True,creston,rosuvastatin,rosuvastatin,correct,False
+Denixil,Denixil,True,denixil,clonazepam,clonazepam,correct,False
+Denixil,Demix 7 0.5,False,,clonazepam,,abstain,False
+Deslor,Deslor,True,deslor,desloratadine,desloratadine,correct,False
+Desolon,Demolon,False,desolon,desogestrel + ethinylestradiol,desogestrel + ethinylestradiol,correct,False
+Desolon,Denolon,False,cenolon,desogestrel + ethinylestradiol,triamcinolone,substituted,True
+Dexamethason,Dexamethason,True,dexamethason,dexamethasone,dexamethasone,correct,False
+Diaryl,Diaryl,True,diaryl,glimepiride,glimepiride,correct,False
+DINOVO,Dinovo,True,dinovo,esomeprazole + naproxen,esomeprazole + naproxen,correct,False
+Disopan,Sertax 0.5,False,,clonazepam,,abstain,False
+Disopan,Disopan,True,disopan,clonazepam,clonazepam,correct,False
+Domin,Paloxi,False,paloxi,domperidone,palonosetron,substituted,True
+domin,Domin,True,domin,domperidone,domperidone,correct,False
+domin,Domin,True,domin,domperidone,domperidone,correct,False
+don A,Nasitry,False,,domperidone,,abstain,False
+Don A,DOÑA,False,,domperidone,,abstain,False
+Don A,Don A.,True,don a,domperidone,domperidone,correct,False
+Don A,Don A.,True,don a,domperidone,domperidone,correct,False
+Don A,Dosa,False,dos,domperidone,calcium + cholecalciferol,substituted,True
+Don A,Dona,False,don a,domperidone,domperidone,correct,False
+Don-A,Don-A,True,don a,domperidone,domperidone,correct,False
+don-a,Don-A,True,don a,domperidone,domperidone,correct,False
+don-a,Don-A,True,don a,domperidone,domperidone,correct,False
+Doxiva,Doxiva,True,doxiva,doxofylline,doxofylline,correct,False
+Doxiva,Doxiva,True,doxiva,doxofylline,doxofylline,correct,False
+doxoven,Doxoven,True,doxoven,doxofylline,doxofylline,correct,False
+Doxoven,Doxoven,True,doxoven,doxofylline,doxofylline,correct,False
+Duracef,Duracef,True,duracef,cefixime,cefixime,correct,False
+Ecosprin,Esopirin,False,esopin,acetylsalicylic acid,esomeprazole,substituted,True
+Ecosprin Plus,Eloropin plus,False,,acetylsalicylic acid + clopidogrel,,abstain,False
+Ecosprin Plus,Elostin Plus,False,,acetylsalicylic acid + clopidogrel,,abstain,False
+efodio,Efodio,True,efodio,domperidone,domperidone,correct,False
+Elodep,Elodep,True,elodep,escitalopram,escitalopram,correct,False
+Emep,Eter,False,,esomeprazole,,abstain,False
+emep,Emet,False,kemet,esomeprazole,metronidazole,substituted,True
+emep,Emeper,False,,esomeprazole,,abstain,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,EMISTAT,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,EMISTAT,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emielat,False,,ondansetron,,abstain,False
+Emistat,Emistal,False,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Emistat,True,emistat,ondansetron,ondansetron,correct,False
+Emistat,Eminstad,False,,ondansetron,,abstain,False
+emistat,Emistate,False,emistat,ondansetron,ondansetron,correct,False
+emistat,emistat,True,emistat,ondansetron,ondansetron,correct,False
+emistat,Emishti,False,,ondansetron,,abstain,False
+emistat,Emi stat,False,emistat,ondansetron,ondansetron,correct,False
+emistat,Emiotat,False,emistat,ondansetron,ondansetron,correct,False
+emistat,Enistad,False,,ondansetron,,abstain,False
+emistat,EmiStat,True,emistat,ondansetron,ondansetron,correct,False
+epitra,Erpêta,False,,clonazepam,,abstain,False
+epitra,Epetra,False,,clonazepam,,abstain,False
+Esmax,Esmax,True,esmax,esomeprazole,esomeprazole,correct,False
+esmax,Esmax,True,esmax,esomeprazole,esomeprazole,correct,False
+esmax,Esmax,True,esmax,esomeprazole,esomeprazole,correct,False
+Esotid,Esotid,True,esotid,esomeprazole,esomeprazole,correct,False
+Esotid,Esorid,False,,esomeprazole,,abstain,False
+Esotid,Elotid,False,,esomeprazole,,abstain,False
+Esprazo,Esprato,False,esprazo,esomeprazole,esomeprazole,correct,False
+Esprazo,Espruto,False,,esomeprazole,,abstain,False
+Esprazo,Esprato,False,esprazo,esomeprazole,esomeprazole,correct,False
+Esprazo,Esprato,False,esprazo,esomeprazole,esomeprazole,correct,False
+Etorix,Etorix,True,etorix,etoricoxib,etoricoxib,correct,False
+etorix,Etorix,True,etorix,etoricoxib,etoricoxib,correct,False
+exium,Exium,True,exium,esomeprazole,esomeprazole,correct,False
+Fenadin,Fanalin,False,,fexofenadine,,abstain,False
+Fenadin,Fenadin,True,fenadin,fexofenadine,fexofenadine,correct,False
+fenadin,Genadin,False,fenadin,fexofenadine,fexofenadine,correct,False
+Fexofast,fexo 120,False,,fexofenadine,,abstain,False
+Fexo,FEXO,True,fexo,fexofenadine,fexofenadine,correct,False
+Fexo,Fexon,False,fexon,fexofenadine,fexofenadine,correct,False
+Fexo,feno,False,,fexofenadine,,abstain,False
+fexo,Fcxo,False,fcx,fexofenadine,flucloxacillin,substituted,True
+fexo,Fexo,True,fexo,fexofenadine,fexofenadine,correct,False
+Fexofast,Pexofast,False,fexofast,fexofenadine,fexofenadine,correct,False
+Filmet,filmet,True,filmet,metronidazole,metronidazole,correct,False
+filmet,Almet,False,,metronidazole,,abstain,False
+filmet,Filmet,True,filmet,metronidazole,metronidazole,correct,False
+Fimoxyl,Fimoxy,False,fimoxyl,amoxicillin,amoxicillin,correct,False
+Fixcef,Fixed,False,,cefuroxime,,abstain,False
+Fixgut,Fixgut,True,fixgut,domperidone,domperidone,correct,False
+Fixgut,Fixgut,True,fixgut,domperidone,domperidone,correct,False
+fixgut,Fixgut,True,fixgut,domperidone,domperidone,correct,False
+fixgut,Fixgut,True,fixgut,domperidone,domperidone,correct,False
+fixgut,Fxgut,False,fixgut,domperidone,domperidone,correct,False
+fixgut,Fixyut,False,,domperidone,,abstain,False
+flacol,Flacol,True,flacol,simethicone,simethicone,correct,False
+FLAMEX,FLAMEX,True,flamex,ibuprofen,ibuprofen,correct,False
+Flamex,Plumex,False,lumex,ibuprofen,lomefloxacin,substituted,True
+Flamyd,Flamyd,True,flamyd,metronidazole,metronidazole,correct,False
+flamyd,Flamyl,False,,metronidazole,,abstain,False
+Flexi,Flexi,True,flexi,aceclofenac,aceclofenac,correct,False
+Flubex,Flubex,True,flubex,flucloxacillin,flucloxacillin,correct,False
+Flubex,Flubex,True,flubex,flucloxacillin,flucloxacillin,correct,False
+Fluclox,fluelox,False,fluclox,flucloxacillin,flucloxacillin,correct,False
+Fluclox,Fludap,False,fluda,flucloxacillin,fluconazole,substituted,False
+Flucloxin,Flucloxm,False,fluclox,flucloxacillin,flucloxacillin,correct,False
+Flugal,Flugel,False,,fluconazole,,abstain,False
+Flugal,flugal,True,flugal,fluconazole,fluconazole,correct,False
+Flugal,Fluclox,False,fluclox,fluconazole,flucloxacillin,substituted,False
+Flugal,Flugal,True,flugal,fluconazole,fluconazole,correct,False
+Flugal,Flugal,True,flugal,fluconazole,fluconazole,correct,False
+Flugal,Flugal,True,flugal,fluconazole,fluconazole,correct,False
+Flugal,Fugal,False,flugal,fluconazole,fluconazole,correct,False
+Flux,Flux,True,flux,flucloxacillin,flucloxacillin,correct,False
+Flux,Flux,True,flux,flucloxacillin,flucloxacillin,correct,False
+Folzin,Folzin,True,folzin,folic acid + zinc,folic acid + zinc,correct,False
+Folzin,forin,False,orin,folic acid + zinc,loratadine,substituted,True
+Furotil,Furosy,False,,cefuroxime,,abstain,False
+fusid,fusid,True,fusid,furosemide,furosemide,correct,False
+Fusid,fusid,True,fusid,furosemide,furosemide,correct,False
+Gestrenol,Gestrenol,True,gestrenol,allystrenol,allystrenol,correct,False
+Gestrenol,gerprenol,False,,allystrenol,,abstain,False
+Gestrenol,Gensenol,False,,allystrenol,,abstain,False
+Gestrenol,Geszenol,False,,allystrenol,,abstain,False
+Greenox,Greenox,True,greenox,astaxanthin,astaxanthin,correct,False
+Histacin,histac,False,histaco,chlorpheniramine,chlorpheniramine,correct,False
+histacin,Histacin,True,histacin,chlorpheniramine,chlorpheniramine,correct,False
+histacin,Histacin,True,histacin,chlorpheniramine,chlorpheniramine,correct,False
+histacin,Histacin,True,histacin,chlorpheniramine,chlorpheniramine,correct,False
+histacin,Histacin,True,histacin,chlorpheniramine,chlorpheniramine,correct,False
+histacin,Histacin,True,histacin,chlorpheniramine,chlorpheniramine,correct,False
+histacin,Histalin,False,histacin,chlorpheniramine,chlorpheniramine,correct,False
+Histal,Histal,True,histal,chlorpheniramine,chlorpheniramine,correct,False
+histal,Histal,True,histal,chlorpheniramine,chlorpheniramine,correct,False
+histal,Histal,True,histal,chlorpheniramine,chlorpheniramine,correct,False
+histal,HISTAL,True,histal,chlorpheniramine,chlorpheniramine,correct,False
+Indever,Inderal LA,False,,propranolol,,abstain,False
+Indever,Inderan,False,,propranolol,,abstain,False
+Iracet,Iracef,False,intracef,levetiracetam,cefradine,substituted,True
+Kacin,Kacin,True,kacin,amikacin,amikacin,correct,False
+Kacin,Kacin,True,kacin,amikacin,amikacin,correct,False
+kacin,Kacin,True,kacin,amikacin,amikacin,correct,False
+Ketorolac,Ketorolac,True,ketorolac,ketorolac,ketorolac,correct,False
+Ketorolac,ketorolac,True,ketorolac,ketorolac,ketorolac,correct,False
+Ketorolac,Keto relac,False,,ketorolac,,abstain,False
+K-one,K-one,True,k one,phytonadione,phytonadione,correct,False
+Lactu,Laetu,False,,lactulose,,abstain,False
+Lerozol,Trizol,False,triozol,letrozole,econazole + triamcinolone,substituted,True
+Lerozol,lerozo,False,lerozol,letrozole,letrozole,correct,False
+Lerozol,Lerozol,True,lerozol,letrozole,letrozole,correct,False
+Levox,levox,True,levox,levofloxacin,levofloxacin,correct,False
+Ligazid,Ligazid,True,ligazid,linagliptin,linagliptin,correct,False
+Linatin,Unatin,False,,linagliptin,,abstain,False
+Lindac,Lanzac,False,,sulindac,,abstain,False
+Lipicon,Lipicon,True,lipicon,atorvastatin,atorvastatin,correct,False
+Lumona,limona,False,,montelukast,,abstain,False
+Macrobac,Macroyal,False,,azithromycin,,abstain,False
+maxdol,Napdol,False,napadol,ketorolac,acetaminophen + tramadol,substituted,True
+maxdol,Maxdol,True,maxdol,ketorolac,ketorolac,correct,False
+maxdol,Maxdol,True,maxdol,ketorolac,ketorolac,correct,False
+Maxima,Maxima,True,maxima,esomeprazole,esomeprazole,correct,False
+Maxima,Mxima,False,maxima,esomeprazole,esomeprazole,correct,False
+Maxima,maxima,True,maxima,esomeprazole,esomeprazole,correct,False
+Maxima,maxima,True,maxima,esomeprazole,esomeprazole,correct,False
+MaxPro,Nappy,False,,esomeprazole,,abstain,False
+Maxpro,Maxpro,True,maxpro,esomeprazole,esomeprazole,correct,False
+Maxpro,Maxpro,True,maxpro,esomeprazole,esomeprazole,correct,False
+Maxpro,Napa,False,napa,esomeprazole,acetaminophen,substituted,True
+Maxpro,Maxpro,True,maxpro,esomeprazole,esomeprazole,correct,False
+Maxpro,Maxpro,True,maxpro,esomeprazole,esomeprazole,correct,False
+Maxpro,Maxpro,True,maxpro,esomeprazole,esomeprazole,correct,False
+Maxrin,Maxlin,False,,tamsulosin,,abstain,False
+mecol,mecol,True,mecol,mecobalamin,mecobalamin,correct,False
+Medroxy,Relvi's,False,relvis,medroxyprogesterone acetate,tiemonium,substituted,True
+Meropen,Metropen,False,meropen,meropenem,meropenem,correct,False
+meropen,Meropen,True,meropen,meropenem,meropenem,correct,False
+Meropen,Mercopen,False,meropen,meropenem,meropenem,correct,False
+Methox,Methox,True,methox,methotrexate,methotrexate,correct,False
+Metro,Metreo,False,metro,metronidazole,metronidazole,correct,False
+Metro,Metreo,False,metro,metronidazole,metronidazole,correct,False
+Metronidazole,Metronidazole,True,metronidazole,metronidazole,metronidazole,correct,False
+Metronidazole,METRONIDAZOLE,True,metronidazole,metronidazole,metronidazole,correct,False
+Microcef,Microf,False,microcef,cefixime,cefixime,correct,False
+milam,Milam,True,milam,midazolam,midazolam,correct,False
+Mixit,mixit,True,mixit,flupenthixol + melitracen,flupenthixol + melitracen,correct,False
+mixit,mixit,True,mixit,flupenthixol + melitracen,flupenthixol + melitracen,correct,False
+M-Kast,m-lcon,False,,montelukast,,abstain,False
+Monas,Monic,False,,montelukast,,abstain,False
+Monas,Monas,True,monas,montelukast,montelukast,correct,False
+Monas,MONAS,True,monas,montelukast,montelukast,correct,False
+Monas,Monas,True,monas,montelukast,montelukast,correct,False
+Monas,Monas,True,monas,montelukast,montelukast,correct,False
+monas,Monas,True,monas,montelukast,montelukast,correct,False
+Montair,Montair,True,montair,montelukast,montelukast,correct,False
+Montelon,Monteklon,False,montelon,montelukast,montelukast,correct,False
+Montelon,Balmax,False,,montelukast,,abstain,False
+Montelon,Montel m,False,,montelukast,,abstain,False
+montene,Montene,True,montene,montelukast,montelukast,correct,False
+Montene,Montane,False,montene,montelukast,montelukast,correct,False
+Montene,Montene,True,montene,montelukast,montelukast,correct,False
+Montene,Montene,True,montene,montelukast,montelukast,correct,False
+Montene,Montene,True,montene,montelukast,montelukast,correct,False
+Motigut,Motigut,True,motigut,domperidone,domperidone,correct,False
+Motigut,Montigel,False,montil,domperidone,promethazine,substituted,True
+moxilin,moxilin,True,moxilin,amoxicillin,amoxicillin,correct,False
+myolax,Cinam plus,False,,tolperisone,,abstain,False
+Myolax,myolax,True,myolax,tolperisone,tolperisone,correct,False
+Myolax,myolax,True,myolax,tolperisone,tolperisone,correct,False
+nalbun,Nalbun.2,False,nalbutin 2,nalbuphine,nalbuphine,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,NAPA,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa,dapa,False,,acetaminophen,,abstain,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,wapa,False,,acetaminophen,,abstain,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+napa,Napa,True,napa,acetaminophen,acetaminophen,correct,False
+Napa Extend,Napa Extend,True,napa extend,acetaminophen,acetaminophen,correct,False
+Naprox,Esprazo,False,esprazo,naproxen,esomeprazole,substituted,True
+Naprox,Naprox,True,naprox,naproxen,naproxen,correct,False
+Naprox,Naprox,True,naprox,naproxen,naproxen,correct,False
+Naprox,Naprox,True,naprox,naproxen,naproxen,correct,False
+Neuro B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro B,Neuro-D,False,neuro b,vitamin,vitamin,correct,False
+Neuro B,Neuro-G,False,neuro b,vitamin,vitamin,correct,False
+Neuro B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro B,Neuro B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro,False,euro,vitamin,erythromycin,substituted,True
+Neuro-B,Neuros,False,,vitamin,,abstain,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,NEURO-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Nurob,False,,vitamin,,abstain,False
+Neuro-B,Neuro-B,True,neuro b,vitamin,vitamin,correct,False
+Neuro-B,Neuro,False,euro,vitamin,erythromycin,substituted,True
+neurolin,Neurobin so,False,,pregabalin,,abstain,False
+Neurolin,Nemolin,False,,pregabalin,,abstain,False
+Neurolin,Neumolin,False,neurolin,pregabalin,pregabalin,correct,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,Neke,False,,esomeprazole,,abstain,False
+Nexe,Next,False,,esomeprazole,,abstain,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,Nexium,False,exium,esomeprazole,esomeprazole,correct,False
+Nexe,Nepe,False,,esomeprazole,,abstain,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nexap,False,,esomeprazole,,abstain,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nepe,False,,esomeprazole,,abstain,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nene,False,,esomeprazole,,abstain,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+nexe,Nexe,True,nexe,esomeprazole,esomeprazole,correct,False
+Nexum,Nexium,False,exium,esomeprazole,esomeprazole,correct,False
+Nexum,Esprazo,False,esprazo,esomeprazole,esomeprazole,correct,False
+Nexum,Nexum,True,nexum,esomeprazole,esomeprazole,correct,False
+nexum,Momcare,False,omecare,esomeprazole,omeprazole,substituted,False
+Nexum,Nexum,True,nexum,esomeprazole,esomeprazole,correct,False
+Nexum,nexum,True,nexum,esomeprazole,esomeprazole,correct,False
+Nexum,Nexum,True,nexum,esomeprazole,esomeprazole,correct,False
+Nexum,Nexum,True,nexum,esomeprazole,esomeprazole,correct,False
+Nexum,Nexum,True,nexum,esomeprazole,esomeprazole,correct,False
+Nidipine SR,Nidipine sr,True,nidipine sr,nifedipine,nifedipine,correct,False
+Normens,Normetg,False,,norethisterone,,abstain,False
+nuloc,Nuloc,True,nuloc,esomeprazole,esomeprazole,correct,False
+Nutridex,Nutridex,True,nutridex,dextrose,dextrose,correct,False
+Nutridex,Nutridex,True,nutridex,dextrose,dextrose,correct,False
+Nystat,Nystat,True,nystat,nystatin,nystatin,correct,False
+Omep,Robac,False,probac,omeprazole,cefuroxime,substituted,True
+Omep,omsp,False,,omeprazole,,abstain,False
+Omep,Omep,True,omep,omeprazole,omeprazole,correct,False
+Omep,omep,True,omep,omeprazole,omeprazole,correct,False
+Omep,omep,True,omep,omeprazole,omeprazole,correct,False
+omep,Omer,False,ome,omeprazole,omeprazole,correct,False
+omep,ömer,False,,omeprazole,,abstain,False
+omep,Omer,False,ome,omeprazole,omeprazole,correct,False
+omep,Omez,False,mez,omeprazole,metronidazole,substituted,True
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,omeprazol,False,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,OMEPRVAZOLE,False,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omep,False,omep,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omeprazole,Rupic 20,False,,omeprazole,,abstain,False
+Omeprazole,Omer 20,False,,omeprazole,,abstain,False
+Omeprazole,Omepbron,False,,omeprazole,,abstain,False
+Omeprazole,Omepra,False,omepra,omeprazole,omeprazole,correct,False
+Omeprazole,Omepron,False,omecron,omeprazole,omeprazole,correct,False
+Omeprazole,Omefen,False,,omeprazole,,abstain,False
+Omeprazole,omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+omeprazole,Omeprazole,True,omeprazole,omeprazole,omeprazole,correct,False
+Omidon,Omidon,True,omidon,domperidone,domperidone,correct,False
+Omidon,Omi's 20,False,,domperidone,,abstain,False
+Orofer,Orofer,True,orofer,elemental + folic acid + vitamin + zinc,elemental + folic acid + vitamin + zinc,correct,False
+p/c,P/C,True,p c,acetaminophen + caffeine,acetaminophen + caffeine,correct,False
+p/c,P/C,True,p c,acetaminophen + caffeine,acetaminophen + caffeine,correct,False
+p/c,PIC,False,,acetaminophen + caffeine,,abstain,False
+p/c,P/C,True,p c,acetaminophen + caffeine,acetaminophen + caffeine,correct,False
+Paloxi,Paloxi,True,paloxi,palonosetron,palonosetron,correct,False
+Paloxi,Paloxi,True,paloxi,palonosetron,palonosetron,correct,False
+Paloxi,Paloxi,True,paloxi,palonosetron,palonosetron,correct,False
+Pantonix,Pantornix,False,,,,abstain,False
+Pantonix,Pantenix,False,pantex,,pantoprazole,substituted,True
+PG,PG,True,pg,pregabalin,pregabalin,correct,False
+phylopen,phylopen,True,phylopen,flucloxacillin,flucloxacillin,correct,False
+Phylopen-Ds,phylogenesis,False,,flucloxacillin,,abstain,False
+Povital,Remmo 20,False,,vitamin,,abstain,False
+Povital,Povital,True,povital,vitamin,vitamin,correct,False
+Povital,Povital,True,povital,vitamin,vitamin,correct,False
+Pronex,Pronex,True,pronex,esomeprazole,esomeprazole,correct,False

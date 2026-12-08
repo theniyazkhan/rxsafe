@@ -81,6 +81,17 @@ def fig_propagation() -> None:
             x = sub["realised_name_cer"] * 100
             ax.fill_between(x, sub[m + "_lo"], sub[m + "_hi"], color=C[i], alpha=.15, lw=0)
             ax.plot(x, sub[m], color=C[i], marker=MARK[i], label=lab)
+        gem = t[(t.pool == pool) & (t.model.astype(str).str.endswith(".json"))]
+        if not gem.empty:
+            ax.plot(gem["realised_name_cer"] * 100, gem["ddi_swr"], color=INK2,
+                    ls=":", lw=1.6, label="SWR, Gemini-measured error pattern")
+        op = "results/recognition/confusion_gemini.json"
+        if os.path.exists(op):
+            import json
+            g_cer = json.load(open(op))["corpus_cer"] * 100
+            ax.axvline(g_cer, color=INK2, lw=1, ls="--")
+            ax.text(g_cer + 0.3, 0.84, f"Gemini measured\nCER {g_cer:.1f}%", fontsize=8,
+                    color=INK, va="top")
         uni = t[(t.pool == pool) & (t.model == "uniform")]
         if not uni.empty:
             ax.plot(uni["realised_name_cer"] * 100, uni["ddi_swr"], color=C[0],
