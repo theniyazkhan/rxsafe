@@ -1,0 +1,370 @@
+pool,error_source,gold_brand,intended_generic,resolved_brand,dispensed_generic,intended_class,dispensed_class,times_seen,example_misreading,share_adding_interaction,example_added,example_lost
+A,normalisation,Ebas,ebastine,eba,betacarotene + minerals) + vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,344,Ebas,0.09302325581395349,vitamin e+dexamethasone (minor),
+A,normalisation,Dinate,fexofenadine,sodinate,sodium bicarbonate,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,320,Dinate,0.321875,sodium bicarbonate+glyburide (moderate),fexofenadine+aluminum hydroxide (moderate); fexofenadine+magnesium hydroxide (moderate)
+A,normalisation,Melix,meloxicam,meltix,flupenthixol + melitracen,unknown,Central nervous system drugs,310,Melix,0.0,,meloxicam+metformin (moderate)
+A,normalisation,Mefen,mefenamic acid,metfen,metformin,unknown,Endocrine & Metabolic System drugs,303,Mefen,0.40924092409240925,metformin+glyburide (moderate),mefenamic acid+glyburide (moderate)
+A,normalisation,Protor,bisoprolol,probitor,omeprazole,unknown,Gastrointestinal system drugs,281,Protor,0.33451957295373663,omeprazole+diazepam (moderate),bisoprolol+dexamethasone (moderate); bisoprolol+empagliflozin (moderate)
+A,normalisation,Becomax,vitamin b,secomax,cefuroxime,unknown,Antimicrobial drugs,268,Becomax,0.5895522388059702,cefuroxime+pantoprazole (moderate),
+A,normalisation,Xenar,naproxen,enar,esomeprazole + naproxen,unknown,Drugs for Bone Formation & Bone Disorders,259,Xenar,0.6061776061776062,naproxen+omeprazole (moderate),naproxen+omeprazole (moderate)
+A,normalisation,Aristovit,multivitamin,aristovit b,vitamin b,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,254,Aristovit,0.0,,
+A,normalisation,Passe,lorazepam,pase,clonazepam,unknown,Central nervous system drugs,228,Passe,0.3201754385964912,clonazepam+omeprazole (moderate),lorazepam+cetirizine (moderate)
+A,normalisation,Securin,gliclazide,secrin,glimepiride,unknown,Endocrine & Metabolic System drugs,199,Securin,0.8341708542713567,glimepiride+empagliflozin (moderate); glimepiride+salmeterol (moderate),
+A,normalisation,Trulimax,azithromycin,trulax,levosalbutamol,unknown,Respiratory system drugs,199,Trulimax,0.38190954773869346,levosalbutamol+ondansetron (moderate),azithromycin+ondansetron (moderate); azithromycin+amoxicillin (minor)
+A,normalisation,Asmasol,salbutamol,plasmasol,poly starch + sodium chloride,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,167,Asmasol,0.0,,salbutamol+ondansetron (moderate); salbutamol+bisoprolol (moderate)
+A,normalisation,Digicon,simethicone,dixicon,nalidixic acid,unknown,Gastrointestinal system drugs,159,Digicon,0.3333333333333333,nalidixic acid+metformin (moderate),
+A,recognition,Aristovit,multivitamin,aristovit b,vitamin b,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,34,Aristoavit,0.0,,
+A,recognition,Trulimax,azithromycin,trulax,levosalbutamol,unknown,Respiratory system drugs,33,Trultmax,0.36363636363636365,levosalbutamol+salbutamol (moderate),azithromycin+metronidazole (minor)
+A,recognition,Securin,gliclazide,secrin,glimepiride,unknown,Endocrine & Metabolic System drugs,28,Securinv,0.8928571428571429,glimepiride+esomeprazole (minor); glimepiride+salmeterol (moderate); glimepiride+ciprofloxacin (major),
+A,recognition,Passe,lorazepam,pase,clonazepam,unknown,Central nervous system drugs,27,Pasye,0.2222222222222222,clonazepam+omeprazole (moderate),lorazepam+cetirizine (moderate)
+A,recognition,Ebas,ebastine,eba,betacarotene + minerals) + vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,25,Ebaz,0.04,vitamin e+dexamethasone (minor),
+A,recognition,Carvedil,carvedilol,cardil,diltiazem,unknown,Cardiovascular system drugs,23,Carwedil,0.043478260869565216,diltiazem+pioglitazone (moderate),
+A,recognition,Neugabin,pregabalin,neubin,vitamin,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,23,Neugebin,0.0,,pregabalin+cetirizine (moderate)
+A,recognition,Seclo,omeprazole,eclo,clobetasol,Gastrointestinal system drugs,Drugs acting on Skin,22,zeclo,0.0,,omeprazole+ciprofloxacin (minor)
+A,recognition,Montene,montelukast,moniten,isosorbide mononitrate,Respiratory system drugs,Cardiovascular system drugs,21,Monten,0.2857142857142857,isosorbide mononitrate+omeprazole (minor),montelukast+metronidazole (moderate)
+A,recognition,Ecap,vitamin e,eca,betacarotene + minerals) + vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,21,Ecaq,0.0,,
+A,recognition,Comet,metformin,omet,omeprazole,Endocrine & Metabolic System drugs,Gastrointestinal system drugs,20,domet,0.2,omeprazole+atorvastatin (moderate),metformin+salmeterol (moderate)
+A,recognition,Anzitor,atorvastatin,azitor,azithromycin,Cardiovascular system drugs,Antimicrobial drugs,20,Arzitor,0.5,azithromycin+ondansetron (moderate); azithromycin+amoxicillin (minor),atorvastatin+omeprazole (moderate)
+A,recognition,Becomax,vitamin b,secomax,cefuroxime,unknown,Antimicrobial drugs,18,hecomax,0.5,cefuroxime+esomeprazole (moderate),
+A,recognition,Xenar,naproxen,enar,esomeprazole + naproxen,unknown,Drugs for Bone Formation & Bone Disorders,17,enaer,0.5294117647058824,esomeprazole+glyburide (minor); naproxen+esomeprazole (moderate); naproxen+glyburide (moderate),naproxen+esomeprazole (moderate); naproxen+glyburide (moderate)
+A,recognition,Neuro-B,vitamin b1 b6,nervo b,vitamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,17,Nearo-B,0.0,,
+A,recognition,Xpa,acetaminophen,kpam,bromazepam,Central nervous system drugs,Central nervous system drugs,15,kpa,0.0,,
+A,recognition,Calbo D,calcium carbonate + cholecalciferol,calbo c,calcium carbonate + calcium gluconate + vitamin-c,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,15,Calbo l,0.3333333333333333,calcium carbonate+diltiazem (moderate); calcium gluconate+diltiazem (moderate),calcium carbonate+diltiazem (moderate)
+A,recognition,Atizin,cetirizine,atin,atenolol,unknown,Cardiovascular system drugs,14,Atizn,0.14285714285714285,atenolol+salbutamol (moderate),cetirizine+tramadol (moderate)
+A,recognition,Securin,gliclazide,curin,levocetirizine,unknown,Allergy & Immune System,14,Scurin,0.35714285714285715,levocetirizine+pregabalin (moderate),
+A,recognition,Digicon,simethicone,dixicon,nalidixic acid,unknown,Gastrointestinal system drugs,14,Diqicon,0.21428571428571427,nalidixic acid+metformin (moderate),
+A,recognition,Ometid,omeprazole,olmetic,olmesartan,Gastrointestinal system drugs,Cerebrovascular System Drugs,13,Ometic,0.3076923076923077,olmesartan+diclofenac (moderate),omeprazole+diazepam (moderate)
+A,recognition,Protor,bisoprolol,probitor,omeprazole,unknown,Gastrointestinal system drugs,13,Proior,0.3076923076923077,omeprazole+diazepam (moderate),bisoprolol+salbutamol (moderate)
+A,recognition,Denaz,desloratadine,denac,diclofenac,unknown,Drugs for Bone Formation & Bone Disorders,12,Dena,0.6666666666666666,diclofenac+propranolol (moderate),
+A,recognition,Comet,metformin,omel,omeprazole,Endocrine & Metabolic System drugs,Gastrointestinal system drugs,11,Comel,0.5454545454545454,omeprazole+naproxen (moderate); omeprazole+ciprofloxacin (minor),metformin+naproxen (moderate); metformin+ciprofloxacin (moderate)
+A,recognition,Zimax,azithromycin,imax,esomeprazole,Antimicrobial drugs,Gastrointestinal system drugs,11,simax,0.36363636363636365,esomeprazole+fenofibrate (moderate),azithromycin+ondansetron (moderate)
+A,recognition,Digicon,simethicone,tigicon,fenofibrate,unknown,Cardiovascular system drugs,11,cigicon,0.45454545454545453,fenofibrate+pantoprazole (moderate); fenofibrate+montelukast (moderate),
+A,recognition,Naprox,naproxen,neoprox,cefpodoxime,Drugs for Bone Formation & Bone Disorders,Antimicrobial drugs,11,Noproxk,0.45454545454545453,cefpodoxime+pantoprazole (moderate),naproxen+pantoprazole (moderate)
+A,recognition,Moxacil,amoxicillin,doxacil,doxycycline,Antimicrobial drugs,Antimicrobial drugs,11,woxacil,0.18181818181818182,doxycycline+calcium carbonate (moderate),amoxicillin+azithromycin (minor)
+A,recognition,Metfo,metformin,metco,metronidazole,Endocrine & Metabolic System drugs,Antimicrobial drugs,11,Meto,0.8181818181818182,metronidazole+ciprofloxacin (minor); metronidazole+salbutamol (minor); metronidazole+atorvastatin (moderate); metronidazole+montelukast (moderate),metformin+ciprofloxacin (moderate); metformin+naproxen (moderate); metformin+salbutamol (moderate)
+A,recognition,Osartil,losartan,valsartil,valsartan,unknown,Cerebrovascular System Drugs,10,asartil,0.0,,
+A,recognition,Linap,linagliptin,lap,lansoprazole,unknown,Gastrointestinal system drugs,10,Liap,0.2,lansoprazole+diltiazem (moderate); lansoprazole+atorvastatin (moderate),linagliptin+salbutamol (moderate); linagliptin+dexamethasone (moderate)
+A,recognition,Fexo,fexofenadine,lexlo,levofloxacin,Allergy & Immune System,Antimicrobial drugs,10,lexo,0.8,levofloxacin+tramadol (major),
+A,recognition,Alatrol,cetirizine,letrol,letrozole,Allergy & Immune System,Carcinochemotherapeutic & Cytotoxic immunosuppressants,9,ltrol,0.0,,cetirizine+clonazepam (moderate)
+A,recognition,Denaz,desloratadine,defaz,folic acid + zinc,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,9,Deaz,0.0,,
+A,recognition,Protor,bisoprolol,protear,povidone,unknown,Eye preparations,9,Protar,0.0,,bisoprolol+salbutamol (moderate)
+A,recognition,Bizoran,olmesartan + amlodipine,bisoren,bisoprolol,Cardiovascular system drugs,Cardiovascular system drugs,9,Bisoran,0.0,,
+A,recognition,Xenid,diazepam,nid,zinc sulfate,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,9,enid,0.0,,diazepam+omeprazole (moderate); diazepam+aluminum hydroxide (minor); diazepam+magnesium hydroxide (minor)
+A,recognition,Cetron,cetirizine,cero,ciprofloxacin,unknown,Antimicrobial drugs,8,Cero,0.875,ciprofloxacin+linagliptin (moderate); ciprofloxacin+metronidazole (minor),cetirizine+pregabalin (moderate)
+A,recognition,Denaz,desloratadine,dana,danazol,unknown,Endocrine & Metabolic System drugs,8,Danaz,0.125,danazol+pioglitazone (moderate),
+A,recognition,Opton,esomeprazole,toplon,gemefloxacin,Gastrointestinal system drugs,Antimicrobial drugs,8,Oplon,0.0,,esomeprazole+atorvastatin (moderate)
+A,recognition,Onset,ondansetron,lonet,atenolol,unknown,Cardiovascular system drugs,8,Onet,0.375,atenolol+salbutamol (moderate),ondansetron+sertraline (major); ondansetron+salbutamol (moderate)
+A,recognition,Dilzem,diltiazem,diazem,diazepam,unknown,Central nervous system drugs,8,Dizem,0.875,diazepam+aluminum hydroxide (minor); diazepam+magnesium hydroxide (minor); diazepam+omeprazole (moderate),
+A,recognition,Cetron,cetirizine,caron,ferrous sulfate anhydrous + folic acid,unknown,Drugs for Anemia & other blood disorders,8,Catron,0.375,ferrous sulfate anhydrous+omeprazole (moderate); ferrous sulfate anhydrous+esomeprazole (moderate),cetirizine+pregabalin (moderate)
+A,recognition,Combitrol,linagliptin + metformin,colitrol,calcitriol,unknown,Drugs for Bone Formation & Bone Disorders,8,Cobitrol,0.25,calcitriol+cholecalciferol (major),linagliptin+salbutamol (moderate); metformin+salbutamol (moderate)
+A,recognition,Cefron,cefradine,ceflon,cefaclor,unknown,Antimicrobial drugs,8,Cefon,0.0,,
+A,recognition,Voltagel,diclofenac,colagel,l-lysine,unknown,Drugs acting on Skin,8,oltagel,0.0,,diclofenac+diltiazem (moderate); diclofenac+ciprofloxacin (moderate); diclofenac+metformin (moderate)
+A,recognition,Calbo D,calcium carbonate + cholecalciferol,calcibo d,calcium + cholecalciferol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,8,Cacbo D,0.0,,calcium carbonate+bisoprolol (moderate); calcium carbonate+clonazepam (minor)
+A,recognition,Becomax,vitamin b,bacmax,baclofen,unknown,Musculo-Skeletal System,8,Bacomax,0.0,,
+A,recognition,Pyrex,acetaminophen,tyrex,guaiphenesin + pseudoephedrine + triprolidine,unknown,Respiratory system drugs,8,yrex,0.625,pseudoephedrine+propranolol (moderate),
+A,recognition,Ace Plus,acetaminophen + caffeine,ec plus,vitamin + vitamin e,Anesthetics & Neuromuscular blocking drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,8,ece Plus,0.125,vitamin e+dexamethasone (minor),caffeine+diazepam (minor); caffeine+ciprofloxacin (moderate)
+A,recognition,Ace,acetaminophen,anca,cefprozil,Central nervous system drugs,Antimicrobial drugs,8,Aca,0.0,,
+A,recognition,Fexo,fexofenadine,fea,acetaminophen,Allergy & Immune System,Central nervous system drugs,8,Fexa,0.0,,fexofenadine+aluminum hydroxide (moderate); fexofenadine+magnesium hydroxide (moderate)
+A,recognition,Ace,acetaminophen,loce,levofloxacin,Central nervous system drugs,Antimicrobial drugs,8,oce,1.0,levofloxacin+pioglitazone (moderate),
+A,recognition,Gliben,glyburide,iben,ibuprofen,unknown,Drugs for Bone Formation & Bone Disorders,8,liben,0.625,ibuprofen+diclofenac (moderate); ibuprofen+losartan (moderate),glyburide+salbutamol (moderate); glyburide+diclofenac (moderate)
+A,recognition,Moxacil,amoxicillin,magacil,magaldrate,Antimicrobial drugs,Gastrointestinal system drugs,8,Maxacil,0.625,magaldrate+bisoprolol (minor),amoxicillin+azithromycin (minor)
+A,recognition,Calbo,calcium carbonate,alba,albendazole,unknown,Antimicrobial drugs,7,Calba,0.0,,calcium carbonate+diazepam (minor); calcium carbonate+bisoprolol (moderate)
+A,recognition,Napa,acetaminophen,nop,lisinopril,Central nervous system drugs,Cardiovascular system drugs,7,Nopa,0.14285714285714285,lisinopril+linagliptin (moderate); lisinopril+diclofenac (moderate),
+A,recognition,Domin,domperidone,daomin,metformin,Gastrointestinal system drugs,Endocrine & Metabolic System drugs,7,Damin,0.7142857142857143,metformin+mefenamic acid (moderate); metformin+ciprofloxacin (moderate),
+A,recognition,Denaz,desloratadine,ena,aceclofenac,unknown,Drugs for Bone Formation & Bone Disorders,7,enaz,0.0,,
+A,recognition,Digicon,simethicone,algicon,alginate + potassium bicarbonate,unknown,Gastrointestinal system drugs,7,ligicon,0.5714285714285714,potassium bicarbonate+losartan (major),
+A,recognition,Melix,meloxicam,meltix,flupenthixol + melitracen,unknown,Central nervous system drugs,7,Meltx,0.0,,meloxicam+metformin (moderate)
+A,recognition,Aknofen,aceclofenac,kofen,ketotifen,unknown,Respiratory system drugs,7,knofen,0.0,,
+A,recognition,Neocip,ciprofloxacin,neocin,bacitracin + neomycin,unknown,Drugs acting on Skin,7,Neoci,0.2857142857142857,neomycin+esomeprazole (moderate); neomycin+rabeprazole (moderate),ciprofloxacin+salbutamol (moderate); ciprofloxacin+metformin (moderate)
+A,recognition,Serta,sertraline,septa,cefradine,unknown,Antimicrobial drugs,7,Seta,0.0,,sertraline+ondansetron (major); sertraline+salbutamol (moderate)
+A,recognition,Aristovit,multivitamin,restovit,vitamin b,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,7,ristovit,0.0,,
+A,recognition,Melix,meloxicam,melin,promethazine,unknown,Central nervous system drugs,7,Meli,0.5714285714285714,promethazine+ondansetron (moderate),meloxicam+dexamethasone (moderate); meloxicam+glyburide (moderate)
+A,recognition,Comet,metformin,combat,brimonidine + timolol,Endocrine & Metabolic System drugs,Eye preparations,7,Comat,0.42857142857142855,timolol+salbutamol (major),metformin+mefenamic acid (moderate); metformin+salbutamol (moderate)
+A,recognition,Napa,acetaminophen,napro,naproxen,Central nervous system drugs,Drugs for Bone Formation & Bone Disorders,7,Napo,0.8571428571428571,naproxen+metformin (moderate),
+A,recognition,Cetron,cetirizine,metron,metronidazole,unknown,Antimicrobial drugs,7,etron,0.42857142857142855,metronidazole+ondansetron (minor),cetirizine+pregabalin (moderate)
+A,recognition,Sergel,esomeprazole,segal,fluconazole,Gastrointestinal system drugs,Antimicrobial drugs,6,Sergal,1.0,fluconazole+salbutamol (moderate),esomeprazole+diazepam (moderate)
+A,recognition,Ace Plus,acetaminophen + caffeine,anlet plus,acetylsalicylic acid + clopidogrel,Anesthetics & Neuromuscular blocking drugs,Cardiovascular system drugs,6,Ale Plus,0.6666666666666666,acetylsalicylic acid+pantoprazole (minor); clopidogrel+pantoprazole (moderate),
+A,recognition,Serta,sertraline,erata,levetiracetam,unknown,Central nervous system drugs,6,erta,0.0,,sertraline+ondansetron (major); sertraline+salbutamol (moderate)
+A,recognition,Mefen,mefenamic acid,masfen,ketotifen,unknown,Respiratory system drugs,6,Mafen,0.0,,mefenamic acid+metformin (moderate)
+A,recognition,Fenat,ketotifen,feva,acetaminophen,Respiratory system drugs,Central nervous system drugs,6,Fevat,0.0,,
+A,recognition,Finix,rabeprazole,alinix,nitazoxanide,Gastrointestinal system drugs,Gastrointestinal system drugs,6,linix,0.16666666666666666,nitazoxanide+lorazepam (moderate),
+A,recognition,Mefen,mefenamic acid,kefen,ketoprofen,unknown,Drugs for Bone Formation & Bone Disorders,6,efen,0.3333333333333333,ketoprofen+metformin (moderate),mefenamic acid+metformin (moderate)
+A,recognition,Ondron,ondansetron,nandron,nandrolone,unknown,Drugs for Bone Formation & Bone Disorders,6,Oandron,0.0,,ondansetron+azithromycin (moderate)
+A,recognition,Pyrex,acetaminophen,eprex,epoetin + erythropoietin,unknown,Drugs for Anemia & other blood disorders,6,Prex,0.0,,
+A,recognition,Xenid,diazepam,xcid,calcium carbonate,unknown,Drugs for Bone Formation & Bone Disorders,6,Xcnid,0.8333333333333334,calcium carbonate+amlodipine (moderate),diazepam+cetirizine (moderate)
+A,recognition,Renova,acetaminophen,renola,ranolazine,Central nervous system drugs,Cardiovascular system drugs,6,Renoa,0.5,ranolazine+ondansetron (moderate); ranolazine+salbutamol (moderate); ranolazine+magnesium hydroxide (moderate),
+A,recognition,Provair,montelukast,procain,proparacaine,Respiratory system drugs,Eye preparations,6,Provain,0.0,,montelukast+metronidazole (moderate)
+A,recognition,Pantid,pantoprazole,pentabid,isosorbide mononitrate,Gastrointestinal system drugs,Cardiovascular system drugs,6,Pentid,0.0,,pantoprazole+atorvastatin (moderate)
+A,recognition,Odaz,azithromycin,colaz,albendazole,Antimicrobial drugs,Antimicrobial drugs,6,Olaz,0.16666666666666666,albendazole+dexamethasone (minor),
+A,recognition,Easium,diazepam,alsium,clobazam,Central nervous system drugs,Central nervous system drugs,6,asium,0.3333333333333333,clobazam+esomeprazole (moderate),diazepam+esomeprazole (moderate)
+A,recognition,Tofen,ketotifen,clofen,diclofenac,Respiratory system drugs,Drugs for Bone Formation & Bone Disorders,5,lofen,1.0,diclofenac+bisoprolol (moderate); diclofenac+ciprofloxacin (moderate),
+A,recognition,Alatrol,cetirizine,alurol,allopurinol,Allergy & Immune System,Musculo-Skeletal System,5,Alutrol,0.0,,cetirizine+clonazepam (moderate)
+A,recognition,Tamip,acetaminophen,amlip,amlodipine + atorvastatin,unknown,Cardiovascular system drugs,5,amip,0.4,amlodipine+dexamethasone (moderate); atorvastatin+pantoprazole (moderate); atorvastatin+esomeprazole (moderate); atorvastatin+dexamethasone (moderate),
+A,recognition,Atizin,cetirizine,azin,azithromycin,unknown,Antimicrobial drugs,5,Aizin,0.4,azithromycin+metronidazole (minor),cetirizine+pregabalin (moderate); cetirizine+clonazepam (moderate)
+A,recognition,Indever,propranolol,clindaver,clindamycin,Cardiovascular system drugs,Antimicrobial drugs,5,Indaver,0.0,,propranolol+salbutamol (major)
+A,recognition,Fexo,fexofenadine,felo,baclofen,Allergy & Immune System,Musculo-Skeletal System,5,Feo,0.0,,
+A,recognition,Onset,ondansetron,moset,cetirizine,unknown,Allergy & Immune System,5,Oset,0.6,cetirizine+diazepam (moderate),ondansetron+azithromycin (moderate)
+A,recognition,Cetron,cetirizine,letrogen,letrozole,unknown,Carcinochemotherapeutic & Cytotoxic immunosuppressants,5,letron,0.0,,cetirizine+pregabalin (moderate)
+A,recognition,Clofen,diclofenac,celofen,aceclofenac,Drugs for Bone Formation & Bone Disorders,Drugs for Bone Formation & Bone Disorders,5,elofen,0.0,,diclofenac+metformin (moderate)
+A,recognition,Omidon,domperidone,amidron,amiodarone,Gastrointestinal system drugs,Cardiovascular system drugs,5,amidon,0.4,amiodarone+montelukast (moderate),
+A,recognition,Digicon,simethicone,dicon,glyburide,unknown,Endocrine & Metabolic System drugs,5,Digcon,1.0,glyburide+ciprofloxacin (major); glyburide+metformin (moderate),
+A,recognition,Cefron,cefradine,defiron,iron sucrose,unknown,Drugs for Anemia & other blood disorders,5,defron,0.0,,
+A,recognition,Dexivant,dexlansoprazole,flexivan,aceclofenac,unknown,Drugs for Bone Formation & Bone Disorders,5,lexivant,0.0,,
+A,recognition,Neobion,vitamin b1 b6,neubin,vitamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,5,Neubion,0.0,,
+A,recognition,Protor,bisoprolol,pronor,finasteride,unknown,Genito-urinary system drugs,5,Proor,0.0,,bisoprolol+salbutamol (moderate)
+A,recognition,Carvedil,carvedilol,cordil,amlodipine,unknown,Cardiovascular system drugs,5,Corvedil,0.0,,
+A,recognition,Cefron,cefradine,cero,ciprofloxacin,unknown,Antimicrobial drugs,5,Cefro,0.4,ciprofloxacin+ondansetron (moderate); ciprofloxacin+salbutamol (moderate),
+A,recognition,Aknofen,aceclofenac,anafen,ibuprofen,unknown,Drugs for Bone Formation & Bone Disorders,5,Aknafen,0.6,ibuprofen+olmesartan (moderate); ibuprofen+amlodipine (moderate),
+A,recognition,Ace,acetaminophen,alve,alverine,Central nervous system drugs,Gastrointestinal system drugs,5,Ale,0.0,,
+A,recognition,Xenar,naproxen,ena,aceclofenac,unknown,Drugs for Bone Formation & Bone Disorders,4,Xena,0.0,,naproxen+metformin (moderate)
+A,recognition,Provair,montelukast,proval,valproic acid,Respiratory system drugs,Central nervous system drugs,4,Provalr,0.75,valproic acid+cetirizine (moderate),
+A,recognition,Calbo,calcium carbonate,cab,amlodipine,unknown,Cardiovascular system drugs,4,Calb,0.25,amlodipine+diclofenac (moderate),calcium carbonate+amlodipine (moderate)
+A,recognition,Ace,acetaminophen,azee,azithromycin,Central nervous system drugs,Antimicrobial drugs,4,Aee,0.25,azithromycin+amoxicillin (minor),
+A,recognition,Xenid,diazepam,xanide,nitazoxanide,unknown,Gastrointestinal system drugs,4,Xanid,0.0,,diazepam+esomeprazole (moderate); diazepam+cetirizine (moderate)
+A,recognition,Calbo,calcium carbonate,scabo,ivermectin,unknown,Antimicrobial drugs,4,Cabo,0.0,,calcium carbonate+propranolol (moderate); calcium carbonate+amlodipine (moderate)
+A,recognition,Seclo,omeprazole,sapclo,aceclofenac,Gastrointestinal system drugs,Drugs for Bone Formation & Bone Disorders,4,Saclo,0.0,,omeprazole+atorvastatin (moderate)
+A,recognition,Telfast,fexofenadine,tetrafast,tetracycline,Allergy & Immune System,Antimicrobial drugs,4,Tetfast,0.0,,
+A,recognition,Sergel,esomeprazole,sugel,aluminum hydroxide + magnesium hydroxide,Gastrointestinal system drugs,Gastrointestinal system drugs,4,Seugel,1.0,aluminum hydroxide+atorvastatin (minor); aluminum hydroxide+lorazepam (minor); aluminum hydroxide+atorvastatin (minor); magnesium hydroxide+atorvastatin (minor); magnesium hydroxide+lorazepam (minor); magnesium hydroxide+atorvastatin (minor),esomeprazole+atorvastatin (moderate); esomeprazole+atorvastatin (moderate)
+A,recognition,Ebas,ebastine,febus,febuxostat,unknown,Musculo-Skeletal System,4,Ebus,0.0,,
+A,recognition,Cefron,cefradine,caron,ferrous sulfate anhydrous + folic acid,unknown,Drugs for Anemia & other blood disorders,4,Cafron,0.0,,
+A,recognition,Fexo,fexofenadine,fcx,flucloxacillin,Allergy & Immune System,Antimicrobial drugs,4,Fcxa,0.0,,fexofenadine+aluminum hydroxide (moderate); fexofenadine+magnesium hydroxide (moderate)
+A,recognition,Ecap,vitamin e,lap,lansoprazole,unknown,Gastrointestinal system drugs,4,Elap,0.0,,
+A,recognition,Esonix,esomeprazole,rasonix,rabeprazole,Gastrointestinal system drugs,Gastrointestinal system drugs,4,asonix,0.0,,
+A,recognition,Fast,acetaminophen,ost,vitamin,Central nervous system drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,4,Fost,0.0,,
+A,recognition,Maxpro,esomeprazole,napro,naproxen,Gastrointestinal system drugs,Drugs for Bone Formation & Bone Disorders,4,naxpro,0.5,naproxen+metformin (moderate),
+A,recognition,Comet,metformin,ecomet,econazole,Endocrine & Metabolic System drugs,Genito-urinary system drugs,4,eomet,0.0,,metformin+mefenamic acid (moderate); metformin+salbutamol (moderate)
+A,recognition,Cetron,cetirizine,ceto,betacarotene + minerals) + vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,4,Ceton,0.0,,
+A,recognition,Denaz,desloratadine,naz,fluconazole,unknown,Eye preparations,4,Dnaz,1.0,fluconazole+montelukast (moderate); fluconazole+azithromycin (moderate),
+A,recognition,Glucozone,pioglitazone,glucon,glyburide,unknown,Endocrine & Metabolic System drugs,4,Glucsone,0.75,glyburide+omeprazole (minor); glyburide+diclofenac (moderate); glyburide+propranolol (moderate),pioglitazone+diltiazem (moderate)
+A,recognition,Neobion,vitamin b1 b6,rebion,vitamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,4,reobion,0.0,,
+A,recognition,Zap,clonazepam,zep,zinc sulfate,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,3,Zep,0.0,,
+A,recognition,Mefen,mefenamic acid,mepen,meropenem,unknown,Antimicrobial drugs,3,Meen,0.0,,
+A,recognition,Bexitrol,salmeterol + fluticasone,exitra,guaiphenesin + pseudoephedrine + triprolidine,Respiratory system drugs,Respiratory system drugs,3,Bexitra,0.3333333333333333,pseudoephedrine+metformin (moderate); triprolidine+clonazepam (moderate),salmeterol+dexamethasone (minor)
+A,recognition,Cefron,cefradine,ceforan,cefpodoxime,unknown,Antimicrobial drugs,3,Cefran,0.3333333333333333,cefpodoxime+pantoprazole (moderate),
+A,recognition,Rosu,rosuvastatin,aros,aceclofenac,Cardiovascular system drugs,Drugs for Bone Formation & Bone Disorders,3,Ros,0.0,,rosuvastatin+atorvastatin (moderate)
+A,recognition,Ace,acetaminophen,adze,albendazole,Central nervous system drugs,Antimicrobial drugs,3,Ade,0.3333333333333333,albendazole+diltiazem (moderate),
+A,recognition,Tofen,ketotifen,liofen,baclofen,Respiratory system drugs,Musculo-Skeletal System,3,iofen,0.0,,
+A,recognition,Atizin,cetirizine,antismin,chlorpheniramine,unknown,Allergy & Immune System,3,Atisin,0.3333333333333333,chlorpheniramine+diazepam (moderate); chlorpheniramine+clonazepam (moderate),cetirizine+diazepam (moderate); cetirizine+clonazepam (moderate)
+A,recognition,Aristovit,multivitamin,ostovit,calcium carbonate + calcium lactate + cholecalciferol + vitamin-c,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,3,oristovit,0.3333333333333333,calcium carbonate+bisoprolol (moderate); calcium carbonate+diltiazem (moderate); calcium carbonate+clonazepam (minor); calcium lactate+bisoprolol (moderate); calcium lactate+diltiazem (moderate),
+A,recognition,Tigon,rosuvastatin,irigon,glycine irrigation,unknown,Genito-urinary system drugs,3,iigon,0.0,,rosuvastatin+metronidazole (moderate)
+A,recognition,Tamip,acetaminophen,tramp,acetaminophen + tramadol,unknown,Central nervous system drugs,3,Tamp,0.0,,
+A,recognition,Emcef,cefixime,mycef,cefradine,unknown,Antimicrobial drugs,3,mcef,0.0,,
+A,recognition,Aknofen,aceclofenac,axofen,fexofenadine,unknown,Allergy & Immune System,3,Axnofen,0.0,,
+A,recognition,Amodis,metronidazole,amo,amlodipine,Antimicrobial drugs,Cardiovascular system drugs,3,Amod,0.0,,metronidazole+montelukast (moderate)
+A,recognition,Flexi,aceclofenac,fexib,rofecoxib,Drugs for Bone Formation & Bone Disorders,Drugs for Bone Formation & Bone Disorders,3,Fexi,0.0,,
+A,recognition,Domin,domperidone,codmin,multivitamins,Gastrointestinal system drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,3,comin,0.0,,
+A,recognition,Dinate,fexofenadine,dinac,diclofenac,unknown,Eye preparations,3,Dinatc,0.3333333333333333,diclofenac+bisoprolol (moderate),
+A,recognition,Opton,esomeprazole,dopon,domperidone,Gastrointestinal system drugs,Gastrointestinal system drugs,3,Opon,0.0,,esomeprazole+naproxen (moderate); esomeprazole+fenofibrate (moderate)
+A,recognition,Neuro-B,vitamin b1 b6,euro,erythromycin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Gastrointestinal system drugs,3,Neuro-,1.0,erythromycin+fexofenadine (minor),
+A,recognition,Domin,domperidone,doquin,ciprofloxacin,Gastrointestinal system drugs,Antimicrobial drugs,3,Douin,0.6666666666666666,ciprofloxacin+linagliptin (moderate); ciprofloxacin+salbutamol (moderate); ciprofloxacin+linagliptin (moderate); ciprofloxacin+metformin (moderate); ciprofloxacin+metronidazole (minor),
+A,recognition,Monas,montelukast,eronas,erythromycin,Respiratory system drugs,Gastrointestinal system drugs,3,ronas,0.6666666666666666,erythromycin+atorvastatin (major),montelukast+dexamethasone (moderate)
+A,recognition,Napa,acetaminophen,napec,naproxen,Central nervous system drugs,Drugs for Bone Formation & Bone Disorders,3,Nape,0.3333333333333333,naproxen+metformin (moderate),
+A,recognition,Rosu,rosuvastatin,erosa,erythromycin,Cardiovascular system drugs,Gastrointestinal system drugs,2,Rosa,1.0,erythromycin+fexofenadine (minor),rosuvastatin+calcium carbonate (moderate); rosuvastatin+atorvastatin (moderate)
+A,recognition,Pyrex,acetaminophen,rex,betacarotene + minerals) + vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,2,qrex,0.0,,
+A,recognition,Protor,bisoprolol,e proton,esomeprazole,unknown,Gastrointestinal system drugs,2,Proton,0.0,,bisoprolol+salbutamol (moderate)
+A,recognition,Proceptin,omeprazole,peptin,zinc sulfate,Gastrointestinal system drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,2,Podeptin,0.0,,omeprazole+clonazepam (moderate); omeprazole+clonazepam (moderate); omeprazole+glyburide (minor)
+A,recognition,Bizoran,olmesartan + amlodipine,bioron,ferrous sulfate anhydrous,Cardiovascular system drugs,Drugs for Anemia & other blood disorders,2,Bizoron,0.5,ferrous sulfate anhydrous+omeprazole (moderate),
+A,recognition,Camlodin,amlodipine,amocin,amoxicillin,Cardiovascular system drugs,Antimicrobial drugs,2,damlocin,0.0,,
+A,recognition,Atova,atorvastatin,etovan,etoricoxib,Cardiovascular system drugs,Musculo-Skeletal System,2,etova,0.0,,atorvastatin+esomeprazole (moderate)
+A,recognition,Atova,atorvastatin,toma,ketotifen,Cardiovascular system drugs,Respiratory system drugs,2,Atoma,0.0,,
+A,recognition,Zimax,azithromycin,simox,amoxicillin,Antimicrobial drugs,Antimicrobial drugs,2,simx,0.0,,azithromycin+ondansetron (moderate)
+A,recognition,Xpa,acetaminophen,xpro,naproxen,Central nervous system drugs,Drugs for Bone Formation & Bone Disorders,2,Xpo,1.0,naproxen+omeprazole (moderate),
+A,recognition,Clofen,diclofenac,tofen,ketotifen,Drugs for Bone Formation & Bone Disorders,Respiratory system drugs,2,Ctofen,0.0,,diclofenac+diltiazem (moderate)
+A,recognition,Clofen,diclofenac,ceclofen,aceclofenac,Drugs for Bone Formation & Bone Disorders,Drugs for Bone Formation & Bone Disorders,2,Ccofen,0.0,,diclofenac+losartan (moderate); diclofenac+amlodipine (moderate)
+A,recognition,Ondron,ondansetron,odmon,montelukast,unknown,Respiratory system drugs,2,Ondmon,0.0,,
+A,recognition,Onset,ondansetron,anet,domperidone,unknown,Gastrointestinal system drugs,2,anzet,0.0,,
+A,recognition,Ciprocin,ciprofloxacin,clarocin,clarithromycin,Antimicrobial drugs,Antimicrobial drugs,2,Clqrocin,0.5,clarithromycin+dexamethasone (moderate),ciprofloxacin+dexamethasone (major); ciprofloxacin+diclofenac (moderate)
+A,recognition,Omidon,domperidone,povidone,povidone iodine,Gastrointestinal system drugs,Genito-urinary system drugs,2,Ovidon,0.0,,
+A,recognition,Neobion,vitamin b1 b6,nebinor,nebivolol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Cardiovascular system drugs,2,Neobior,0.5,nebivolol+salbutamol (moderate),
+A,recognition,Naprox,naproxen,emaprox,esomeprazole + naproxen,Drugs for Bone Formation & Bone Disorders,Drugs for Bone Formation & Bone Disorders,2,mapqrox,0.5,naproxen+omeprazole (moderate); naproxen+pantoprazole (moderate),naproxen+omeprazole (moderate); naproxen+pantoprazole (moderate)
+A,recognition,Metfo,metformin,mefa,mefenamic acid,Endocrine & Metabolic System drugs,Drugs for Bone Formation & Bone Disorders,2,Mefa,0.0,,metformin+salbutamol (moderate)
+A,recognition,Dinate,fexofenadine,lite,ispaghula,unknown,Gastrointestinal system drugs,2,liwte,0.0,,fexofenadine+aluminum hydroxide (moderate); fexofenadine+magnesium hydroxide (moderate)
+A,recognition,Dexatab,dexamethasone,dexatob,dexamethasone + tobramycin,Endocrine & Metabolic System drugs,Eye preparations,2,Dexatob,1.0,dexamethasone+montelukast (moderate); dexamethasone+losartan (moderate); tobramycin+omeprazole (moderate),dexamethasone+montelukast (moderate); dexamethasone+losartan (moderate)
+A,recognition,D-Rise,cholecalciferol,riz,cetirizine,unknown,Allergy & Immune System,2,-Rize,0.5,cetirizine+clonazepam (moderate),
+A,recognition,Onset,ondansetron,omet,omeprazole,unknown,Gastrointestinal system drugs,2,Omset,0.0,,
+A,recognition,Pantid,pantoprazole,lantid,lansoprazole,Gastrointestinal system drugs,Gastrointestinal system drugs,2,antid,0.0,,
+A,recognition,Lipicon,atorvastatin,algicon,alginate + potassium bicarbonate,Cardiovascular system drugs,Gastrointestinal system drugs,2,Ligicon,0.5,potassium bicarbonate+olmesartan (major),
+A,recognition,Finix,rabeprazole,flux,flucloxacillin,Gastrointestinal system drugs,Antimicrobial drugs,2,Fluix,0.0,,rabeprazole+naproxen (moderate)
+A,recognition,Esonix,esomeprazole,seasonix,levocetirizine + levocetrizine,Gastrointestinal system drugs,Allergy & Immune System,2,Easonix,0.0,,
+A,recognition,Emcef,cefixime,evecef,cefradine,unknown,Antimicrobial drugs,2,Evcef,0.0,,
+A,recognition,Domin,domperidone,dormir,flupenthixol + melitracen,Gastrointestinal system drugs,Central nervous system drugs,2,Domir,0.0,,
+A,recognition,Asmasol,salbutamol,asmol,acetaminophen,unknown,Central nervous system drugs,2,Asmsol,0.0,,salbutamol+metformin (moderate)
+A,recognition,Securin,gliclazide,scarin,permethrin,unknown,Drugs acting on Skin,2,Secarin,0.0,,
+A,recognition,Tamip,acetaminophen,trip,amitriptyline,unknown,Central nervous system drugs,2,Terip,1.0,amitriptyline+ondansetron (major),
+A,recognition,Telfast,fexofenadine,ketofast,ketoprofen + ketorolac,Allergy & Immune System,Drugs acting on Skin,1,etfast,0.0,,
+A,recognition,Tigon,rosuvastatin,igen,gentamicin,unknown,E.N.T preparations,1,Tigen,1.0,gentamicin+esomeprazole (moderate); gentamicin+cefradine (moderate); gentamicin+cefixime (moderate),
+A,recognition,Tofen,ketotifen,erofen,ibuprofen,Respiratory system drugs,Drugs for Bone Formation & Bone Disorders,1,rofen,1.0,ibuprofen+metformin (moderate); ibuprofen+meloxicam (moderate); ibuprofen+losartan (moderate); ibuprofen+diclofenac (moderate),
+A,recognition,Tofen,ketotifen,ifen,ibuprofen,Respiratory system drugs,Drugs for Bone Formation & Bone Disorders,1,iufen,1.0,ibuprofen+bisoprolol (moderate); ibuprofen+ciprofloxacin (moderate),
+A,recognition,Serta,sertraline,stela,trifluoperazine,unknown,Central nervous system drugs,1,Sela,1.0,trifluoperazine+cetirizine (moderate),sertraline+cetirizine (moderate)
+A,recognition,Serta,sertraline,sutac,ranitidine,unknown,Gastrointestinal system drugs,1,Suta,0.0,,
+A,recognition,Telfast,fexofenadine,azelast,azelastin,Allergy & Immune System,E.N.T preparations,1,zelfast,0.0,,
+A,recognition,Telfast,fexofenadine,benfast,albendazole,Allergy & Immune System,Antimicrobial drugs,1,belfast,0.0,,
+A,recognition,Telfast,fexofenadine,frefast,camphor + menthol + methyl,Allergy & Immune System,Musculo-Skeletal System,1,felfast,0.0,,
+A,recognition,Securin,gliclazide,ecin,erythromycin,unknown,Gastrointestinal system drugs,1,ecuin,1.0,erythromycin+fexofenadine (minor),
+A,recognition,Sergel,esomeprazole,sevel,sevelamer,Gastrointestinal system drugs,Genito-urinary system drugs,1,Sevgel,0.0,,
+A,recognition,Rosu,rosuvastatin,losa,losartan,Cardiovascular system drugs,Cardiovascular system drugs,1,osa,0.0,,rosuvastatin+metronidazole (moderate)
+A,recognition,Rupifin,rupatadine,unilin,theophylline,unknown,Respiratory system drugs,1,Runilin,1.0,theophylline+azithromycin (moderate); theophylline+bisoprolol (major); theophylline+ciprofloxacin (major),
+A,recognition,Seclo,omeprazole,apeclo,aceclofenac,Gastrointestinal system drugs,Drugs for Bone Formation & Bone Disorders,1,peclo,0.0,,omeprazole+fenofibrate (moderate); omeprazole+ciprofloxacin (minor)
+A,recognition,Seclo,omeprazole,elo,loratadine,Gastrointestinal system drugs,Allergy & Immune System,1,eelo,0.0,,
+A,recognition,Seclo,omeprazole,meclon,mecobalamin,Gastrointestinal system drugs,Drugs for Anemia & other blood disorders,1,meclo,0.0,,
+A,recognition,Aristovit,multivitamin,ribovit,riboflavin,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Aribtovit,0.0,,
+A,recognition,Asmasol,salbutamol,ambrosol,ambroxol,unknown,Respiratory system drugs,1,Amosol,0.0,,
+A,recognition,Asmasol,salbutamol,tamsol,tamsulosin,unknown,Genito-urinary system drugs,1,Amsol,0.0,,
+A,recognition,Amlopin,amlodipine,avloquin,chloroquine,Cardiovascular system drugs,Antimicrobial drugs,1,Aloqin,1.0,chloroquine+rosuvastatin (moderate); chloroquine+salbutamol (moderate),
+A,recognition,Amodis,metronidazole,famodin,famotidine,Antimicrobial drugs,Gastrointestinal system drugs,1,Amodin,0.0,,metronidazole+montelukast (moderate); metronidazole+rosuvastatin (moderate)
+A,recognition,Anzitor,atorvastatin,unilor,desloratadine,Cardiovascular system drugs,Allergy & Immune System,1,unzilor,0.0,,atorvastatin+pantoprazole (moderate)
+A,recognition,Aristovit,multivitamin,merivit,folic acid + iron + vitamin + zinc,unknown,Drugs for Anemia & other blood disorders,1,eritvit,0.0,,
+A,recognition,Aknofen,aceclofenac,norfen,diclofenac,unknown,Drugs for Bone Formation & Bone Disorders,1,nofen,0.0,,
+A,recognition,Alatrol,cetirizine,alaron,loratadine,Allergy & Immune System,Allergy & Immune System,1,Alaro,0.0,,
+A,recognition,Amlopin,amlodipine,adlorin,desloratadine,Cardiovascular system drugs,Allergy & Immune System,1,Amlorin,0.0,,
+A,recognition,Amlopin,amlodipine,atropin,atropine,Cardiovascular system drugs,Gastrointestinal system drugs,1,Avtopin,1.0,atropine+acetaminophen (minor),amlodipine+dexamethasone (moderate)
+A,recognition,Ace Plus,acetaminophen + caffeine,ampre plus,amlodipine + atenolol,Anesthetics & Neuromuscular blocking drugs,Cardiovascular system drugs,1,Ame Plus,0.0,,
+A,recognition,Ace Plus,acetaminophen + caffeine,elo plus,loratadine + pseudoephedrine,Anesthetics & Neuromuscular blocking drugs,Allergy & Immune System,1,ele Plus,0.0,,
+A,recognition,Aknofen,aceclofenac,aerofen,ketotifen,unknown,Respiratory system drugs,1,Akrofen,0.0,,
+A,recognition,Aknofen,aceclofenac,alkafen,acetaminophen + tramadol,unknown,Central nervous system drugs,1,Akoafen,1.0,tramadol+cetirizine (moderate),
+A,recognition,Mefen,mefenamic acid,eyefen,bromfenac,unknown,Eye preparations,1,eyfen,1.0,bromfenac+dexamethasone (moderate),mefenamic acid+dexamethasone (moderate)
+A,recognition,Mefen,mefenamic acid,megafen,diclofenac,unknown,Drugs for Bone Formation & Bone Disorders,1,Meafen,1.0,diclofenac+metformin (moderate),mefenamic acid+metformin (moderate)
+A,recognition,Mefen,mefenamic acid,mfc,moxifloxacin,unknown,Eye preparations,1,Mefc,1.0,moxifloxacin+metformin (moderate),mefenamic acid+metformin (moderate)
+A,recognition,Melix,meloxicam,malex,pyrimethamine + sulfadoxine,unknown,Antimicrobial drugs,1,Malx,0.0,,
+A,recognition,Lipicon,atorvastatin,dixicon,nalidixic acid,Cardiovascular system drugs,Gastrointestinal system drugs,1,Lixicon,0.0,,
+A,recognition,Lipicon,atorvastatin,ipin,amlodipine,Cardiovascular system drugs,Cardiovascular system drugs,1,ipin,0.0,,
+A,recognition,Lipicon,atorvastatin,lipidof,fenofibrate,Cardiovascular system drugs,Cardiovascular system drugs,1,Lipidov,1.0,fenofibrate+pantoprazole (moderate),atorvastatin+metronidazole (moderate); atorvastatin+pantoprazole (moderate)
+A,recognition,Lipicon,atorvastatin,lipril,lisinopril,Cardiovascular system drugs,Cardiovascular system drugs,1,Lipil,0.0,,
+A,recognition,Lumona,montelukast,mom,magnesium hydroxide,Respiratory system drugs,Gastrointestinal system drugs,1,umom,1.0,magnesium hydroxide+fexofenadine (moderate),
+A,recognition,Maxpro,esomeprazole,maxitrol,dexamethasone + neomycin + polymyxin b,Gastrointestinal system drugs,Eye preparations,1,Maxtro,1.0,dexamethasone+atorvastatin (moderate); dexamethasone+diazepam (minor); dexamethasone+losartan (moderate); dexamethasone+bisoprolol (moderate); dexamethasone+ciprofloxacin (major); dexamethasone+ciprofloxacin (major),esomeprazole+atorvastatin (moderate); esomeprazole+diazepam (moderate)
+A,recognition,Maxpro,esomeprazole,xpro,naproxen,Gastrointestinal system drugs,Drugs for Bone Formation & Bone Disorders,1,nxpro,1.0,naproxen+pantoprazole (moderate),
+A,recognition,Linap,linagliptin,lin,levofloxacin,unknown,Antimicrobial drugs,1,Linp,0.0,,
+A,recognition,Linap,linagliptin,nop,lisinopril,unknown,Cardiovascular system drugs,1,Lnop,1.0,lisinopril+aluminum hydroxide (minor); lisinopril+magnesium hydroxide (minor); lisinopril+dexamethasone (moderate),linagliptin+salbutamol (moderate); linagliptin+dexamethasone (moderate)
+A,recognition,Filmet,metronidazole,zisulmet,zinc sulfate,Antimicrobial drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,zilmet,0.0,,
+A,recognition,Fimoxyl,amoxicillin,indoxyl,indomethacin,Antimicrobial drugs,Drugs for Bone Formation & Bone Disorders,1,inoxyl,1.0,indomethacin+glyburide (moderate),
+A,recognition,Finix,rabeprazole,joinix,glucosamine,Gastrointestinal system drugs,Drugs for Bone Formation & Bone Disorders,1,jinix,0.0,,
+A,recognition,Finix,rabeprazole,lin,levofloxacin,Gastrointestinal system drugs,Antimicrobial drugs,1,lini,1.0,levofloxacin+ondansetron (moderate); levofloxacin+meloxicam (moderate),
+A,recognition,Finix,rabeprazole,unix,permethrin,Gastrointestinal system drugs,Drugs acting on Skin,1,Funix,0.0,,
+A,recognition,Flamyd,metronidazole,flumed,flucloxacillin,Antimicrobial drugs,Antimicrobial drugs,1,Flumd,0.0,,metronidazole+azithromycin (minor)
+A,recognition,Fexo,fexofenadine,flexor,cyclobenzaprine,Allergy & Immune System,Musculo-Skeletal System,1,Flexo,0.0,,
+A,recognition,Fexo,fexofenadine,mexlo,lomefloxacin,Allergy & Immune System,Antimicrobial drugs,1,mexo,0.0,,
+A,recognition,Filmet,metronidazole,vildamet,metformin + vildagliptin,Antimicrobial drugs,Endocrine & Metabolic System drugs,1,vilmet,0.0,,
+A,recognition,Esonix,esomeprazole,eon,vitamin,Gastrointestinal system drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Eoni,0.0,,
+A,recognition,Fast,acetaminophen,clas,acetylsalicylic acid + clopidogrel,Central nervous system drugs,Cardiovascular system drugs,1,las,1.0,acetylsalicylic acid+esomeprazole (minor); acetylsalicylic acid+olmesartan (moderate); acetylsalicylic acid+amlodipine (moderate); clopidogrel+esomeprazole (major),
+A,recognition,Fast,acetaminophen,lesal,levosalbutamol,Central nervous system drugs,Respiratory system drugs,1,lesl,0.0,,
+A,recognition,Fenat,ketotifen,enol,atenolol,Respiratory system drugs,Cardiovascular system drugs,1,Fenol,1.0,atenolol+empagliflozin (moderate),
+A,recognition,Fenat,ketotifen,fea,acetaminophen,Respiratory system drugs,Central nervous system drugs,1,Feai,0.0,,
+A,recognition,Emcef,cefixime,acf,aceclofenac,unknown,Drugs for Bone Formation & Bone Disorders,1,amcf,0.0,,
+A,recognition,Emcef,cefixime,ancef,cefradine,unknown,Antimicrobial drugs,1,ancef,0.0,,
+A,recognition,Emcef,cefixime,vercef,cefpodoxime,unknown,Antimicrobial drugs,1,Ercef,1.0,cefpodoxime+esomeprazole (moderate); cefpodoxime+omeprazole (moderate),
+A,recognition,Emistat,ondansetron,uristat,febuxostat,Central nervous system drugs,Musculo-Skeletal System,1,aristat,0.0,,
+A,recognition,Empaglif,empagliflozin,repaglid,repaglinide,unknown,Endocrine & Metabolic System drugs,1,Empaglid,0.0,,
+A,recognition,Easium,diazepam,cosium,clobazam,Central nervous system drugs,Central nervous system drugs,1,csium,1.0,clobazam+esomeprazole (moderate),diazepam+esomeprazole (moderate)
+A,recognition,Ebas,ebastine,lebac,cefradine,unknown,Antimicrobial drugs,1,Ebac,0.0,,
+A,recognition,Ecap,vitamin e,cp,cefpodoxime,unknown,Antimicrobial drugs,1,cp,0.0,,
+A,recognition,Neobion,vitamin b1 b6,neolor,desloratadine,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Allergy & Immune System,1,Neoblor,0.0,,
+A,recognition,Neobion,vitamin b1 b6,rejubion,vitamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Nreubion,0.0,,
+A,recognition,Neocip,ciprofloxacin,neobion,vitamin,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Neobio,0.0,,
+A,recognition,Neocip,ciprofloxacin,neocilor,desloratadine,unknown,Allergy & Immune System,1,Neocio,0.0,,ciprofloxacin+ondansetron (moderate)
+A,recognition,Neocip,ciprofloxacin,neocipran,milnacipran,unknown,Central nervous system drugs,1,Neocipa,0.0,,
+A,recognition,Naprox,naproxen,adrox,cefuroxime,Drugs for Bone Formation & Bone Disorders,Antimicrobial drugs,1,Nadrox,1.0,cefuroxime+omeprazole (moderate),naproxen+omeprazole (moderate)
+A,recognition,Naprox,naproxen,naltrax,naltrexone,Drugs for Bone Formation & Bone Disorders,Central nervous system drugs,1,Nalrax,0.0,,naproxen+omeprazole (moderate); naproxen+pantoprazole (moderate)
+A,recognition,Naprox,naproxen,vanprox,cefpodoxime,Drugs for Bone Formation & Bone Disorders,Antimicrobial drugs,1,vajprox,1.0,cefpodoxime+omeprazole (moderate),naproxen+omeprazole (moderate)
+A,recognition,Neobion,vitamin b1 b6,debion,vitamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,ebion,0.0,,
+A,recognition,Neobion,vitamin b1 b6,nebium,clobazam,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Central nervous system drugs,1,Neobium,1.0,clobazam+calcium carbonate (minor),
+A,recognition,Moxacil,amoxicillin,oxacin,oxytetracycline,Antimicrobial drugs,Antimicrobial drugs,1,oxaci,0.0,,amoxicillin+azithromycin (minor)
+A,recognition,Napa,acetaminophen,naz,fluconazole,Central nervous system drugs,Eye preparations,1,Naza,1.0,fluconazole+pantoprazole (moderate); fluconazole+sertraline (moderate); fluconazole+ondansetron (moderate); fluconazole+salbutamol (moderate),
+A,recognition,Melix,meloxicam,meliva,escitalopram,unknown,Central nervous system drugs,1,Melia,0.0,,
+A,recognition,Metfo,metformin,elo,loratadine,Endocrine & Metabolic System drugs,Allergy & Immune System,1,etlo,0.0,,metformin+ciprofloxacin (moderate); metformin+naproxen (moderate); metformin+salbutamol (moderate)
+A,recognition,Metfo,metformin,metro,metronidazole,Endocrine & Metabolic System drugs,Antimicrobial drugs,1,Metro,1.0,metronidazole+salbutamol (minor); metronidazole+ciprofloxacin (minor),metformin+salbutamol (moderate); metformin+ciprofloxacin (moderate)
+A,recognition,Monas,montelukast,mom,magnesium hydroxide,Respiratory system drugs,Gastrointestinal system drugs,1,Moms,1.0,magnesium hydroxide+clonazepam (minor),montelukast+metronidazole (moderate)
+A,recognition,Dinate,fexofenadine,miraten,butamirate,unknown,Respiratory system drugs,1,mirate,0.0,,
+A,recognition,Disopan,clonazepam,misopa,misoprostol,Central nervous system drugs,Genito-urinary system drugs,1,misopan,0.0,,
+A,recognition,Domin,domperidone,almin,albendazole,Gastrointestinal system drugs,Antimicrobial drugs,1,amin,0.0,,
+A,recognition,Domin,domperidone,con,fluconazole,Gastrointestinal system drugs,Antimicrobial drugs,1,coin,1.0,fluconazole+losartan (moderate); fluconazole+omeprazole (moderate); fluconazole+diclofenac (moderate),
+A,recognition,Domin,domperidone,diorin,diosmin + hesperidin,Gastrointestinal system drugs,Gastrointestinal system drugs,1,Dorin,0.0,,
+A,recognition,Digicon,simethicone,minicon,norgestrel,unknown,Endocrine & Metabolic System drugs,1,migicon,0.0,,
+A,recognition,Dinate,fexofenadine,linax,linagliptin,unknown,Endocrine & Metabolic System drugs,1,lina,0.0,,
+A,recognition,Denvar,cefixime,enar,esomeprazole + naproxen,Antimicrobial drugs,Drugs for Bone Formation & Bone Disorders,1,cenar,1.0,naproxen+aluminum hydroxide (minor); naproxen+magnesium hydroxide (minor),
+A,recognition,Deslor,desloratadine,deson,dexamethasone,Allergy & Immune System,Endocrine & Metabolic System drugs,1,Desvon,1.0,dexamethasone+naproxen (moderate); dexamethasone+atorvastatin (moderate); dexamethasone+glyburide (moderate),
+A,recognition,Dexatab,dexamethasone,fexotab,fexofenadine,Endocrine & Metabolic System drugs,Allergy & Immune System,1,lexotab,0.0,,dexamethasone+salmeterol (minor)
+A,recognition,Dicef,cefradine,dial,diltiazem,Antimicrobial drugs,Cardiovascular system drugs,1,Dical,0.0,,
+A,recognition,Denaz,desloratadine,denvar,cefixime,unknown,Antimicrobial drugs,1,Denar,0.0,,
+A,recognition,Denaz,desloratadine,deu,omeprazole,unknown,Gastrointestinal system drugs,1,Deua,0.0,,
+A,recognition,Denaz,desloratadine,lenea,tibolone,unknown,Endocrine & Metabolic System drugs,1,lena,0.0,,
+A,recognition,Opton,esomeprazole,eplon,zaleplone,Gastrointestinal system drugs,Central nervous system drugs,1,plon,0.0,,
+A,recognition,Opton,esomeprazole,olon,olopatadine,Gastrointestinal system drugs,Eye preparations,1,Omlon,0.0,,
+A,recognition,Opton,esomeprazole,open,phenoxymethylpenicillin,Gastrointestinal system drugs,Antimicrobial drugs,1,Opeon,0.0,,
+A,recognition,Osartil,losartan,cartil,chondroitin + glucosamine,unknown,Drugs for Bone Formation & Bone Disorders,1,csartil,0.0,,
+A,recognition,Osartil,losartan,oratics,benzocaine,unknown,E.N.T preparations,1,Orartic,0.0,,
+A,recognition,Onset,ondansetron,nyst,nystatin,unknown,Antimicrobial drugs,1,nst,0.0,,
+A,recognition,Odaz,azithromycin,dola,acetaminophen,Antimicrobial drugs,Central nervous system drugs,1,Ola,0.0,,azithromycin+ondansetron (moderate)
+A,recognition,Odaz,azithromycin,oxat,paroxetine,Antimicrobial drugs,Central nervous system drugs,1,Oat,0.0,,
+A,recognition,Odaz,azithromycin,solas,mebendazole,Antimicrobial drugs,Antimicrobial drugs,1,Olas,0.0,,
+A,recognition,Ometid,omeprazole,amotid,amoxicillin,Gastrointestinal system drugs,Antimicrobial drugs,1,amtid,0.0,,omeprazole+glyburide (minor)
+A,recognition,Omidon,domperidone,odmon,montelukast,Gastrointestinal system drugs,Respiratory system drugs,1,Omon,0.0,,
+A,recognition,Neocip,ciprofloxacin,nop,lisinopril,unknown,Cardiovascular system drugs,1,Nop,1.0,lisinopril+glyburide (moderate),ciprofloxacin+glyburide (major)
+A,recognition,Neuro-B,vitamin b1 b6,neural,mecobalamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Anemia & other blood disorders,1,Neura-,0.0,,
+A,recognition,Neuro-B,vitamin b1 b6,neurex b,vitamin,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Neurx-B,0.0,,
+A,recognition,Odaz,azithromycin,adiz,azithromycin + clindamycin,Antimicrobial drugs,Antimicrobial drugs,1,adz,1.0,azithromycin+salmeterol (moderate); azithromycin+aluminum hydroxide (moderate); azithromycin+magnesium hydroxide (moderate),azithromycin+salmeterol (moderate); azithromycin+aluminum hydroxide (moderate); azithromycin+magnesium hydroxide (moderate)
+A,recognition,Comet,metformin,cliomet,clioquinol + flumetasone pivalate,Endocrine & Metabolic System drugs,E.N.T preparations,1,Clomet,0.0,,
+A,recognition,Coralcal D,coral + cholecalciferol,caldical d,calcium + cholecalciferol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Curaldcal D,0.0,,
+A,recognition,Coralcal D,coral + cholecalciferol,oracal d,calcium + cholecalciferol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,oradal D,0.0,,
+A,recognition,Coralcal D,coral + cholecalciferol,precal d,calcium + cholecalciferol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Cprexcal D,0.0,,
+A,recognition,Ciprocin,ciprofloxacin,erocin,erythromycin,Antimicrobial drugs,Gastrointestinal system drugs,1,eiqrocin,1.0,erythromycin+ondansetron (moderate); erythromycin+sertraline (moderate); erythromycin+tramadol (moderate),ciprofloxacin+ondansetron (moderate); ciprofloxacin+metformin (moderate)
+A,recognition,Clofen,diclofenac,clobeon,00 + 000 + clobetasol + neomycin + nystatin,Drugs for Bone Formation & Bone Disorders,Drugs acting on Skin,1,Cloben,0.0,,diclofenac+losartan (moderate); diclofenac+amlodipine (moderate)
+A,recognition,Clofen,diclofenac,cloles,atorvastatin,Drugs for Bone Formation & Bone Disorders,Cardiovascular system drugs,1,Clole,1.0,atorvastatin+omeprazole (moderate),diclofenac+metformin (moderate)
+A,recognition,Comet,metformin,ceto,betacarotene + minerals) + vitamin + vitamin e,Endocrine & Metabolic System drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Cet,0.0,,
+A,recognition,Cetron,cetirizine,cevion,ascorbic acid,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Ceion,0.0,,
+A,recognition,Cetron,cetirizine,defiron,iron sucrose,unknown,Drugs for Anemia & other blood disorders,1,deiron,0.0,,
+A,recognition,Cetron,cetirizine,etan,losartan,unknown,Cardiovascular system drugs,1,Cetan,0.0,,
+A,recognition,Cetron,cetirizine,osetron,ondansetron,unknown,Central nervous system drugs,1,oetron,1.0,ondansetron+azithromycin (moderate),
+A,recognition,Ciprocin,ciprofloxacin,clacin,clarithromycin,Antimicrobial drugs,Antimicrobial drugs,1,Clpracin,0.0,,
+A,recognition,Cefron,cefradine,ceftoren,cefditoren,unknown,Antimicrobial drugs,1,Cefren,1.0,cefditoren+esomeprazole (moderate),
+A,recognition,Cefron,cefradine,con,fluconazole,unknown,Antimicrobial drugs,1,Cfon,1.0,fluconazole+metronidazole (minor); fluconazole+ondansetron (moderate); fluconazole+fexofenadine (minor); fluconazole+pantoprazole (moderate),
+A,recognition,Renova,acetaminophen,lenor,letrozole,Central nervous system drugs,Carcinochemotherapeutic & Cytotoxic immunosuppressants,1,lenora,0.0,,
+A,recognition,Renova,acetaminophen,renorma,tibolone,Central nervous system drugs,Endocrine & Metabolic System drugs,1,Renoma,0.0,,
+A,recognition,Reset,acetaminophen,replet,clopidogrel,Central nervous system drugs,Cardiovascular system drugs,1,Repet,1.0,clopidogrel+omeprazole (major); clopidogrel+esomeprazole (major),
+A,recognition,Reset,acetaminophen,restat,rosuvastatin,Central nervous system drugs,Cardiovascular system drugs,1,Resat,0.0,,
+A,recognition,Rosu,rosuvastatin,erom,erythromycin,Cardiovascular system drugs,Gastrointestinal system drugs,1,Rom,1.0,erythromycin+ciprofloxacin (moderate); erythromycin+rosuvastatin (minor); erythromycin+azithromycin (moderate),
+A,recognition,Provair,montelukast,rova,drotaverine,Respiratory system drugs,Gastrointestinal system drugs,1,rovai,0.0,,montelukast+dexamethasone (moderate)
+A,recognition,Provair,montelukast,runar,rupatadine,Respiratory system drugs,Allergy & Immune System,1,Prunar,0.0,,
+A,recognition,Pyrex,acetaminophen,pred,prednisolone,unknown,Endocrine & Metabolic System drugs,1,Pred,1.0,prednisolone+bisoprolol (moderate); prednisolone+olmesartan (moderate); prednisolone+amlodipine (moderate),
+A,recognition,Rabeca,rabeprazole,eca,betacarotene + minerals) + vitamin + vitamin e,Gastrointestinal system drugs,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Reca,0.0,,
+A,recognition,Protor,bisoprolol,protecor,vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Proeor,0.0,,
+A,recognition,Protor,bisoprolol,protium,pantoprazole,unknown,Gastrointestinal system drugs,1,Protiom,0.0,,
+A,recognition,Protor,bisoprolol,protogyn,tinidazole,unknown,Antimicrobial drugs,1,Protoy,0.0,,bisoprolol+dexamethasone (moderate); bisoprolol+empagliflozin (moderate)
+A,recognition,Provair,montelukast,protear,povidone,Respiratory system drugs,Eye preparations,1,Protair,0.0,,
+A,recognition,Passe,lorazepam,pace,acetaminophen + caffeine,unknown,Anesthetics & Neuromuscular blocking drugs,1,Pacse,0.0,,
+A,recognition,Pregaba,pregabalin,prelab,allystrenol,Endocrine & Metabolic System drugs,Endocrine & Metabolic System drugs,1,Pqrelaba,0.0,,
+A,recognition,Proceptin,omeprazole,procet,cetirizine,Gastrointestinal system drugs,Allergy & Immune System,1,Procetln,0.0,,
+A,recognition,Proceptin,omeprazole,procin,ciprofloxacin,Gastrointestinal system drugs,Antimicrobial drugs,1,Procpin,1.0,ciprofloxacin+metronidazole (minor); ciprofloxacin+caffeine (moderate),
+A,recognition,Calbo D,calcium carbonate + cholecalciferol,calvox d,calcium + cholecalciferol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Calvo D,0.0,,calcium carbonate+propranolol (moderate); calcium carbonate+clonazepam (minor)
+A,recognition,Calbo D,calcium carbonate + cholecalciferol,celeco,celecoxib,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Bone Formation & Bone Disorders,1,Celeo ,1.0,celecoxib+propranolol (moderate); celecoxib+metronidazole (moderate),calcium carbonate+propranolol (moderate); calcium carbonate+clonazepam (minor)
+A,recognition,Camlodin,amlodipine,cladin,loratadine,Cardiovascular system drugs,Allergy & Immune System,1,Carladin,0.0,,
+A,recognition,Calbo,calcium carbonate,ceb,betacarotene + minerals) + vitamin + vitamin e,unknown,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Celb,0.0,,calcium carbonate+bisoprolol (moderate); calcium carbonate+ciprofloxacin (moderate)
+A,recognition,Calbo D,calcium carbonate + cholecalciferol,calbon m,calcium + minerals + vitamin d,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Calbo m,0.0,,calcium carbonate+bisoprolol (moderate); calcium carbonate+diltiazem (moderate); calcium carbonate+clonazepam (minor)
+A,recognition,Calbo D,calcium carbonate + cholecalciferol,calfor d,calcium + cholecalciferol,Drugs for Vitamin Mineral & Nutritional deficiency disorders,Drugs for Vitamin Mineral & Nutritional deficiency disorders,1,Calfo D,0.0,,calcium carbonate+clonazepam (minor)
+A,recognition,Bexitrol,salmeterol + fluticasone,letrol,letrozole,Respiratory system drugs,Carcinochemotherapeutic & Cytotoxic immunosuppressants,1,leaitrol,0.0,,salmeterol+ondansetron (moderate); salmeterol+empagliflozin (moderate); salmeterol+linagliptin (moderate); salmeterol+metformin (moderate); fluticasone+diltiazem (moderate)
+A,recognition,Bilasten,bilastine,bimast,bimatoprost,unknown,Eye preparations,1,Biast,0.0,,
+A,recognition,Bilasten,bilastine,closten,clotrimazole,unknown,Antimicrobial drugs,1,ilosten,1.0,clotrimazole+atorvastatin (moderate); clotrimazole+amlodipine (moderate),
+A,recognition,Bisocor,bisoprolol,bilco,ambroxol,Cardiovascular system drugs,Respiratory system drugs,1,Bilcow,0.0,,bisoprolol+empagliflozin (moderate)
+A,recognition,Bisocor,bisoprolol,histaco,chlorpheniramine,Cardiovascular system drugs,Allergy & Immune System,1,hisacor,1.0,chlorpheniramine+clonazepam (moderate),
+A,recognition,Atova,atorvastatin,alona,aceclofenac,Cardiovascular system drugs,Drugs for Bone Formation & Bone Disorders,1,Aloa,0.0,,
+A,recognition,Atova,atorvastatin,nova,acetaminophen,Cardiovascular system drugs,Central nervous system drugs,1,ova,0.0,,atorvastatin+omeprazole (moderate)
+A,recognition,Atova,atorvastatin,toza,nitazoxanide,Cardiovascular system drugs,Gastrointestinal system drugs,1,Atoza,0.0,,
+A,recognition,Azithrocin,azithromycin,pitocin,oxytocin,Antimicrobial drugs,Genito-urinary system drugs,1,Apithocin,0.0,,
+A,recognition,Zap,clonazepam,gap,omeprazole,unknown,Gastrointestinal system drugs,1,gap,0.0,,clonazepam+omeprazole (moderate)
+A,recognition,Zap,clonazepam,hepa,acetaminophen,unknown,Central nervous system drugs,1,hep,0.0,,clonazepam+cetirizine (moderate)
+A,recognition,Zap,clonazepam,vapo,valproic acid,unknown,Central nervous system drugs,1,vap,1.0,valproic acid+cetirizine (moderate); valproic acid+aluminum hydroxide (minor); valproic acid+magnesium hydroxide (minor),clonazepam+cetirizine (moderate); clonazepam+aluminum hydroxide (minor); clonazepam+magnesium hydroxide (minor)
+A,recognition,Zap,clonazepam,zaft,zafirlukast,unknown,Respiratory system drugs,1,Zaf,0.0,,
+A,recognition,Zimax,azithromycin,kilmax,cefuroxime,Antimicrobial drugs,Antimicrobial drugs,1,kimax,1.0,cefuroxime+esomeprazole (moderate),
+A,recognition,Xenid,diazepam,xemi,gemefloxacin,unknown,Antimicrobial drugs,1,Xemid,0.0,,diazepam+dexamethasone (minor)
+A,recognition,Xpa,acetaminophen,dipa,rupatadine,Central nervous system drugs,Allergy & Immune System,1,dpa,0.0,,
+A,recognition,Zap,clonazepam,aup,pantoprazole,unknown,Gastrointestinal system drugs,1,Zaup,0.0,,clonazepam+calcium carbonate (minor)
+A,recognition,Trupan,pantoprazole,triphan,guaiphenesin + pseudoephedrine + triprolidine,Gastrointestinal system drugs,Respiratory system drugs,1,Tripan,0.0,,
+A,recognition,Ultrafen,fenofibrate,nuprafen,naproxen,Drugs for Bone Formation & Bone Disorders,Drugs for Bone Formation & Bone Disorders,1,Urafen,0.0,,
+A,recognition,Ultrafen,fenofibrate,ultradin,ranitidine,Drugs for Bone Formation & Bone Disorders,Gastrointestinal system drugs,1,Ultrafdn,0.0,,fenofibrate+esomeprazole (moderate)
+A,recognition,Ventolin,salbutamol,neurolin,pregabalin,Respiratory system drugs,Endocrine & Metabolic System drugs,1,neutolin,0.0,,salbutamol+linagliptin (moderate); salbutamol+magnesium hydroxide (moderate); salbutamol+dexamethasone (minor)
+A,recognition,Xenar,naproxen,anpar,terbinafine,unknown,Drugs acting on Skin,1,anar,1.0,terbinafine+sertraline (moderate),
+A,recognition,Tofen,ketotifen,ofran,ondansetron,Respiratory system drugs,Central nervous system drugs,1,ofan,1.0,ondansetron+magnesium hydroxide (moderate); ondansetron+salmeterol (moderate),
+A,recognition,Tofen,ketotifen,profen,ibuprofen,Respiratory system drugs,Drugs for Bone Formation & Bone Disorders,1,pofen,0.0,,
+A,recognition,Tofen,ketotifen,tofa,naproxen,Respiratory system drugs,Drugs for Bone Formation & Bone Disorders,1,Tofan,1.0,naproxen+dexlansoprazole (moderate); naproxen+glyburide (moderate),
+A,recognition,Tofen,ketotifen,tolin,salbutamol,Respiratory system drugs,Respiratory system drugs,1,Toln,1.0,salbutamol+metformin (moderate); salbutamol+magnesium hydroxide (moderate); salbutamol+salmeterol (moderate); salbutamol+fluticasone (minor),
+A,recognition,Tofen,ketotifen,trufen,ibuprofen,Respiratory system drugs,Drugs for Bone Formation & Bone Disorders,1,Tufen,1.0,ibuprofen+dexamethasone (moderate),
+A,recognition,Trulimax,azithromycin,colimax,colchicine,unknown,Musculo-Skeletal System,1,Tolimax,0.0,,
+A,recognition,Trupan,pantoprazole,rupa,rupatadine,Gastrointestinal system drugs,Allergy & Immune System,1,rupav,0.0,,
