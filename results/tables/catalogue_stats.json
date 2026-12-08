@@ -1,0 +1,11 @@
+{
+  "rows": 17540,
+  "unique_brands": 11999,
+  "unique_generic_strings": 1258,
+  "unique_components": 1040,
+  "components_mapped_to_ddinter": 616,
+  "component_ddinter_coverage": 0.5923,
+  "rows_fully_mapped": 13481,
+  "ambiguous_brands": 73,
+  "combination_rows": 2995
+}

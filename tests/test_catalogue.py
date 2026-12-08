@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import pytest
 
@@ -116,7 +117,8 @@ def test_config_and_path_resolution(tmp_path):
     assert cfg["paths"]["catalogue"] == "data/processed/gold_brands.csv"
     assert cfg["paths"]["ddinter"] == "data/processed/ddinter_cleaned.csv"
     assert resolve_catalogue_path(cfg) == "data/processed/gold_brands.csv"
-    assert resolve_catalogue_path(cfg, use_sample=True) == "data/raw/medicine_sample_7rows.csv"
+    if os.path.exists("data/raw/medicine_sample_7rows.csv"):  # raw/ is gitignored
+        assert resolve_catalogue_path(cfg, use_sample=True) == "data/raw/medicine_sample_7rows.csv"
 
     ext_file = tmp_path / "medicine.csv"
     ext_file.write_text("brand name,generic\nNapa,Paracetamol\n", encoding="utf-8")

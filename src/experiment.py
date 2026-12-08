@@ -115,12 +115,57 @@ def run_pipeline(input_path: str, mode: str, use_sample: bool = False):
         print(f"Run completed successfully. Alerts written to: {out_file}")
         return out_file
 
+def run_experiments(mode: str, pool: str, reps: int | None = None) -> None:
+    """Propagation / decomposition / control / drug-level runs (Weeks 6-7)."""
+    from src import propagation as P
+
+    with open("config.yaml", "r") as f:
+        cfg = yaml.safe_load(f)
+    ex = cfg["experiment"]
+    seed = int(ex["seed"])
+    reps = int(reps or ex["reps"])
+    ctx = P.Context(cfg, pool)
+    modes = ["propagation", "decomposition", "control", "drugs"] if mode == "all" else [mode]
+    for m in modes:
+        run_dir = P.new_run(f"{m}_{pool}")
+        if m == "propagation":
+            df = P.propagation(ctx, ex["cers"], reps, ex["models"], seed)
+            g = df[df.model == "visual"].groupby("target_cer")["ddi_swr"].mean()
+            result = f"SWR cer0={g.iloc[0]:.3f} cer0.05={g.get(0.05, float('nan')):.3f}"
+        elif m == "decomposition":
+            df = P.decomposition(ctx, ex["decomp_cers"], reps, "visual", seed)
+            g = df.groupby(["target_cer", "R", "N"])["ddi_swr"].mean()
+            result = "; ".join(f"{k}:{v:.3f}" for k, v in g.items())[:200]
+        elif m == "control":
+            df = P.control(ctx, ex["cers"], reps, "visual", seed)
+            g = df.groupby(["corrupted"])["ddi_swr"].min()
+            result = f"min SWR medicine={g['medicine']:.3f} other={g['other']:.3f}"
+        else:
+            df = P.drug_failures(ctx, ex["drug_cers"], reps, "visual", seed)
+            P.save(P.neighbourhood(ctx), run_dir, "neighbourhood.csv")
+            result = f"drug outcomes n={len(df)}"
+        P.save(df, run_dir, f"{m}.csv")
+        P.write_meta(run_dir, {"mode": m, "pool": pool, "seed": seed, "reps": reps,
+                               "config": cfg})
+        P.log_run(run_dir, f"src.experiment --mode {m} --pool {pool}", seed,
+                  "config.yaml", result)
+        print(f"[{m}/{pool}] {result} -> {run_dir}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default=None)
-    parser.add_argument("--mode", choices=["normalize", "screen"], required=True)
+    parser.add_argument("--mode", choices=["normalize", "screen", "propagation",
+                                           "decomposition", "control", "drugs",
+                                           "all"], required=True)
     parser.add_argument("--sample", action="store_true")
+    parser.add_argument("--pool", choices=["A", "B"], default="A")
+    parser.add_argument("--reps", type=int, default=None)
     args = parser.parse_args()
+
+    if args.mode in ("propagation", "decomposition", "control", "drugs", "all"):
+        run_experiments(args.mode, args.pool, args.reps)
+        sys.exit(0)
     
     if args.input is None:
         if args.mode == "normalize":

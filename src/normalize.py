@@ -158,3 +158,73 @@ class BrandNormalizer:
     ) -> list[dict[str, Any]]:
         """Normalize a sequence of raw brand strings."""
         return [self.normalize(b, threshold=threshold) for b in raw_brands]
+
+
+class CatalogueNormalizer:
+    """Stage N over the full Bangladeshi catalogue (data/processed/catalogue_bd.csv).
+
+    Maps a raw (possibly misrecognised) brand string to a sorted list of DDInter
+    generic names. Exact cleaned matches are O(1); otherwise RapidFuzz
+    ``fuzz.ratio`` picks the closest brand and abstains below ``threshold``.
+    Brands listed with several different generics in the catalogue resolve to
+    the union of their components (a real source of false alerts).
+    Results are cached because sweeps re-query the same strings many times.
+    """
+
+    def __init__(self, catalogue_csv: str, threshold: float = 0.85,
+                 extra: dict[str, list[str]] | None = None) -> None:
+        if not 0.0 <= threshold <= 1.0:
+            raise ValueError(f"threshold must be between 0.0 and 1.0, got {threshold}")
+        self.threshold = float(threshold)
+        cat = pd.read_csv(catalogue_csv, keep_default_na=False)
+        lookup: dict[str, set[str]] = {}
+        for b, g in zip(cat["brand_clean"], cat["ddi_generics"]):
+            if not b or not g:
+                continue
+            lookup.setdefault(b, set()).update(
+                p.strip() for p in g.split(" + ") if p.strip())
+        for b, gens in (extra or {}).items():
+            lookup.setdefault(clean_name(b), set()).update(gens)
+        self.lookup = {k: sorted(v) for k, v in sorted(lookup.items())}
+        self.brand_list = list(self.lookup.keys())
+        self._cache: dict[str, dict[str, Any]] = {}
+
+    def normalize(self, raw: Any) -> dict[str, Any]:
+        q = clean_name(raw)
+        hit = self._cache.get(q)
+        if hit is not None:
+            return hit
+        if q in self.lookup:
+            res = {"query_clean": q, "matched_brand": q,
+                   "matched_generic": self.lookup[q], "score": 1.0,
+                   "abstained": False}
+        elif not q:
+            res = {"query_clean": q, "matched_brand": None,
+                   "matched_generic": None, "score": 0.0, "abstained": True}
+        else:
+            best = process.extractOne(q, self.brand_list, scorer=fuzz.ratio,
+                                      score_cutoff=self.threshold * 100)
+            if best is None:
+                res = {"query_clean": q, "matched_brand": None,
+                       "matched_generic": None, "score": 0.0, "abstained": True}
+            else:
+                name, sc, _ = best
+                res = {"query_clean": q, "matched_brand": name,
+                       "matched_generic": self.lookup[name],
+                       "score": float(sc) / 100.0, "abstained": False}
+        self._cache[q] = res
+        return res
+
+
+class ExactNormalizer:
+    """Oracle-style Stage N: exact cleaned lookup, no fuzzy repair ("gold N")."""
+
+    def __init__(self, lookup: dict[str, list[str]]) -> None:
+        self.lookup = {clean_name(k): sorted(v) for k, v in lookup.items()}
+
+    def normalize(self, raw: Any) -> dict[str, Any]:
+        q = clean_name(raw)
+        gens = self.lookup.get(q)
+        return {"query_clean": q, "matched_brand": q if gens else None,
+                "matched_generic": gens, "score": 1.0 if gens else 0.0,
+                "abstained": gens is None}
