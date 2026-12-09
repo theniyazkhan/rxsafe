@@ -1,12 +1,12 @@
 {
-  "n": 464,
-  "read_exactly": 0.6271551724137931,
-  "resolved_correct": 0.7392241379310345,
-  "abstain": 0.1896551724137931,
-  "substituted": 0.07112068965517242,
-  "misreads": 173,
-  "misreads_repaired_by_normaliser": 0.30057803468208094,
-  "misreads_dropped": 0.5086705202312138,
-  "misreads_to_other_drug": 0.1907514450867052,
-  "substitutions_switching_system_class": 0.7575757575757576
+  "n": 600,
+  "read_exactly": 0.6183333333333333,
+  "resolved_correct": 0.7133333333333334,
+  "abstain": 0.22333333333333333,
+  "substituted": 0.06333333333333334,
+  "misreads": 229,
+  "misreads_repaired_by_normaliser": 0.24890829694323144,
+  "misreads_dropped": 0.5851528384279476,
+  "misreads_to_other_drug": 0.16593886462882096,
+  "substitutions_switching_system_class": 0.7368421052631579
 }

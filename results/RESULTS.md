@@ -105,109 +105,90 @@ coef -2.96.)
   (`tables/gold_brands_missing_from_catalogue.csv`); check each on medex.com.bd
   to separate "newer brand" from "gold-list error".
 
-## Finding 5: a real recogniser (Gemini, measured 2026-12-09)
+## Finding 5: a real recogniser (Gemini, 600 readings, completed 2026-12-10)
 
-Model `gemini-3.5-flash-lite`, zero-shot, prompt `prompts/vlm_crop.txt`, on 464 of
-600 randomly sampled RxHandBD crops whose label is a catalogue medicine brand
-(run stopped at 464; resumable). Files: `results/recognition/gemini_rxhandbd.csv`,
-`results/recognition/confusion_gemini.json`, `results/tables/real_readings_*`,
-`results/tables/gemini_operating_point.csv`.
+Model `gemini-3.5-flash-lite`, zero-shot, prompt `prompts/vlm_crop.txt`, on 600
+randomly sampled RxHandBD crops whose label is a catalogue brand (first 464 read
+on 2026-12-09, last 136 on 2026-12-10). Files: `results/recognition/`,
+`results/tables/real_readings_*`, `gemini_operating_point.csv`.
 
 | Measure | Value |
 |---|---|
-| Names read exactly right | 62.7% |
-| Character error rate (corpus) | 14.0% |
-| Edit mix (sub / del / ins) | 63% / 21% / 16% (hand-set prior was 65 / 20 / 15) |
+| Names read exactly right | 61.8% |
+| Character error rate (corpus) | 14.3% |
+| Edit mix (sub / del / ins) | 66% / 21% / 14% (prior 65 / 20 / 15) |
 
-**Real readings through Stage N** (`python -m src.real_readings`): 73.9% of names
-resolve to the correct generic, 19.0% are dropped (no match), 7.1% resolve to a
-different real drug. Of the 173 misread names, the normaliser repaired 30%,
-dropped 51% and turned 19% into another drug; 76% of those substitutions change
-therapeutic system. Examples: Ecosprin (aspirin) read "Esopirin" -> esomeprazole;
-Iracet (levetiracetam) read "Iracef" -> cefradine; Barbit (phenobarbitone) read
-"darbit" -> irbesartan; Desolon (oral contraceptive) read "Denolon" ->
-triamcinolone; Flugal (fluconazole) read "Fluclox" -> flucloxacillin.
+Real readings through Stage N: 71.3% resolve to the correct generic, 22.3% are
+dropped, 6.3% become a different real drug. Of the 229 misread names the
+normaliser repaired 25%, dropped 59% and turned 17% into another drug; 74% of
+those substitutions change therapeutic system. Examples: Ecosprin (aspirin) ->
+"Esopirin" -> esomeprazole; Iracet (levetiracetam) -> "Iracef" -> cefradine;
+Barbit (phenobarbitone) -> "darbit" -> irbesartan; Rolac (ketorolac) -> "Relac"
+-> lactulose.
 
-**Safety screen at Gemini's measured CER** (Gemini confusion model, 10 reps):
+Safety screen at Gemini's CER with Gemini's error model (10 reps):
 
-| Pool | SWR | DDI recall | DDI precision | Major-DDI recall | Antimicrobial presence |
-|---|---|---|---|---|---|
-| A (common brands) | 0.230 | 0.233 | 0.628 | 0.250 | 0.599 |
-| B (catalogue brands) | 0.508 | 0.508 | 0.939 | 0.468 | 0.820 |
+| Pool | SWR | DDI precision | Major-DDI recall |
+|---|---|---|---|
+| A (common brands) | 0.226 | 0.630 | 0.294 |
+| B (catalogue brands) | 0.484 | 0.937 | 0.469 |
 
-**Validation of the simulation:** with the measured error model, pool B predicts
-69.4% of names resolve correctly; Gemini's real readings resolved 73.9%. The
-Gemini-pattern curve lies on the visual and uniform curves (Fig. 1), so the
-propagation result does not depend on the injection model.
-
-Headline: a current general-purpose VLM reading Bangladeshi handwritten medicine
-names would let a downstream interaction screen catch about half of the
-severity-weighted interactions for catalogue brands, and under a quarter for
-common real-world brands.
+Simulation check: pool B predicts 67.8% of names resolve correctly; real
+readings gave 71.3%.
 
 ## Finding 6: prescriptions read with real Gemini errors (`python -m src.real_rx`)
 
-No simulated errors: 500 audit-sized prescriptions per repetition (10 reps) drawn
-from the 144 brands in the Gemini run; every drug is replaced by one of Gemini's
-actual readings of that brand, then normalised and screened against DDInter.
+500 audit-sized prescriptions x 10 reps from the 191 brands in the run; every
+drug replaced by one of Gemini's real readings of that brand.
 
 | Measure | Mean (SD) |
 |---|---|
-| Names misread / dropped / turned into another drug | 39.5% / 21.1% / 7.8% |
-| DDI recall | 0.468 (0.025) |
-| DDI precision | 0.822 (0.028) |
-| Severity-weighted recall | 0.480 (0.023) |
-| Major-DDI recall | 0.585 (0.055) |
+| Names misread / dropped / another drug | 39.2% / 24.0% / 7.0% |
+| DDI recall | 0.432 (0.022) |
+| DDI precision | 0.836 (0.045) |
+| Severity-weighted recall | 0.436 (0.026) |
+| Major-DDI recall | 0.427 (0.075) |
 
-Real errors give the same answer as the simulation at Gemini's CER (pool B SWR
-0.508). Missed major pairs include clopidogrel + esomeprazole/omeprazole (a
-well-known interaction); 18% of the alerts raised are false, some major (e.g.
-irbesartan + potassium bicarbonate, created when Barbit was read as an
-irbesartan brand). Tables: `results/tables/real_rx_*`.
+Missed major pairs include aspirin + ketorolac and clopidogrel +
+esomeprazole/omeprazole; false major alerts include dexamethasone +
+lomefloxacin (Flamex read "Plumex" -> a lomefloxacin brand).
 
-## Finding 7: a safety-aware normaliser (`python -m src.safe_norm_eval`, `src.safe_norm_heldout`)
+## Finding 7: a safety-aware normaliser (`src.safe_norm_eval`, `src.safe_norm_heldout`)
 
-Plain fuzzy matching auto-accepts the closest brand above 0.85. The safety-aware
-normaliser (`SafeNormalizer`) still accepts exact matches, but flags a fuzzy
-match for the pharmacist when the query is short (<= 5 letters), when another
-brand of a different therapeutic system scores within 0.04 of the best, or when
-the score is below 0.86 and other candidates exist.
+`SafeNormalizer` keeps exact matches and flags a fuzzy match for the pharmacist
+when the reading has <= 5 letters, a brand from another therapeutic system
+scores within 0.04 of the best, or the score is < 0.86 with other candidates.
 
-On Gemini's 464 real readings:
+All 600 readings:
 
 | | Plain 0.85 | Plain 0.90 | Safety-aware |
 |---|---|---|---|
-| Correct, automatic | 73.9% | 69.2% | 72.2% |
-| Wrong drug (silent) | 7.1% | 3.2% | 3.2% |
-| Flagged for pharmacist | 19.0% | 27.6% | 24.6% |
+| Correct, automatic | 71.3% | 67.7% | 69.7% |
+| Wrong drug (silent) | 6.3% | 3.0% | 2.7% |
+| Flagged | 22.3% | 29.3% | 27.7% |
 
-Held-out check (tuned on half of the brands, tested on the other half, 200
-splits): wrong-drug rate 7.4% -> 3.8% (difference -3.6 points, 95% interval
--6.6 to -1.3) for a 2.6-point loss of correct automatic matches. Against a
-plain threshold tuned the same way, the safety-aware rules keep 2.7 points more
-correct matches, but that interval includes zero (-1.2 to +6.0); the 136
-unread crops are a clean test set for it. 1.1% of readings are another real
-brand spelled exactly; no name-level rule can catch these (floor in Fig. 5).
-
-Prescriptions from real readings: false-alert share falls from 17.8% to 13.5%
-(precision 0.822 -> 0.865); severity-weighted recall falls from 0.480 to 0.449
-because flagged drugs wait for the pharmacist instead of being screened.
+Clean test (settings frozen on the first 464, tested on the last 136):
+wrong-drug 5 -> 1 (3.7% -> 0.7%, difference -3.0 points, 95% CI -5.9 to -0.7);
+correct 85 -> 83 (`safe_norm_clean_test.json`). Brand-split check on all 600
+(200 splits): wrong 6.4% -> 3.3% (-3.1, CI -5.5 to -1.2), correct -2.1 points;
+versus a tuned plain threshold +2.1 correct (CI -0.4 to +4.9, not clear).
+Floor: 1.0% of readings spell another real brand exactly.
+Prescription level: false-alert share 16.4% -> 11.8% (precision 0.836 -> 0.882);
+SWR 0.436 -> 0.405 because flagged drugs wait for the pharmacist.
 
 ## Finding 8: robustness (`python -m src.robustness`)
 
-Prescription-level bootstrap (1,000 resamples of the 500 prescriptions, one
-repetition) for severity-weighted recall:
+Prescription-level bootstrap (1,000 resamples, one repetition) for SWR:
 
 | Pool | Setting | SWR (95% CI) |
 |---|---|---|
 | A | CER 0% | 0.506 (0.446-0.572) |
 | A | CER 5% | 0.433 (0.373-0.492) |
 | A | CER 10% | 0.288 (0.239-0.345) |
-| A | Gemini CER, Gemini errors | 0.212 (0.169-0.261) |
+| A | Gemini CER, Gemini errors | 0.224 (0.175-0.273) |
 | B | CER 5% | 0.832 (0.797-0.868) |
 | B | CER 10% | 0.608 (0.564-0.653) |
-| B | Gemini CER, Gemini errors | 0.505 (0.463-0.545) |
+| B | Gemini CER, Gemini errors | 0.467 (0.420-0.511) |
 
-Counting DDInter "Unknown" pairs as alerts (weight 1) changes SWR by at most
-0.03 (pool A) and 0.008 (pool B) at any CER tested, so excluding them does not
-drive any conclusion (`unknown_sensitivity.csv`).
+Counting DDInter "Unknown" pairs changes SWR by at most 0.03 (pool A) and
+0.008 (pool B), so excluding them drives no conclusion.

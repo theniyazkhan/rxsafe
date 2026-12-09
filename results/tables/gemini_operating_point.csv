@@ -1,5 +1,5 @@
 ,ddi_swr,ddi_swr,ddi_recall,ddi_recall,ddi_precision,ddi_precision,ddi_major_recall,ddi_major_recall,amr_presence_recall,amr_presence_recall,name_correct,name_correct,name_abstain,name_abstain,name_substituted,name_substituted,realised_name_cer,realised_name_cer
 ,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
 pool,,,,,,,,,,,,,,,,,,
-A,0.23,0.018,0.233,0.018,0.628,0.031,0.25,0.088,0.599,0.022,0.402,0.008,0.465,0.009,0.133,0.002,0.137,0.003
-B,0.508,0.02,0.508,0.022,0.939,0.013,0.468,0.033,0.82,0.021,0.694,0.011,0.278,0.008,0.028,0.004,0.126,0.002
+A,0.226,0.017,0.23,0.018,0.63,0.024,0.294,0.051,0.579,0.039,0.387,0.003,0.48,0.009,0.133,0.008,0.141,0.003
+B,0.484,0.017,0.482,0.015,0.937,0.021,0.469,0.051,0.799,0.015,0.678,0.011,0.293,0.011,0.029,0.004,0.13,0.003

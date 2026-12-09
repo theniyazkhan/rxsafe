@@ -1,16 +1,28 @@
 rx_id,drug_a,drug_b,severity
-R0_024,levofloxacin,prednisolone,major
-R0_028,carbamazepine,ethinylestradiol,major
-R0_055,clopidogrel,esomeprazole,major
-R0_093,clopidogrel,esomeprazole,major
-R0_130,acetylsalicylic acid,ibuprofen,major
-R0_133,clopidogrel,omeprazole,major
-R0_150,clopidogrel,esomeprazole,major
-R0_150,clopidogrel,omeprazole,major
-R0_168,clopidogrel,omeprazole,major
-R0_183,esomeprazole,methotrexate,major
-R0_255,clopidogrel,esomeprazole,major
-R0_263,clopidogrel,esomeprazole,major
-R0_328,methotrexate,sulindac,major
-R0_404,acetylsalicylic acid,ketorolac,major
-R0_450,clopidogrel,esomeprazole,major
+R0_010,diclofenac,ketorolac,major
+R0_013,acetylsalicylic acid,ketorolac,major
+R0_017,palonosetron,sertraline,major
+R0_022,clopidogrel,esomeprazole,major
+R0_053,acetylsalicylic acid,ketorolac,major
+R0_059,ketorolac,methotrexate,major
+R0_130,olmesartan,potassium citrate,major
+R0_137,clopidogrel,esomeprazole,major
+R0_149,clopidogrel,fluconazole,major
+R0_149,fluconazole,glimepiride,major
+R0_176,ibuprofen,ketorolac,major
+R0_209,olmesartan,potassium citrate,major
+R0_217,acetylsalicylic acid,ketorolac,major
+R0_252,acetylsalicylic acid,ibuprofen,major
+R0_265,potassium bicarbonate,trimethoprim,major
+R0_275,amitriptyline,potassium citrate,major
+R0_281,potassium bicarbonate,trimethoprim,major
+R0_296,chlorpheniramine,potassium citrate,major
+R0_305,ibuprofen,ketorolac,major
+R0_346,esomeprazole,methotrexate,major
+R0_347,acetylsalicylic acid,ibuprofen,major
+R0_354,potassium citrate,trimethoprim,major
+R0_395,acetylsalicylic acid,ketorolac,major
+R0_419,clopidogrel,esomeprazole,major
+R0_419,clopidogrel,omeprazole,major
+R0_456,ondansetron,sertraline,major
+R0_481,fluconazole,midazolam,major
