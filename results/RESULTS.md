@@ -144,3 +144,23 @@ Headline: a current general-purpose VLM reading Bangladeshi handwritten medicine
 names would let a downstream interaction screen catch about half of the
 severity-weighted interactions for catalogue brands, and under a quarter for
 common real-world brands.
+
+## Finding 6: prescriptions read with real Gemini errors (`python -m src.real_rx`)
+
+No simulated errors: 500 audit-sized prescriptions per repetition (10 reps) drawn
+from the 144 brands in the Gemini run; every drug is replaced by one of Gemini's
+actual readings of that brand, then normalised and screened against DDInter.
+
+| Measure | Mean (SD) |
+|---|---|
+| Names misread / dropped / turned into another drug | 39.5% / 21.1% / 7.8% |
+| DDI recall | 0.468 (0.025) |
+| DDI precision | 0.822 (0.028) |
+| Severity-weighted recall | 0.480 (0.023) |
+| Major-DDI recall | 0.585 (0.055) |
+
+Real errors give the same answer as the simulation at Gemini's CER (pool B SWR
+0.508). Missed major pairs include clopidogrel + esomeprazole/omeprazole (a
+well-known interaction); 18% of the alerts raised are false, some major (e.g.
+irbesartan + potassium bicarbonate, created when Barbit was read as an
+irbesartan brand). Tables: `results/tables/real_rx_*`.

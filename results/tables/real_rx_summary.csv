@@ -1,0 +1,12 @@
+,mean,std
+names_misread,0.395,0.007
+names_dropped,0.211,0.008
+names_wrong_drug,0.078,0.005
+n_ref,571.4,32.039
+tp,267.5,18.483
+fp,57.7,8.97
+fn,303.9,24.306
+recall,0.468,0.025
+precision,0.822,0.028
+swr,0.48,0.023
+major_recall,0.585,0.055

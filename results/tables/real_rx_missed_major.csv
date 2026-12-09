@@ -1,0 +1,16 @@
+rx_id,drug_a,drug_b,severity
+R0_024,levofloxacin,prednisolone,major
+R0_028,carbamazepine,ethinylestradiol,major
+R0_055,clopidogrel,esomeprazole,major
+R0_093,clopidogrel,esomeprazole,major
+R0_130,acetylsalicylic acid,ibuprofen,major
+R0_133,clopidogrel,omeprazole,major
+R0_150,clopidogrel,esomeprazole,major
+R0_150,clopidogrel,omeprazole,major
+R0_168,clopidogrel,omeprazole,major
+R0_183,esomeprazole,methotrexate,major
+R0_255,clopidogrel,esomeprazole,major
+R0_263,clopidogrel,esomeprazole,major
+R0_328,methotrexate,sulindac,major
+R0_404,acetylsalicylic acid,ketorolac,major
+R0_450,clopidogrel,esomeprazole,major
