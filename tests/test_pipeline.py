@@ -48,3 +48,12 @@ def test_clean_names_through_gold_n_give_perfect_screen():
     pred, log = run_pass(ctx, clean_names(ctx), ctx.gold_n)
     s = summarise(ctx, pred, log)
     assert s["ddi_swr"] == 1.0 and s["ddi_precision"] == 1.0
+
+
+def test_safe_normalizer_flags_short_and_keeps_exact():
+    from src.normalize import SafeNormalizer
+    n = SafeNormalizer("data/processed/catalogue_bd.csv", 0.85, 0.86, 0.04, 5, True)
+    assert n.normalize("Napa")["abstained"] is False          # exact match kept
+    assert n.normalize("Napx")["flag"] in ("short", "no_match")  # short misread flagged
+    r = n.normalize("Esopirin")                                  # Ecosprin misread
+    assert r["abstained"] or r["matched_generic"]

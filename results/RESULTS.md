@@ -164,3 +164,31 @@ Real errors give the same answer as the simulation at Gemini's CER (pool B SWR
 well-known interaction); 18% of the alerts raised are false, some major (e.g.
 irbesartan + potassium bicarbonate, created when Barbit was read as an
 irbesartan brand). Tables: `results/tables/real_rx_*`.
+
+## Finding 7: a safety-aware normaliser (`python -m src.safe_norm_eval`, `src.safe_norm_heldout`)
+
+Plain fuzzy matching auto-accepts the closest brand above 0.85. The safety-aware
+normaliser (`SafeNormalizer`) still accepts exact matches, but flags a fuzzy
+match for the pharmacist when the query is short (<= 5 letters), when another
+brand of a different therapeutic system scores within 0.04 of the best, or when
+the score is below 0.86 and other candidates exist.
+
+On Gemini's 464 real readings:
+
+| | Plain 0.85 | Plain 0.90 | Safety-aware |
+|---|---|---|---|
+| Correct, automatic | 73.9% | 69.2% | 72.2% |
+| Wrong drug (silent) | 7.1% | 3.2% | 3.2% |
+| Flagged for pharmacist | 19.0% | 27.6% | 24.6% |
+
+Held-out check (tuned on half of the brands, tested on the other half, 200
+splits): wrong-drug rate 7.4% -> 3.8% (difference -3.6 points, 95% interval
+-6.6 to -1.3) for a 2.6-point loss of correct automatic matches. Against a
+plain threshold tuned the same way, the safety-aware rules keep 2.7 points more
+correct matches, but that interval includes zero (-1.2 to +6.0); the 136
+unread crops are a clean test set for it. 1.1% of readings are another real
+brand spelled exactly; no name-level rule can catch these (floor in Fig. 5).
+
+Prescriptions from real readings: false-alert share falls from 17.8% to 13.5%
+(precision 0.822 -> 0.865); severity-weighted recall falls from 0.480 to 0.449
+because flagged drugs wait for the pharmacist instead of being screened.

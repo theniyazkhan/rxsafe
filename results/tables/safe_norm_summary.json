@@ -1,0 +1,115 @@
+{
+  "n_readings": 464,
+  "baseline_0.85": {
+    "correct": 0.7392241379310345,
+    "wrong": 0.07112068965517242,
+    "flag": 0.1896551724137931
+  },
+  "baseline_matched_threshold": 0.9,
+  "baseline_matched": {
+    "correct": 0.6918103448275862,
+    "wrong": 0.032327586206896554,
+    "flag": 0.27586206896551724
+  },
+  "safe_setting": {
+    "accept": 0.86,
+    "margin": 0.04,
+    "short_len": 5,
+    "class_aware": true
+  },
+  "safe": {
+    "correct": 0.7219827586206896,
+    "wrong": 0.032327586206896554,
+    "flag": 0.24568965517241378
+  },
+  "safe_minus_matched_correct": [
+    0.030046336206896555,
+    0.012931034482758563,
+    0.049568965517241326
+  ],
+  "safe_minus_matched_wrong": [
+    5.280172413793097e-05,
+    -0.012931034482758619,
+    0.012931034482758619
+  ],
+  "safe_minus_0.85_wrong": [
+    -0.03859482758620689,
+    -0.058189655172413784,
+    -0.021551724137931036
+  ],
+  "wrong_exact_other_brand_floor": 0.010775862068965518,
+  "safe_flag_reasons": {
+    "no_match": 88,
+    "short": 21,
+    "rival": 3,
+    "low_score": 2
+  },
+  "prescription_level": {
+    "baseline_0.85": {
+      "swr": [
+        0.4796,
+        0.023
+      ],
+      "recall": [
+        0.4684,
+        0.0254
+      ],
+      "precision": [
+        0.8223,
+        0.0284
+      ],
+      "rx_flagged": [
+        0.6788,
+        0.0188
+      ],
+      "rx_silent_major_miss": [
+        0.0024,
+        0.0025
+      ]
+    },
+    "baseline_0.90": {
+      "swr": [
+        0.4203,
+        0.0288
+      ],
+      "recall": [
+        0.4082,
+        0.0294
+      ],
+      "precision": [
+        0.9035,
+        0.0185
+      ],
+      "rx_flagged": [
+        0.7966,
+        0.0165
+      ],
+      "rx_silent_major_miss": [
+        0.0008,
+        0.0014
+      ]
+    },
+    "safe": {
+      "swr": [
+        0.4487,
+        0.0268
+      ],
+      "recall": [
+        0.4345,
+        0.0292
+      ],
+      "precision": [
+        0.8654,
+        0.0273
+      ],
+      "rx_flagged": [
+        0.7572,
+        0.0163
+      ],
+      "rx_silent_major_miss": [
+        0.0014,
+        0.0021
+      ]
+    }
+  }
+}

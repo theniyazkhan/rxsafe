@@ -228,3 +228,69 @@ class ExactNormalizer:
         return {"query_clean": q, "matched_brand": q if gens else None,
                 "matched_generic": gens, "score": 1.0 if gens else 0.0,
                 "abstained": gens is None}
+
+
+class SafeNormalizer(CatalogueNormalizer):
+    """Safety-aware Stage N: auto-match only when the match is unambiguous.
+
+    Instead of always taking the closest brand above ``threshold``, a fuzzy match
+    is *flagged for the pharmacist* (returned as abstained, with a reason) when:
+
+      * ``low_score``: similarity below ``accept`` (a stricter bar than the
+        normal 0.85), unless no other drug is anywhere near;
+      * ``rival``: another catalogue brand that resolves to a *different* drug
+        (or, with ``class_aware``, a different therapeutic system) scores within
+        ``margin`` of the best match, so the reading is ambiguous;
+      * ``short``: the query has at most ``short_len`` letters and is not an
+        exact match, since short names have the most look-alikes.
+
+    Exact matches are always accepted. The goal is to turn silent wrong-drug
+    substitutions into visible "please check" flags.
+    """
+
+    def __init__(self, catalogue_csv: str, threshold: float = 0.85,
+                 accept: float = 0.90, margin: float = 0.06, short_len: int = 4,
+                 class_aware: bool = False) -> None:
+        super().__init__(catalogue_csv, threshold)
+        self.accept, self.margin, self.short_len = accept, margin, short_len
+        self.class_aware = class_aware
+        cat = pd.read_csv(catalogue_csv, keep_default_na=False)
+        self.cls = cat.groupby("brand_clean")["system_class"].first().to_dict()
+
+    def _differs(self, a: str, b: str) -> bool:
+        if self.class_aware:
+            return self.cls.get(a, "") != self.cls.get(b, "")
+        return set(self.lookup[a]) != set(self.lookup[b])
+
+    def normalize(self, raw: Any) -> dict[str, Any]:
+        q = clean_name(raw)
+        key = "safe|" + q
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        if q in self.lookup or not q:
+            res = dict(super().normalize(raw), flag=None)
+            self._cache[key] = res
+            return res
+        cands = process.extract(q, self.brand_list, scorer=fuzz.ratio,
+                                score_cutoff=(self.threshold - self.margin) * 100,
+                                limit=15)
+        res = {"query_clean": q, "matched_brand": None, "matched_generic": None,
+               "score": 0.0, "abstained": True, "flag": "no_match"}
+        if cands and cands[0][1] >= self.threshold * 100:
+            best, sc, _ = cands[0]
+            rivals = [c for c in cands[1:]
+                      if c[1] >= sc - self.margin * 100 and self._differs(best, c[0])]
+            if len(q.replace(" ", "")) <= self.short_len:
+                res["flag"] = "short"
+            elif rivals:
+                res["flag"] = "rival"
+            elif sc < self.accept * 100 and len(cands) > 1:
+                res["flag"] = "low_score"
+            else:
+                res = {"query_clean": q, "matched_brand": best,
+                       "matched_generic": self.lookup[best], "score": sc / 100.0,
+                       "abstained": False, "flag": None}
+            res["score"] = sc / 100.0
+        self._cache[key] = res
+        return res
