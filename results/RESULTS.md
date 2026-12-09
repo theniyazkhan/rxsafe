@@ -192,3 +192,22 @@ brand spelled exactly; no name-level rule can catch these (floor in Fig. 5).
 Prescriptions from real readings: false-alert share falls from 17.8% to 13.5%
 (precision 0.822 -> 0.865); severity-weighted recall falls from 0.480 to 0.449
 because flagged drugs wait for the pharmacist instead of being screened.
+
+## Finding 8: robustness (`python -m src.robustness`)
+
+Prescription-level bootstrap (1,000 resamples of the 500 prescriptions, one
+repetition) for severity-weighted recall:
+
+| Pool | Setting | SWR (95% CI) |
+|---|---|---|
+| A | CER 0% | 0.506 (0.446-0.572) |
+| A | CER 5% | 0.433 (0.373-0.492) |
+| A | CER 10% | 0.288 (0.239-0.345) |
+| A | Gemini CER, Gemini errors | 0.212 (0.169-0.261) |
+| B | CER 5% | 0.832 (0.797-0.868) |
+| B | CER 10% | 0.608 (0.564-0.653) |
+| B | Gemini CER, Gemini errors | 0.505 (0.463-0.545) |
+
+Counting DDInter "Unknown" pairs as alerts (weight 1) changes SWR by at most
+0.03 (pool A) and 0.008 (pool B) at any CER tested, so excluding them does not
+drive any conclusion (`unknown_sensitivity.csv`).
