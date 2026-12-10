@@ -5,13 +5,14 @@ name (by software or by a person) changes which drug a patient would receive, an
 which drug-drug interaction warnings would be missed. No patient data is involved:
 the prescription images are a public, de-identified research dataset.
 
-Please work through the sheets **in this order**. Sheets 1, 2 and 5 matter most;
+Please work through the sheets **in this order**. Sheets 1, 6, 2 and 5 matter most;
 if time is short, do sheet 3 and 4 for the first 30 pages only.
 
 | # | Sheet | Rows | Time | What we need |
 |---|---|---|---|---|
 | 1 | `01_brand_verification.csv` | 128 brands | ~60 min | Is our generic correct? Is the brand on sale in Bangladesh? Start with the rows marked `GENERIC_DISAGREES` and `MISSING_FROM_CATALOGUE`. |
-| 2 | `02_misread_risk_review.csv` | 53 pairs | ~60 min | If the pharmacy gave the *resolved* drug instead of the *intended* one, how harmful would it be? |
+| 6 | `06_gemini_misread_review.csv` | 36 pairs | ~40 min | Real misreads by the AI reader (Gemini): the written brand was read as another real brand. Rate the harm as for sheet 2. |
+| 2 | `02_misread_risk_review.csv` | 53 pairs | ~60 min | Simulated misreads: if the pharmacy gave the *resolved* drug instead of the *intended* one, how harmful would it be? |
 | 5 | `05_unknown_pairs_review.csv` | 40 pairs | ~20 min | Our database marks these pairs "severity unknown". Is any of them clinically relevant? |
 | 3 | `03_rx_annotation.csv` | 100 pages | ~4 h | Read each prescription and list the medicines exactly as written plus the generic. |
 | 4 | `04_rx_interactions.csv` | 100 pages | ~2 h | For the same pages, the interactions you would flag, with severity and the reference used. |
@@ -19,11 +20,12 @@ if time is short, do sheet 3 and 4 for the first 30 pages only.
 Please do sheets 3 and 4 **on your own**, without looking at any software output.
 That keeps your reading independent of ours.
 
-## Sheet 2: how to rate harm (`harm_if_dispensed_0to4`)
+## Sheets 2 and 6: how to rate harm (`harm_if_dispensed_0to4`)
 
 Assume the patient takes the wrongly dispensed drug at a usual dose for the
 prescribed duration, *instead of* the intended drug, together with the other
-drugs on the same prescription (shown in `example_added` / `example_lost`).
+drugs on the same prescription (sheet 2 shows examples in `example_added` / `example_lost`;
+sheet 6 has no prescription context, so rate the swap itself).
 
 | Score | Meaning |
 |---|---|
