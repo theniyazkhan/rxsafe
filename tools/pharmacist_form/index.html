@@ -125,7 +125,7 @@ let tmr=null;
 function save(){clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'_ui',JSON.stringify({tab,ia,pg}))}catch(e){}},250)}
 const get=(id,f)=>(S.a[id]||{})[f]||'';
 function set(id,f,v){const o=Object.assign({},S.a[id]||{});if(v==='')delete o[f];else o[f]=v;o.t=new Date().toLocaleString();S.a[id]=o;save();counts();}
-const PARTS={G:'Start',A:'Prescriptions',B:'Real misreads',C:'Simulated misreads',D:'Brand check',E:'Unknown pairs'};
+const PARTS={G:'Start',A:'Prescription pages',B:'Real misreads',C:'Simulated misreads',D:'Brand check',E:'Unknown pairs'};
 const HARM=['0','1','2','3','4','NA'], TYPES=['omission','wrong drug effect','new interaction','overdose','allergy risk','other'];
 
 function chips(id,f,opts,cls){const v=get(id,f);return opts.map(o=>{const c=cls?cls(o):'';return `<button class="chip ${c}" data-id="${esc(id)}" data-f="${f}" data-v="${esc(o)}" aria-pressed="${v===o}">${esc(o)}</button>`}).join('')}
@@ -136,7 +136,7 @@ const okc=o=>o==='OK'?'ok':o==='No'?'bad':'';
 function doneA(n,p){return !!get(`A:${n}:${p}`,'read')}
 function count(){
   const c={};if(!D)return c;
-  let t=0,d=0;D.A.forEach(x=>x.b.forEach(b=>{t++;if(doneA(x.n,b[0]))d++}));c.A=[d,t];
+  c.A=[D.A.filter(x=>x.b.length&&x.b.every(b=>doneA(x.n,b[0]))).length,D.A.length];
   c.B=[D.B.filter(x=>get('B:'+x.i,'harm')).length,D.B.length];
   c.C=[D.C.filter(x=>get('C:'+x.i,'harm')).length,D.C.length];
   c.D=[D.D.filter(x=>get('D:'+x.i,'market')||get('D:'+x.i,'generic')).length,D.D.length];
