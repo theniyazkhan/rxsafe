@@ -1,0 +1,1087 @@
+rx_id,position,crop_path,reading,unsure,not_medicine,matched_brand,matched_generic
+R_001,1,data/interim/crops/rx001_01.png,Fodexil,False,False,fodexil,cefadroxil
+R_001,2,data/interim/crops/rx001_02.png,Methotrex,False,False,methotrax,methotrexate
+R_001,3,data/interim/crops/rx001_03.png,Folita,False,False,,
+R_001,4,data/interim/crops/rx001_04.png,Neurocare?,True,False,neurocare,vitamin
+R_001,5,data/interim/crops/rx001_05.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_002,1,data/interim/crops/rx002_01.png,Azonox,False,False,,
+R_002,2,data/interim/crops/rx002_02.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_002,3,data/interim/crops/rx002_03.png,Nutizen cream,False,False,,
+R_003,1,data/interim/crops/rx003_01.png,Flacort,False,False,flacort,deflazacort
+R_003,2,data/interim/crops/rx003_02.png,Maxima,False,False,maxima,esomeprazole
+R_003,3,data/interim/crops/rx003_03.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_003,4,data/interim/crops/rx003_04.png,Xerosoft oint,False,False,,
+R_003,5,data/interim/crops/rx003_05.png,Ezex cream,False,False,ezex,clobetasone butyrate
+R_004,1,data/interim/crops/rx004_01.png,Fixocard,False,False,,
+R_005,1,data/interim/crops/rx005_01.png,Rifax,False,False,,
+R_005,2,data/interim/crops/rx005_02.png,Rostil SR?,True,False,rostil sr,mebeverine
+R_005,3,data/interim/crops/rx005_03.png,Finix,False,False,finix,rabeprazole
+R_005,4,data/interim/crops/rx005_04.png,Flexit,False,False,flexi,aceclofenac
+R_006,1,data/interim/crops/rx006_01.png,Itragen,False,False,hitagen,chlorpheniramine
+R_006,2,data/interim/crops/rx006_02.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_006,3,data/interim/crops/rx006_03.png,Durent?,True,False,,
+R_006,4,data/interim/crops/rx006_04.png,Lulifin cream,False,False,,
+R_007,1,data/interim/crops/rx007_01.png,Zimax,False,False,zimax,azithromycin
+R_007,2,data/interim/crops/rx007_02.png,Itra,False,False,itra,itraconazole
+R_007,3,data/interim/crops/rx007_03.png,Progut MUPS,False,False,progut,esomeprazole
+R_007,4,data/interim/crops/rx007_04.png,Alben-DS,False,False,alben ds,albendazole
+R_007,5,data/interim/crops/rx007_05.png,Dancel shampoo,False,False,dancel shampoo,ketoconazole
+R_007,6,data/interim/crops/rx007_06.png,Xyril,False,False,xyril,hydroxyzine
+R_008,1,data/interim/crops/rx008_01.png,Betacap TR,False,False,betacap tr,propranolol
+R_008,2,data/interim/crops/rx008_02.png,Valex,False,False,valex,valproic acid
+R_008,3,data/interim/crops/rx008_03.png,Migrex?,True,False,migranex,pizotifen
+R_008,4,data/interim/crops/rx008_04.png,Deflux,False,False,deflux,domperidone
+R_008,5,data/interim/crops/rx008_05.png,Maxpro,False,False,maxpro,esomeprazole
+R_009,1,data/interim/crops/rx009_01.png,Urodart,False,False,urodart,dutasteride
+R_009,2,data/interim/crops/rx009_02.png,Floriz,False,False,,
+R_009,3,data/interim/crops/rx009_03.png,D-Rise,False,False,,
+R_009,4,data/interim/crops/rx009_04.png,D-Rise,False,False,,
+R_009,5,data/interim/crops/rx009_05.png,Methicol,False,False,methicol,mecobalamin
+R_009,6,data/interim/crops/rx009_06.png,Velkin,False,False,,
+R_010,1,data/interim/crops/rx010_01.png,Nabumet,False,False,,
+R_010,2,data/interim/crops/rx010_02.png,Olmeta?,True,False,,
+R_010,3,data/interim/crops/rx010_03.png,Somip TS?,True,False,,
+R_011,1,data/interim/crops/rx011_01.png,Trego ointment,False,False,,
+R_011,2,data/interim/crops/rx011_02.png,Napa DS,False,False,napa dt,acetaminophen
+R_011,3,data/interim/crops/rx011_03.png,Amit-10,False,False,,
+R_012,1,data/interim/crops/rx012_01.png,Rosuva-10,False,False,,
+R_012,2,data/interim/crops/rx012_02.png,Epitra,False,False,epitra,clonazepam
+R_012,3,data/interim/crops/rx012_03.png,Vit E,False,False,kvit e,vitamin e
+R_012,4,data/interim/crops/rx012_04.png,Nexcital,False,False,nexcital,escitalopram
+R_012,5,data/interim/crops/rx012_05.png,Reef-D,False,False,,
+R_013,1,data/interim/crops/rx013_01.png,Solivo,False,False,,
+R_013,2,data/interim/crops/rx013_02.png,Coral HD-DX?,True,False,,
+R_013,3,data/interim/crops/rx013_03.png,B-126?,True,False,b126,vitamin
+R_013,4,data/interim/crops/rx013_04.png,Calcirol,False,False,calcirol,cholecalciferol
+R_014,1,data/interim/crops/rx014_01.png,Axicef plus,False,False,,
+R_014,2,data/interim/crops/rx014_02.png,Tinabil?,True,False,,
+R_014,3,data/interim/crops/rx014_03.png,Triloch?,True,False,trilock,montelukast
+R_014,4,data/interim/crops/rx014_04.png,Doxoven,False,False,doxoven,doxofylline
+R_015,1,data/interim/crops/rx015_01.png,Endoscopy,False,True,,
+R_015,2,data/interim/crops/rx015_02.png,Colonoscopy,False,True,,
+R_016,1,data/interim/crops/rx016_01.png,Zimax,False,False,zimax,azithromycin
+R_016,2,data/interim/crops/rx016_02.png,Informet?,True,False,informet,metformin
+R_016,3,data/interim/crops/rx016_03.png,Pondo?,True,False,podo,cefpodoxime
+R_016,4,data/interim/crops/rx016_04.png,Olonix?,True,False,,
+R_017,1,data/interim/crops/rx017_01.png,Kitonex?,True,False,kitorex,ketorolac
+R_017,2,data/interim/crops/rx017_02.png,Histacin,False,False,histacin,chlorpheniramine
+R_017,3,data/interim/crops/rx017_03.png,Diprosal lotion,False,False,diprosal lotion,betamethasone
+R_018,1,data/interim/crops/rx018_01.png,Cephradin,False,False,cephradine,cefradine
+R_018,2,data/interim/crops/rx018_02.png,Pantonix,False,False,,
+R_018,3,data/interim/crops/rx018_03.png,Fexo,False,False,fexo,fexofenadine
+R_018,4,data/interim/crops/rx018_04.png,Scabo,False,False,scabo,ivermectin
+R_019,1,data/interim/crops/rx019_01.png,Xinc-B,False,False,xinc b,vitamin + zinc
+R_019,2,data/interim/crops/rx019_02.png,Calcium,False,False,calcium a,calcium carbonate
+R_019,3,data/interim/crops/rx019_03.png,Domin,False,False,domin,domperidone
+R_020,1,data/interim/crops/rx020_01.png,Abetis,False,False,abetis,olmesartan
+R_020,2,data/interim/crops/rx020_02.png,Amdocal,False,False,amdocal,amlodipine
+R_020,3,data/interim/crops/rx020_03.png,Indever,False,False,indever,propranolol
+R_020,4,data/interim/crops/rx020_04.png,Menaril,False,False,enaril,enalapril
+R_020,5,data/interim/crops/rx020_05.png,Revert,False,False,revert,cinnarizine + dimenhydrinate
+R_021,1,data/interim/crops/rx021_01.png,AZ,False,False,az,azithromycin
+R_021,2,data/interim/crops/rx021_02.png,P/C,False,False,p c,acetaminophen + caffeine
+R_021,3,data/interim/crops/rx021_03.png,Pantonix,False,False,,
+R_021,4,data/interim/crops/rx021_04.png,Fenadin,False,False,fenadin,fexofenadine
+R_022,1,data/interim/crops/rx022_01.png,Xinc B,False,False,xinc b,vitamin + zinc
+R_022,2,data/interim/crops/rx022_02.png,Napa,False,False,napa,acetaminophen
+R_022,3,data/interim/crops/rx022_03.png,Viset,False,False,viset,tiemonium
+R_022,4,data/interim/crops/rx022_04.png,Imax?,True,False,imax,esomeprazole
+R_022,5,data/interim/crops/rx022_05.png,Orofresh OS/Meo Ral OS?,True,False,,
+R_022,6,data/interim/crops/rx022_06.png,Mycon oral gel,False,False,mycon,miconazole
+R_023,1,data/interim/crops/rx023_01.png,Ace,False,False,ace,acetaminophen
+R_023,2,data/interim/crops/rx023_02.png,Napa suppository,False,False,napa,acetaminophen
+R_023,3,data/interim/crops/rx023_03.png,Thunglate?,True,False,thenglate,theophylline
+R_024,1,data/interim/crops/rx024_01.png,Linzolid,False,False,linzolid,linezolid
+R_024,2,data/interim/crops/rx024_02.png,Pantid?,True,False,pantid,pantoprazole
+R_025,1,data/interim/crops/rx025_01.png,Levipil,False,False,levipil,levetiracetam
+R_026,1,data/interim/crops/rx026_01.png,Solas,False,False,solas,mebendazole
+R_026,2,data/interim/crops/rx026_02.png,Alrc,False,False,,
+R_026,3,data/interim/crops/rx026_03.png,Byzend?,True,False,,
+R_027,1,data/interim/crops/rx027_01.png,Floromox-D?,True,False,floromox,moxifloxacin
+R_027,2,data/interim/crops/rx027_02.png,Clearfresh clin gel?,True,False,,
+R_027,3,data/interim/crops/rx027_03.png,Ondever,False,False,indever,propranolol
+R_027,4,data/interim/crops/rx027_04.png,Noremi?,True,False,,
+R_027,5,data/interim/crops/rx027_05.png,Omidon,False,False,omidon,domperidone
+R_027,6,data/interim/crops/rx027_06.png,Renova,False,False,renova,acetaminophen
+R_027,7,data/interim/crops/rx027_07.png,Tufnil,False,False,tufnil,tolfenamic
+R_028,1,data/interim/crops/rx028_01.png,Amoxiall?,True,False,amoxil,amoxicillin
+R_028,2,data/interim/crops/rx028_02.png,Fexo,False,False,fexo,fexofenadine
+R_029,1,data/interim/crops/rx029_01.png,5% DNS,False,True,,
+R_029,2,data/interim/crops/rx029_02.png,Napa,False,False,napa,acetaminophen
+R_029,3,data/interim/crops/rx029_03.png,Napa,False,False,napa,acetaminophen
+R_029,4,data/interim/crops/rx029_04.png,5% DNS,False,True,,
+R_030,1,data/interim/crops/rx030_01.png,Tazid,False,False,,
+R_030,2,data/interim/crops/rx030_02.png,ORS,False,False,ors,glucose + potassium chloride + sodium bicarbonate + sodium chloride
+R_030,3,data/interim/crops/rx030_03.png,Napa,False,False,napa,acetaminophen
+R_030,4,data/interim/crops/rx030_04.png,Histal?,True,False,histal,chlorpheniramine
+R_031,1,data/interim/crops/rx031_01.png,10% DA,False,True,,
+R_031,2,data/interim/crops/rx031_02.png,Ceftazidime,False,False,,
+R_031,3,data/interim/crops/rx031_03.png,Kacin,False,False,kacin,amikacin
+R_031,4,data/interim/crops/rx031_04.png,K-one,False,False,k one,phytonadione
+R_031,5,data/interim/crops/rx031_05.png,Filin?,True,False,filin,aminophylline
+R_032,1,data/interim/crops/rx032_01.png,Penvik,False,False,penvik,phenoxymethylpenicillin
+R_032,2,data/interim/crops/rx032_02.png,Furoclav,False,False,furoclav,cefuroxime + clavulanic acid
+R_032,3,data/interim/crops/rx032_03.png,Lasix,False,False,lasix,furosemide
+R_033,1,data/interim/crops/rx033_01.png,NP solution,False,False,,
+R_033,2,data/interim/crops/rx033_02.png,10% DA,False,True,,
+R_033,3,data/interim/crops/rx033_03.png,Electrodex-10?,True,False,,
+R_033,4,data/interim/crops/rx033_04.png,Ceftazidime,False,False,,
+R_033,5,data/interim/crops/rx033_05.png,Amikacin,False,False,mikacin,amikacin
+R_033,6,data/interim/crops/rx033_06.png,I-Prex?,True,False,iprex,ipratropium
+R_033,7,data/interim/crops/rx033_07.png,Solo nasal drop,False,False,solo,sodium chloride
+R_033,8,data/interim/crops/rx033_08.png,nostrils,False,True,,
+R_034,1,data/interim/crops/rx034_01.png,5% DNS,False,True,,
+R_034,2,data/interim/crops/rx034_02.png,1200ml IV @ 20 microdrops/min,False,True,,
+R_034,3,data/interim/crops/rx034_03.png,Napa,False,False,napa,acetaminophen
+R_034,4,data/interim/crops/rx034_04.png,Nebulization 3% NaCl,False,True,,
+R_035,1,data/interim/crops/rx035_01.png,5% DNS,False,True,,
+R_035,2,data/interim/crops/rx035_02.png,Omeprazole,False,False,omeprazole,omeprazole
+R_035,3,data/interim/crops/rx035_03.png,Algin,False,False,algin,tiemonium
+R_036,1,data/interim/crops/rx036_01.png,Ceftriaxone,False,False,,
+R_036,2,data/interim/crops/rx036_02.png,Napa,False,False,napa,acetaminophen
+R_036,3,data/interim/crops/rx036_03.png,Napa,False,False,napa,acetaminophen
+R_036,4,data/interim/crops/rx036_04.png,Sedil,False,False,sedil,diazepam
+R_037,1,data/interim/crops/rx037_01.png,NG tube feeding (F-75),False,True,,
+R_037,2,data/interim/crops/rx037_02.png,Colistin,False,False,,
+R_037,3,data/interim/crops/rx037_03.png,Orastin,False,False,loratin,loratadine
+R_037,4,data/interim/crops/rx037_04.png,Iracet,False,False,iracet,levetiracetam
+R_037,5,data/interim/crops/rx037_05.png,Napa,False,False,napa,acetaminophen
+R_037,6,data/interim/crops/rx037_06.png,Bicozin,False,False,bicozin,vitamin + zinc
+R_037,7,data/interim/crops/rx037_07.png,Bg?,True,False,,
+R_037,8,data/interim/crops/rx037_08.png,Trihexy,False,False,trihexy 2,trihexyphenidyl
+R_037,9,data/interim/crops/rx037_09.png,Nystat drop,False,False,nystat,nystatin
+R_037,10,data/interim/crops/rx037_10.png,Micosol gel?,True,False,mucosol,ambroxol
+R_037,11,data/interim/crops/rx037_11.png,Monitor vitals,False,True,,
+R_038,1,data/interim/crops/rx038_01.png,5% DNS,False,True,,
+R_038,2,data/interim/crops/rx038_02.png,I/V @ 30 drops/min,False,True,,
+R_038,3,data/interim/crops/rx038_03.png,Ciprofloxacin,False,False,ciprofloxacin,ciprofloxacin
+R_038,4,data/interim/crops/rx038_04.png,Emistat,False,False,emistat,ondansetron
+R_038,5,data/interim/crops/rx038_05.png,ORS-N,False,False,ors n,glucose + potassium chloride + sodium bicarbonate + sodium chloride
+R_038,6,data/interim/crops/rx038_06.png,Napa,False,False,napa,acetaminophen
+R_038,7,data/interim/crops/rx038_07.png,Nebulization 3% NaCl,False,True,,
+R_038,8,data/interim/crops/rx038_08.png,Norsol nasal drop?,True,False,,
+R_039,1,data/interim/crops/rx039_01.png,Napa,False,False,napa,acetaminophen
+R_039,2,data/interim/crops/rx039_02.png,Ceftriaxone,False,False,,
+R_040,1,data/interim/crops/rx040_01.png,5% DNS,False,True,,
+R_040,2,data/interim/crops/rx040_02.png,Ceftriaxone,False,False,,
+R_040,3,data/interim/crops/rx040_03.png,Emistat,False,False,emistat,ondansetron
+R_040,4,data/interim/crops/rx040_04.png,Algin,False,False,algin,tiemonium
+R_041,1,data/interim/crops/rx041_01.png,Cholera saline,False,False,,
+R_041,2,data/interim/crops/rx041_02.png,Xinc,False,False,xinc,zinc sulfate
+R_041,3,data/interim/crops/rx041_03.png,ORS,False,False,ors,glucose + potassium chloride + sodium bicarbonate + sodium chloride
+R_041,4,data/interim/crops/rx041_04.png,Emistat,False,False,emistat,ondansetron
+R_041,5,data/interim/crops/rx041_05.png,Napa,False,False,napa,acetaminophen
+R_041,6,data/interim/crops/rx041_06.png,Cholera saline,False,False,,
+R_042,1,data/interim/crops/rx042_01.png,Moxaclav,False,False,,
+R_042,2,data/interim/crops/rx042_02.png,Lasix,False,False,lasix,furosemide
+R_042,3,data/interim/crops/rx042_03.png,Nebulization with Budicort,False,True,,
+R_042,4,data/interim/crops/rx042_04.png,Nebulization with Sulprex,False,True,,
+R_042,5,data/interim/crops/rx042_05.png,Histacin,False,False,histacin,chlorpheniramine
+R_042,6,data/interim/crops/rx042_06.png,Calbo-D,False,False,calbo d,calcium + calcium carbonate + cholecalciferol
+R_042,7,data/interim/crops/rx042_07.png,B complex,False,False,,
+R_042,8,data/interim/crops/rx042_08.png,Cortan,False,False,cortan,prednisolone
+R_042,9,data/interim/crops/rx042_09.png,Famotack?,True,False,famotack,famotidine
+R_043,1,data/interim/crops/rx043_01.png,Fluid - PDOT 528 ml,False,True,,
+R_043,2,data/interim/crops/rx043_02.png,Ceftriaxone,False,False,,
+R_043,3,data/interim/crops/rx043_03.png,Lasix,False,False,lasix,furosemide
+R_043,4,data/interim/crops/rx043_04.png,Atova,False,False,atova,atorvastatin
+R_043,5,data/interim/crops/rx043_05.png,Nifin SR,False,False,nifin,nifedipine
+R_043,6,data/interim/crops/rx043_06.png,Alphapress,False,False,alphapress,prazosin
+R_043,7,data/interim/crops/rx043_07.png,Enaril,False,False,enaril,enalapril
+R_043,8,data/interim/crops/rx043_08.png,Histacin,False,False,histacin,chlorpheniramine
+R_043,9,data/interim/crops/rx043_09.png,Lulizol cream,False,False,,
+R_043,10,data/interim/crops/rx043_10.png,Elimate plus lotion,False,False,elimate plus,crotamiton + permethrin
+R_044,1,data/interim/crops/rx044_01.png,Emistat,False,False,emistat,ondansetron
+R_044,2,data/interim/crops/rx044_02.png,I/V 0.5ml,False,True,,
+R_044,3,data/interim/crops/rx044_03.png,Napa,False,False,napa,acetaminophen
+R_044,4,data/interim/crops/rx044_04.png,1 TSF P/O,False,True,,
+R_044,5,data/interim/crops/rx044_05.png,Histacin,False,False,histacin,chlorpheniramine
+R_044,6,data/interim/crops/rx044_06.png,Norsol nasal drop,False,False,,
+R_044,7,data/interim/crops/rx044_07.png,5% DNS,False,True,,
+R_044,8,data/interim/crops/rx044_08.png,@ 20 ml/hr,False,True,,
+R_044,9,data/interim/crops/rx044_09.png,pump (0.5ml) inj,False,True,,
+R_044,10,data/interim/crops/rx044_10.png,100 ml IVF,False,True,,
+R_045,1,data/interim/crops/rx045_01.png,NPO,False,True,,
+R_045,2,data/interim/crops/rx045_02.png,NP-OP suction SOS,False,True,,
+R_045,3,data/interim/crops/rx045_03.png,5% DNS,False,True,,
+R_045,4,data/interim/crops/rx045_04.png,Ceftriaxone,False,False,,
+R_045,5,data/interim/crops/rx045_05.png,Nebulization 3% NaCl,False,True,,
+R_045,6,data/interim/crops/rx045_06.png,Norsol nasal drop,False,False,,
+R_046,1,data/interim/crops/rx046_01.png,Napa,False,False,napa,acetaminophen
+R_046,2,data/interim/crops/rx046_02.png,Napa,False,False,napa,acetaminophen
+R_046,3,data/interim/crops/rx046_03.png,Sedil,False,False,sedil,diazepam
+R_047,1,data/interim/crops/rx047_01.png,Diet - EBF,False,True,,
+R_047,2,data/interim/crops/rx047_02.png,Vit D,False,False,kvit d,cholecalciferol
+R_048,1,data/interim/crops/rx048_01.png,Diet-1,False,True,,
+R_048,2,data/interim/crops/rx048_02.png,5% DNS,False,True,,
+R_048,3,data/interim/crops/rx048_03.png,Meropenem,False,False,meronem,meropenem
+R_048,4,data/interim/crops/rx048_04.png,Vancomycin,False,False,vancomin,vancomycin
+R_048,5,data/interim/crops/rx048_05.png,Omeprazole,False,False,omeprazole,omeprazole
+R_048,6,data/interim/crops/rx048_06.png,P/C,False,False,p c,acetaminophen + caffeine
+R_048,7,data/interim/crops/rx048_07.png,Windel plus,False,False,windel plus,ipratropium + salbutamol
+R_048,8,data/interim/crops/rx048_08.png,Emistat,False,False,emistat,ondansetron
+R_049,1,data/interim/crops/rx049_01.png,OP-NP suction,False,True,,
+R_049,2,data/interim/crops/rx049_02.png,5% DNS,False,True,,
+R_049,3,data/interim/crops/rx049_03.png,Ceftriaxone,False,False,,
+R_049,4,data/interim/crops/rx049_04.png,(4.8ml) + 10ml I/V fluid,False,True,,
+R_049,5,data/interim/crops/rx049_05.png,Solo nasal drop,False,False,solo,sodium chloride
+R_049,6,data/interim/crops/rx049_06.png,Drop Ace,False,False,ace,acetaminophen
+R_050,1,data/interim/crops/rx050_01.png,Diet - N,False,True,,
+R_050,2,data/interim/crops/rx050_02.png,Emistat,False,False,emistat,ondansetron
+R_050,3,data/interim/crops/rx050_03.png,Zinc,False,False,zinca,zinc sulfate
+R_051,1,data/interim/crops/rx051_01.png,"Diet - NPO, TFO",False,True,,
+R_051,2,data/interim/crops/rx051_02.png,5% DNS,False,True,,
+R_051,3,data/interim/crops/rx051_03.png,Sedil,False,False,sedil,diazepam
+R_051,4,data/interim/crops/rx051_04.png,Napa,False,False,napa,acetaminophen
+R_051,5,data/interim/crops/rx051_05.png,Napa suppo,False,False,napa,acetaminophen
+R_052,1,data/interim/crops/rx052_01.png,5% DNS,False,True,,
+R_052,2,data/interim/crops/rx052_02.png,Ceftriaxone,False,False,,
+R_052,3,data/interim/crops/rx052_03.png,Solo nasal drop,False,False,solo,sodium chloride
+R_052,4,data/interim/crops/rx052_04.png,Drop Ace,False,False,ace,acetaminophen
+R_053,1,data/interim/crops/rx053_01.png,OP-NP suction,False,True,,
+R_053,2,data/interim/crops/rx053_02.png,5% DNS,False,True,,
+R_053,3,data/interim/crops/rx053_03.png,Ceftriaxone,False,False,,
+R_053,4,data/interim/crops/rx053_04.png,Solo nasal drop,False,False,solo,sodium chloride
+R_053,5,data/interim/crops/rx053_05.png,Drop Ace,False,False,ace,acetaminophen
+R_054,1,data/interim/crops/rx054_01.png,5% DNS,False,True,,
+R_054,2,data/interim/crops/rx054_02.png,I/V @ 39 microdrops/min,False,True,,
+R_054,3,data/interim/crops/rx054_03.png,Emistat,False,False,emistat,ondansetron
+R_054,4,data/interim/crops/rx054_04.png,Napa,False,False,napa,acetaminophen
+R_054,5,data/interim/crops/rx054_05.png,Napa,False,False,napa,acetaminophen
+R_055,1,data/interim/crops/rx055_01.png,5% DNS,False,True,,
+R_055,2,data/interim/crops/rx055_02.png,Tazid,False,False,,
+R_055,3,data/interim/crops/rx055_03.png,Kacin,False,False,kacin,amikacin
+R_055,4,data/interim/crops/rx055_04.png,Norsol nasal drop,False,False,,
+R_055,5,data/interim/crops/rx055_05.png,Nebulization 3% NaCl,False,True,,
+R_055,6,data/interim/crops/rx055_06.png,Napa,False,False,napa,acetaminophen
+R_056,1,data/interim/crops/rx056_01.png,Diet - Regular,False,True,,
+R_056,2,data/interim/crops/rx056_02.png,5% DNS,False,True,,
+R_056,3,data/interim/crops/rx056_03.png,Napa,False,False,napa,acetaminophen
+R_056,4,data/interim/crops/rx056_04.png,Napa,False,False,napa,acetaminophen
+R_056,5,data/interim/crops/rx056_05.png,5% DNS,False,True,,
+R_056,6,data/interim/crops/rx056_06.png,I/V @ 29 microdrops/min,False,True,,
+R_056,7,data/interim/crops/rx056_07.png,5% DNS,False,True,,
+R_057,1,data/interim/crops/rx057_01.png,Ecosprin,False,False,ecosprin,acetylsalicylic acid
+R_057,2,data/interim/crops/rx057_02.png,Lopirel,False,False,lopirel,clopidogrel
+R_057,3,data/interim/crops/rx057_03.png,Atova,False,False,atova,atorvastatin
+R_057,4,data/interim/crops/rx057_04.png,Cotson,False,False,cotson,hydrocortisone
+R_057,5,data/interim/crops/rx057_05.png,Moxaclav,False,False,,
+R_057,6,data/interim/crops/rx057_06.png,Ivaprex?,True,False,ivaprex,ivabradine
+R_057,7,data/interim/crops/rx057_07.png,Osartil,False,False,,
+R_057,8,data/interim/crops/rx057_08.png,Pantonix,False,False,,
+R_057,9,data/interim/crops/rx057_09.png,GTN SR,False,False,gtn sr,nitroglycerin
+R_057,10,data/interim/crops/rx057_10.png,Pethidine,False,False,g pethidine,meperidine
+R_057,11,data/interim/crops/rx057_11.png,Emistat,False,False,emistat,ondansetron
+R_058,1,data/interim/crops/rx058_01.png,Diet - Normal,False,True,,
+R_058,2,data/interim/crops/rx058_02.png,Naproxen,False,False,naproxen,naproxen
+R_058,3,data/interim/crops/rx058_03.png,Omeprazole / Famotid,False,False,omeprazole,omeprazole
+R_058,4,data/interim/crops/rx058_04.png,P/C,False,False,p c,acetaminophen + caffeine
+R_058,5,data/interim/crops/rx058_05.png,Emistat,False,False,emistat,ondansetron
+R_058,6,data/interim/crops/rx058_06.png,Omeprazole,False,False,omeprazole,omeprazole
+R_058,7,data/interim/crops/rx058_07.png,Algin,False,False,algin,tiemonium
+R_059,1,data/interim/crops/rx059_01.png,Xetril?,True,False,xetril,clonazepam
+R_060,1,data/interim/crops/rx060_01.png,Diet - Liquid,False,True,,
+R_060,2,data/interim/crops/rx060_02.png,Ecosprin,False,False,ecosprin,acetylsalicylic acid
+R_060,3,data/interim/crops/rx060_03.png,Clopid,False,False,clopid,clopidogrel
+R_060,4,data/interim/crops/rx060_04.png,Tiginor,False,False,,
+R_060,5,data/interim/crops/rx060_05.png,Bislol,False,False,bislol,bisoprolol
+R_060,6,data/interim/crops/rx060_06.png,Nidocard RTD,False,False,nidocard retard,nitroglycerin
+R_060,7,data/interim/crops/rx060_07.png,Ramace,False,False,ramace,ramipril
+R_060,8,data/interim/crops/rx060_08.png,Cardinex,False,False,cardinex,enoxaparin
+R_060,9,data/interim/crops/rx060_09.png,Pethidine,False,False,g pethidine,meperidine
+R_060,10,data/interim/crops/rx060_10.png,Emistat,False,False,emistat,ondansetron
+R_060,11,data/interim/crops/rx060_11.png,Pantobex,False,False,pantobex,pantoprazole
+R_060,12,data/interim/crops/rx060_12.png,Panderra?,True,False,,
+R_061,1,data/interim/crops/rx061_01.png,Halopid,False,False,halopid,haloperidol
+R_061,2,data/interim/crops/rx061_02.png,Perkinil,False,False,perkinil,procyclidine
+R_061,3,data/interim/crops/rx061_03.png,Sedil,False,False,sedil,diazepam
+R_061,4,data/interim/crops/rx061_04.png,Epilim Chrono,False,False,epilim,valproic acid
+R_061,5,data/interim/crops/rx061_05.png,Multivitamin,False,False,,
+R_061,6,data/interim/crops/rx061_06.png,Omeprazole,False,False,omeprazole,omeprazole
+R_062,1,data/interim/crops/rx062_01.png,Diet - Normal,False,True,,
+R_062,2,data/interim/crops/rx062_02.png,Perkinil,False,False,perkinil,procyclidine
+R_062,3,data/interim/crops/rx062_03.png,Lozicum,False,False,lozicum,lorazepam
+R_062,4,data/interim/crops/rx062_04.png,Motigut,False,False,motigut,domperidone
+R_062,5,data/interim/crops/rx062_05.png,Omeprazole,False,False,omeprazole,omeprazole
+R_062,6,data/interim/crops/rx062_06.png,Avolac,False,False,,
+R_062,7,data/interim/crops/rx062_07.png,Glysup,False,False,glysup,glycerol
+R_063,1,data/interim/crops/rx063_01.png,Sizonil?,True,False,sizonil,trifluoperazine
+R_063,2,data/interim/crops/rx063_02.png,Tripon?,True,False,,
+R_064,1,data/interim/crops/rx064_01.png,Diet: Normal,False,True,,
+R_064,2,data/interim/crops/rx064_02.png,Halopid,False,False,halopid,haloperidol
+R_064,3,data/interim/crops/rx064_03.png,Perkinil,False,False,perkinil,procyclidine
+R_064,4,data/interim/crops/rx064_04.png,Sedil,False,False,sedil,diazepam
+R_064,5,data/interim/crops/rx064_05.png,Epilim Chrono,False,False,epilim,valproic acid
+R_064,6,data/interim/crops/rx064_06.png,Multivitamin,False,False,,
+R_064,7,data/interim/crops/rx064_07.png,Omeprazole,False,False,omeprazole,omeprazole
+R_065,1,data/interim/crops/rx065_01.png,Diet: Normal,False,True,,
+R_065,2,data/interim/crops/rx065_02.png,Halopid,False,False,halopid,haloperidol
+R_065,3,data/interim/crops/rx065_03.png,Perkinil,False,False,perkinil,procyclidine
+R_065,4,data/interim/crops/rx065_04.png,Sedil,False,False,sedil,diazepam
+R_065,5,data/interim/crops/rx065_05.png,Epilim Chrono,False,False,epilim,valproic acid
+R_065,6,data/interim/crops/rx065_06.png,Multivitamin,False,False,,
+R_065,7,data/interim/crops/rx065_07.png,Omeprazole,False,False,omeprazole,omeprazole
+R_066,1,data/interim/crops/rx066_01.png,Ariprex,False,False,ariprex,aripiprazole
+R_067,1,data/interim/crops/rx067_01.png,Ceftriaxone,False,False,,
+R_067,2,data/interim/crops/rx067_02.png,Lasix,False,False,lasix,furosemide
+R_067,3,data/interim/crops/rx067_03.png,Iracet,False,False,iracet,levetiracetam
+R_067,4,data/interim/crops/rx067_04.png,Emistat,False,False,emistat,ondansetron
+R_067,5,data/interim/crops/rx067_05.png,Ramoril,False,False,ramoril,ramipril
+R_067,6,data/interim/crops/rx067_06.png,Reconil,False,False,reconil,hydroxychloroquine
+R_067,7,data/interim/crops/rx067_07.png,MMF,False,False,,
+R_067,8,data/interim/crops/rx067_08.png,Atova,False,False,atova,atorvastatin
+R_067,9,data/interim/crops/rx067_09.png,Famotid,False,False,famotid,famotidine
+R_067,10,data/interim/crops/rx067_10.png,P/C,False,False,p c,acetaminophen + caffeine
+R_067,11,data/interim/crops/rx067_11.png,Anadol,False,False,anadol,tramadol
+R_067,12,data/interim/crops/rx067_12.png,Solupred,False,False,solupred,methylprednisolone
+R_068,1,data/interim/crops/rx068_01.png,Sperid / Frenid?,True,False,sperid,risperidone
+R_068,2,data/interim/crops/rx068_02.png,Trihexy,False,False,trihexy 2,trihexyphenidyl
+R_068,3,data/interim/crops/rx068_03.png,Convules ER,False,False,convules cr,valproic acid
+R_068,4,data/interim/crops/rx068_04.png,Clonipres ER,False,False,,
+R_069,1,data/interim/crops/rx069_01.png,Ceftriaxone,False,False,,
+R_069,2,data/interim/crops/rx069_02.png,Iracet,False,False,iracet,levetiracetam
+R_069,3,data/interim/crops/rx069_03.png,Emistat,False,False,emistat,ondansetron
+R_069,4,data/interim/crops/rx069_04.png,Ramoril,False,False,ramoril,ramipril
+R_069,5,data/interim/crops/rx069_05.png,Omeprazole,False,False,omeprazole,omeprazole
+R_069,6,data/interim/crops/rx069_06.png,P/C,False,False,p c,acetaminophen + caffeine
+R_069,7,data/interim/crops/rx069_07.png,100 mL N/S,False,True,,
+R_069,8,data/interim/crops/rx069_08.png,Solupred,False,False,solupred,methylprednisolone
+R_069,9,data/interim/crops/rx069_09.png,Fosfen,False,False,fosfen,phenytoin
+R_069,10,data/interim/crops/rx069_10.png,6 cc N/S stat,False,True,,
+R_069,11,data/interim/crops/rx069_11.png,1000 mL N/S,False,True,,
+R_069,12,data/interim/crops/rx069_12.png,Fosfen,False,False,fosfen,phenytoin
+R_070,1,data/interim/crops/rx070_01.png,Ceftriaxone,False,False,,
+R_070,2,data/interim/crops/rx070_02.png,Iracet,False,False,iracet,levetiracetam
+R_070,3,data/interim/crops/rx070_03.png,Emistat,False,False,emistat,ondansetron
+R_070,4,data/interim/crops/rx070_04.png,Omeprazole,False,False,omeprazole,omeprazole
+R_070,5,data/interim/crops/rx070_05.png,Reconil,False,False,reconil,hydroxychloroquine
+R_070,6,data/interim/crops/rx070_06.png,Ramoril,False,False,ramoril,ramipril
+R_070,7,data/interim/crops/rx070_07.png,Atova,False,False,atova,atorvastatin
+R_070,8,data/interim/crops/rx070_08.png,P/C,False,False,p c,acetaminophen + caffeine
+R_070,9,data/interim/crops/rx070_09.png,Solupred,False,False,solupred,methylprednisolone
+R_071,1,data/interim/crops/rx071_01.png,Meropenem,False,False,meronem,meropenem
+R_071,2,data/interim/crops/rx071_02.png,Peptid,False,False,peptid,famotidine
+R_071,3,data/interim/crops/rx071_03.png,Lasix,False,False,lasix,furosemide
+R_071,4,data/interim/crops/rx071_04.png,GTN,False,False,,
+R_071,5,data/interim/crops/rx071_05.png,Sodibicarb,False,False,sodi bi carb,sodium bicarbonate
+R_071,6,data/interim/crops/rx071_06.png,Nezovas?,True,False,,
+R_071,7,data/interim/crops/rx071_07.png,Bisoren,False,False,bisoren,bisoprolol
+R_071,8,data/interim/crops/rx071_08.png,Ecosprin,False,False,ecosprin,acetylsalicylic acid
+R_071,9,data/interim/crops/rx071_09.png,Atova,False,False,atova,atorvastatin
+R_071,10,data/interim/crops/rx071_10.png,Febus,False,False,febus,febuxostat
+R_072,1,data/interim/crops/rx072_01.png,Turbocef,False,False,turbocef,cefuroxime
+R_072,2,data/interim/crops/rx072_02.png,Remmo,False,False,,
+R_072,3,data/interim/crops/rx072_03.png,Rolac,False,False,rolac,ketorolac
+R_072,4,data/interim/crops/rx072_04.png,Voltalin,False,False,voltalin,diclofenac
+R_072,5,data/interim/crops/rx072_05.png,Perkinil,False,False,perkinil,procyclidine
+R_072,6,data/interim/crops/rx072_06.png,Sedil,False,False,sedil,diazepam
+R_073,1,data/interim/crops/rx073_01.png,Ceftriaxone,False,False,,
+R_073,2,data/interim/crops/rx073_02.png,Vancomycin,False,False,vancomin,vancomycin
+R_073,3,data/interim/crops/rx073_03.png,Virux,False,False,virux,acyclovir
+R_073,4,data/interim/crops/rx073_04.png,Roxadex,False,False,roxadex,dexamethasone
+R_073,5,data/interim/crops/rx073_05.png,Emistat,False,False,emistat,ondansetron
+R_073,6,data/interim/crops/rx073_06.png,Paracetamol,False,False,paracetamol,acetaminophen
+R_073,7,data/interim/crops/rx073_07.png,Rosu,False,False,rosu,rosuvastatin
+R_073,8,data/interim/crops/rx073_08.png,Telmidip,False,False,,
+R_073,9,data/interim/crops/rx073_09.png,Ancor,False,False,ancor,bisoprolol
+R_073,10,data/interim/crops/rx073_10.png,Linax plus?,True,False,clindax plus,clindamycin + tretinoin
+R_073,11,data/interim/crops/rx073_11.png,Omeprazole,False,False,omeprazole,omeprazole
+R_074,1,data/interim/crops/rx074_01.png,Neofloxacin?,True,False,neofloxin,ciprofloxacin
+R_074,2,data/interim/crops/rx074_02.png,Filmet,False,False,filmet,metronidazole
+R_074,3,data/interim/crops/rx074_03.png,Algin,False,False,algin,tiemonium
+R_075,1,data/interim/crops/rx075_01.png,Hartmant,False,False,,
+R_075,2,data/interim/crops/rx075_02.png,DNS,False,False,,
+R_075,3,data/interim/crops/rx075_03.png,D/A,False,False,,
+R_075,4,data/interim/crops/rx075_04.png,Nabulex,False,False,nabulex,nalbuphine
+R_075,5,data/interim/crops/rx075_05.png,Vergon,False,False,vergon,prochlorperazine
+R_075,6,data/interim/crops/rx075_06.png,Ceftriaxone,False,False,,
+R_075,7,data/interim/crops/rx075_07.png,Omeprazol,False,False,omeprazole,omeprazole
+R_075,8,data/interim/crops/rx075_08.png,Ketorolac,False,False,ketorolac,ketorolac
+R_075,9,data/interim/crops/rx075_09.png,Voltalin,False,False,voltalin,diclofenac
+R_075,10,data/interim/crops/rx075_10.png,Turbocef,False,False,turbocef,cefuroxime
+R_075,11,data/interim/crops/rx075_11.png,Napa,False,False,napa,acetaminophen
+R_075,12,data/interim/crops/rx075_12.png,Perkinil,False,False,perkinil,procyclidine
+R_075,13,data/interim/crops/rx075_13.png,Remmo,False,False,,
+R_075,14,data/interim/crops/rx075_14.png,Rivo,False,False,rivo,clonazepam
+R_075,15,data/interim/crops/rx075_15.png,Rolac,False,False,rolac,ketorolac
+R_075,16,data/interim/crops/rx075_16.png,Diclofen suppository,False,False,diclofen,diclofenac
+R_075,17,data/interim/crops/rx075_17.png,Voltalin,False,False,voltalin,diclofenac
+R_075,18,data/interim/crops/rx075_18.png,Cerit?,True,False,,
+R_076,1,data/interim/crops/rx076_01.png,Ciprox,False,False,ciprox,ciprofloxacin
+R_076,2,data/interim/crops/rx076_02.png,Nexe?,True,False,nexe,esomeprazole
+R_077,1,data/interim/crops/rx077_01.png,Ceftriaxone,False,False,,
+R_077,2,data/interim/crops/rx077_02.png,Moxquin,False,False,moxquin,moxifloxacin
+R_077,3,data/interim/crops/rx077_03.png,Clindamycin,False,False,cinamycin,clindamycin
+R_077,4,data/interim/crops/rx077_04.png,Omeprazole,False,False,omeprazole,omeprazole
+R_077,5,data/interim/crops/rx077_05.png,Diasulin RSC?,True,False,,
+R_077,6,data/interim/crops/rx077_06.png,Bislol,False,False,bislol,bisoprolol
+R_077,7,data/interim/crops/rx077_07.png,Rosuva,False,False,rosuva,rosuvastatin
+R_077,8,data/interim/crops/rx077_08.png,Empa,False,False,ema,esomeprazole
+R_077,9,data/interim/crops/rx077_09.png,Febus,False,False,febus,febuxostat
+R_077,10,data/interim/crops/rx077_10.png,KCL,False,False,kcl,potassium chloride
+R_077,11,data/interim/crops/rx077_11.png,Nalepsin,False,False,,
+R_077,12,data/interim/crops/rx077_12.png,Windel plus,False,False,windel plus,ipratropium + salbutamol
+R_077,13,data/interim/crops/rx077_13.png,N/S 3000 ml,False,False,,
+R_077,14,data/interim/crops/rx077_14.png,Anelog,False,False,,
+R_077,15,data/interim/crops/rx077_15.png,Mininin Melt?,True,False,,
+R_078,1,data/interim/crops/rx078_01.png,Ceftriaxone,False,False,,
+R_078,2,data/interim/crops/rx078_02.png,Moxquin,False,False,moxquin,moxifloxacin
+R_078,3,data/interim/crops/rx078_03.png,Clindamycin,False,False,cinamycin,clindamycin
+R_078,4,data/interim/crops/rx078_04.png,Omeprazole,False,False,omeprazole,omeprazole
+R_078,5,data/interim/crops/rx078_05.png,Diasulin R3C?,True,False,,
+R_078,6,data/interim/crops/rx078_06.png,Bislol,False,False,bislol,bisoprolol
+R_078,7,data/interim/crops/rx078_07.png,Rosuva,False,False,rosuva,rosuvastatin
+R_078,8,data/interim/crops/rx078_08.png,Empa,False,False,ema,esomeprazole
+R_078,9,data/interim/crops/rx078_09.png,Febus,False,False,febus,febuxostat
+R_078,10,data/interim/crops/rx078_10.png,KCL,False,False,kcl,potassium chloride
+R_078,11,data/interim/crops/rx078_11.png,Anelog,False,False,,
+R_078,12,data/interim/crops/rx078_12.png,Domperidone,False,False,,
+R_078,13,data/interim/crops/rx078_13.png,Avolac,False,False,,
+R_078,14,data/interim/crops/rx078_14.png,Mininin Melt?,True,False,,
+R_078,15,data/interim/crops/rx078_15.png,Emistat,False,False,emistat,ondansetron
+R_078,16,data/interim/crops/rx078_16.png,Rivotril,False,False,rivotril,clonazepam
+R_079,1,data/interim/crops/rx079_01.png,Maxima,False,False,maxima,esomeprazole
+R_079,2,data/interim/crops/rx079_02.png,Tergolin?,True,False,tergocin,teicoplanin
+R_079,3,data/interim/crops/rx079_03.png,Moxquin,False,False,moxquin,moxifloxacin
+R_079,4,data/interim/crops/rx079_04.png,Nalepsin,False,False,,
+R_079,5,data/interim/crops/rx079_05.png,Tom 3?,True,False,toma,ketotifen
+R_079,6,data/interim/crops/rx079_06.png,Reset,False,False,reset,acetaminophen
+R_079,7,data/interim/crops/rx079_07.png,Diasulin R,False,False,,
+R_079,8,data/interim/crops/rx079_08.png,Bislol,False,False,bislol,bisoprolol
+R_079,9,data/interim/crops/rx079_09.png,Rosuva,False,False,rosuva,rosuvastatin
+R_079,10,data/interim/crops/rx079_10.png,Empa,False,False,ema,esomeprazole
+R_079,11,data/interim/crops/rx079_11.png,KCl,False,False,kcl,potassium chloride
+R_079,12,data/interim/crops/rx079_12.png,Febus,False,False,febus,febuxostat
+R_080,1,data/interim/crops/rx080_01.png,Ceftriaxone,False,False,,
+R_080,2,data/interim/crops/rx080_02.png,Moxquin,False,False,moxquin,moxifloxacin
+R_080,3,data/interim/crops/rx080_03.png,Clindamycin,False,False,cinamycin,clindamycin
+R_080,4,data/interim/crops/rx080_04.png,Diasulin,False,False,,
+R_080,5,data/interim/crops/rx080_05.png,Bislol,False,False,bislol,bisoprolol
+R_080,6,data/interim/crops/rx080_06.png,Rosuva,False,False,rosuva,rosuvastatin
+R_080,7,data/interim/crops/rx080_07.png,Empa,False,False,ema,esomeprazole
+R_080,8,data/interim/crops/rx080_08.png,Febus,False,False,febus,febuxostat
+R_080,9,data/interim/crops/rx080_09.png,Anclog,False,False,anclog,clopidogrel
+R_080,10,data/interim/crops/rx080_10.png,Domin,False,False,domin,domperidone
+R_080,11,data/interim/crops/rx080_11.png,Omep,False,False,omep,omeprazole
+R_080,12,data/interim/crops/rx080_12.png,KT/KCL,False,False,,
+R_081,1,data/interim/crops/rx081_01.png,Dianulin?,True,False,,
+R_081,2,data/interim/crops/rx081_02.png,Bislol,False,False,bislol,bisoprolol
+R_081,3,data/interim/crops/rx081_03.png,Rosuva,False,False,rosuva,rosuvastatin
+R_081,4,data/interim/crops/rx081_04.png,Empa,False,False,ema,esomeprazole
+R_081,5,data/interim/crops/rx081_05.png,Febus,False,False,febus,febuxostat
+R_081,6,data/interim/crops/rx081_06.png,KCL,False,False,kcl,potassium chloride
+R_081,7,data/interim/crops/rx081_07.png,Anclog,False,False,anclog,clopidogrel
+R_081,8,data/interim/crops/rx081_08.png,Domperidone,False,False,,
+R_081,9,data/interim/crops/rx081_09.png,Avolac,False,False,,
+R_081,10,data/interim/crops/rx081_10.png,Windel plus,False,False,windel plus,ipratropium + salbutamol
+R_082,1,data/interim/crops/rx082_01.png,Diasulin,False,False,,
+R_082,2,data/interim/crops/rx082_02.png,Bislol,False,False,bislol,bisoprolol
+R_082,3,data/interim/crops/rx082_03.png,Rosuva,False,False,rosuva,rosuvastatin
+R_082,4,data/interim/crops/rx082_04.png,Empa,False,False,ema,esomeprazole
+R_082,5,data/interim/crops/rx082_05.png,Febus,False,False,febus,febuxostat
+R_082,6,data/interim/crops/rx082_06.png,Anclog,False,False,anclog,clopidogrel
+R_082,7,data/interim/crops/rx082_07.png,Domin,False,False,domin,domperidone
+R_082,8,data/interim/crops/rx082_08.png,Omep,False,False,omep,omeprazole
+R_082,9,data/interim/crops/rx082_09.png,Lyric,False,False,lyric,pregabalin
+R_083,1,data/interim/crops/rx083_01.png,Ceftriaxone,False,False,,
+R_083,2,data/interim/crops/rx083_02.png,Moxibac,False,False,moxibac,moxifloxacin
+R_083,3,data/interim/crops/rx083_03.png,Optimox,False,False,optimox,moxifloxacin
+R_083,4,data/interim/crops/rx083_04.png,Actrapid R,False,False,actrapid hm,insulin
+R_083,5,data/interim/crops/rx083_05.png,NS,False,False,,
+R_083,6,data/interim/crops/rx083_06.png,Actrapid R,False,False,actrapid hm,insulin
+R_083,7,data/interim/crops/rx083_07.png,5% DA,False,True,,
+R_083,8,data/interim/crops/rx083_08.png,Omeprazole,False,False,omeprazole,omeprazole
+R_083,9,data/interim/crops/rx083_09.png,NS,False,False,,
+R_083,10,data/interim/crops/rx083_10.png,Lasix,False,False,lasix,furosemide
+R_084,1,data/interim/crops/rx084_01.png,Cef-3,False,False,cef 3,cefixime
+R_084,2,data/interim/crops/rx084_02.png,Dicaltrol plus,False,False,dicaltrol plus,calcitriol + calcium
+R_084,3,data/interim/crops/rx084_03.png,Famotid,False,False,famotid,famotidine
+R_084,4,data/interim/crops/rx084_04.png,Cortan,False,False,cortan,prednisolone
+R_084,5,data/interim/crops/rx084_05.png,Cotson,False,False,cotson,hydrocortisone
+R_084,6,data/interim/crops/rx084_06.png,Atova,False,False,atova,atorvastatin
+R_085,1,data/interim/crops/rx085_01.png,5% DNS,False,True,,
+R_085,2,data/interim/crops/rx085_02.png,NS,False,False,,
+R_085,3,data/interim/crops/rx085_03.png,Emistat,False,False,emistat,ondansetron
+R_085,4,data/interim/crops/rx085_04.png,Paracetamol,False,False,paracetamol,acetaminophen
+R_085,5,data/interim/crops/rx085_05.png,Anadol,False,False,anadol,tramadol
+R_085,6,data/interim/crops/rx085_06.png,Proxidap?,True,False,proxid,betacarotene + minerals) + vitamin + vitamin e
+R_086,1,data/interim/crops/rx086_01.png,N/S,False,False,,
+R_086,2,data/interim/crops/rx086_02.png,N/S,False,False,,
+R_086,3,data/interim/crops/rx086_03.png,Actrapid,False,False,,
+R_086,4,data/interim/crops/rx086_04.png,Emistat,False,False,emistat,ondansetron
+R_086,5,data/interim/crops/rx086_05.png,Ceftriaxone,False,False,,
+R_086,6,data/interim/crops/rx086_06.png,Omep,False,False,omep,omeprazole
+R_087,1,data/interim/crops/rx087_01.png,Protear eye drop,False,False,protear,povidone
+R_087,2,data/interim/crops/rx087_02.png,Napa Extend,False,False,napa extend,acetaminophen
+R_088,1,data/interim/crops/rx088_01.png,Kindical DS?,True,False,kidcal,calcium carbonate
+R_088,2,data/interim/crops/rx088_02.png,Feup?,True,False,,
+R_089,1,data/interim/crops/rx089_01.png,Coralcal D,False,False,coralcal d,calcium + cholecalciferol
+R_089,2,data/interim/crops/rx089_02.png,Solvit B?,True,False,solvit b,vitamin b
+R_089,3,data/interim/crops/rx089_03.png,Iteeplus?,True,False,,
+R_090,1,data/interim/crops/rx090_01.png,Acidolax?,True,False,,
+R_090,2,data/interim/crops/rx090_02.png,Feroz plus?,True,False,feroplus,ferrous sulfate anhydrous
+R_090,3,data/interim/crops/rx090_03.png,Cralum-DV?,True,False,,
+R_090,4,data/interim/crops/rx090_04.png,Sergel caps,False,False,sergel,esomeprazole
+R_091,1,data/interim/crops/rx091_01.png,Naproxyn,False,False,naprosyn,naproxen
+R_091,2,data/interim/crops/rx091_02.png,Sergel 20,False,False,sergel,esomeprazole
+R_091,3,data/interim/crops/rx091_03.png,Relaxo,False,False,relaxton,atracurium
+R_091,4,data/interim/crops/rx091_04.png,Melpred,False,False,melpred,methylprednisolone
+R_091,5,data/interim/crops/rx091_05.png,Prolica,False,False,prolia,denosumab
+R_092,1,data/interim/crops/rx092_01.png,Ceftron,False,False,,
+R_092,2,data/interim/crops/rx092_02.png,Metro,False,False,metro,metronidazole
+R_092,3,data/interim/crops/rx092_03.png,Rolac,False,False,rolac,ketorolac
+R_092,4,data/interim/crops/rx092_04.png,Progut,False,False,progut,esomeprazole
+R_093,1,data/interim/crops/rx093_01.png,Ciprocin,False,False,ciprocin,ciprofloxacin
+R_093,2,data/interim/crops/rx093_02.png,Metro,False,False,metro,metronidazole
+R_093,3,data/interim/crops/rx093_03.png,Cytomis,False,False,cytomis,misoprostol
+R_093,4,data/interim/crops/rx093_04.png,Ternilla?,True,False,ternilla,aceclofenac
+R_093,5,data/interim/crops/rx093_05.png,Esmix-M?,True,False,,
+R_093,6,data/interim/crops/rx093_06.png,Avolac,False,False,,
+R_094,1,data/interim/crops/rx094_01.png,Lindel?,True,False,,
+R_094,2,data/interim/crops/rx094_02.png,Sinamin?,True,False,sinamin,chlorpheniramine
+R_094,3,data/interim/crops/rx094_03.png,Xeclor?,True,False,xclor,cefaclor
+R_094,4,data/interim/crops/rx094_04.png,Oxynex nasal drop,False,False,,
+R_094,5,data/interim/crops/rx094_05.png,Freid HC cream?,True,False,,
+R_094,6,data/interim/crops/rx094_06.png,Lorix plus lotion,False,False,lorix plus,crotamiton
+R_094,7,data/interim/crops/rx094_07.png,Lorix plus lotion,False,False,lorix plus,crotamiton
+R_095,1,data/interim/crops/rx095_01.png,Zinco?,True,False,zincol,zinc sulfate
+R_095,2,data/interim/crops/rx095_02.png,Sizonix?,True,False,sizonil,trifluoperazine
+R_095,3,data/interim/crops/rx095_03.png,XPE XR?,True,False,,
+R_095,4,data/interim/crops/rx095_04.png,Ninaro?,True,False,,
+R_095,5,data/interim/crops/rx095_05.png,Citodon?,True,False,,
+R_095,6,data/interim/crops/rx095_06.png,Halcoral DX?,True,False,,
+R_095,7,data/interim/crops/rx095_07.png,A to Z,False,False,,
+R_096,1,data/interim/crops/rx096_01.png,Progut MUPS,False,False,progut,esomeprazole
+R_096,2,data/interim/crops/rx096_02.png,Pantop?,True,False,panto,pantoprazole
+R_097,1,data/interim/crops/rx097_01.png,Moxaclav DS?,True,False,,
+R_097,2,data/interim/crops/rx097_02.png,Nitrocin SR?,True,False,nitrin sr,nitroglycerin
+R_097,3,data/interim/crops/rx097_03.png,Atorin?,True,False,pactorin,nitroglycerin
+R_097,4,data/interim/crops/rx097_04.png,Rosu,False,False,rosu,rosuvastatin
+R_097,5,data/interim/crops/rx097_05.png,M-Kast?,True,False,m kast,montelukast
+R_097,6,data/interim/crops/rx097_06.png,Promin?,True,False,promezin,promethazine
+R_098,1,data/interim/crops/rx098_01.png,Xinc,False,False,xinc,zinc sulfate
+R_098,2,data/interim/crops/rx098_02.png,Alinix,False,False,alinix,nitazoxanide
+R_098,3,data/interim/crops/rx098_03.png,Goodbac-L?,True,False,,
+R_098,4,data/interim/crops/rx098_04.png,Tetrasol lotion,False,False,tetrasol,monosulfiram
+R_098,5,data/interim/crops/rx098_05.png,Renova,False,False,renova,acetaminophen
+R_099,1,data/interim/crops/rx099_01.png,Clopid,False,False,clopid,clopidogrel
+R_099,2,data/interim/crops/rx099_02.png,Rosu,False,False,rosu,rosuvastatin
+R_099,3,data/interim/crops/rx099_03.png,Olmesan,False,False,olmesan,olmesartan
+R_099,4,data/interim/crops/rx099_04.png,Metazol?,True,False,estazol,albendazole
+R_099,5,data/interim/crops/rx099_05.png,Remsir?,True,False,,
+R_099,6,data/interim/crops/rx099_06.png,Iracet,False,False,iracet,levetiracetam
+R_099,7,data/interim/crops/rx099_07.png,Cerevas,False,False,cerevas,vinpocetine
+R_100,1,data/interim/crops/rx100_01.png,Alphapress,False,False,alphapress,prazosin
+R_100,2,data/interim/crops/rx100_02.png,Olmesan,False,False,olmesan,olmesartan
+R_100,3,data/interim/crops/rx100_03.png,Clopid,False,False,clopid,clopidogrel
+R_100,4,data/interim/crops/rx100_04.png,Rosu,False,False,rosu,rosuvastatin
+R_100,5,data/interim/crops/rx100_05.png,Remsir?,True,False,,
+R_100,6,data/interim/crops/rx100_06.png,Iracet,False,False,iracet,levetiracetam
+R_101,1,data/interim/crops/rx101_01.png,Naprosyn,False,False,naprosyn,naproxen
+R_101,2,data/interim/crops/rx101_02.png,Myolax,False,False,myolax,tolperisone
+R_101,3,data/interim/crops/rx101_03.png,Nexum MUPS?,True,False,nexum,esomeprazole
+R_101,4,data/interim/crops/rx101_04.png,Kindical-D,False,False,,
+R_101,5,data/interim/crops/rx101_05.png,Frenxit?,True,False,frenxit,flupenthixol + melitracen
+R_101,6,data/interim/crops/rx101_06.png,Napa Rapid,False,False,napa,acetaminophen
+R_101,7,data/interim/crops/rx101_07.png,Ofodio?,True,False,,
+R_102,1,data/interim/crops/rx102_01.png,Clopid,False,False,clopid,clopidogrel
+R_102,2,data/interim/crops/rx102_02.png,Cifibet?,True,False,,
+R_102,3,data/interim/crops/rx102_03.png,Alphapress,False,False,alphapress,prazosin
+R_102,4,data/interim/crops/rx102_04.png,Olmesan,False,False,olmesan,olmesartan
+R_102,5,data/interim/crops/rx102_05.png,Indolis SR?,True,False,,
+R_102,6,data/interim/crops/rx102_06.png,Maxpro,False,False,maxpro,esomeprazole
+R_102,7,data/interim/crops/rx102_07.png,Maxicon,False,False,anxicon,flupenthixol + melitracen
+R_103,1,data/interim/crops/rx103_01.png,Alphapress,False,False,alphapress,prazosin
+R_103,2,data/interim/crops/rx103_02.png,Olmesan,False,False,olmesan,olmesartan
+R_103,3,data/interim/crops/rx103_03.png,Clopid,False,False,clopid,clopidogrel
+R_103,4,data/interim/crops/rx103_04.png,Fusid,False,False,fusid,furosemide
+R_103,5,data/interim/crops/rx103_05.png,Remmo,False,False,,
+R_103,6,data/interim/crops/rx103_06.png,Remsir?,True,False,,
+R_104,1,data/interim/crops/rx104_01.png,Nifin SR,False,False,nifin,nifedipine
+R_104,2,data/interim/crops/rx104_02.png,Cifibet?,True,False,,
+R_105,1,data/interim/crops/rx105_01.png,Bexitrol-F Bexicap,False,False,bexitrol hfa,salmeterol
+R_105,2,data/interim/crops/rx105_02.png,Indica-G Rotacap?,True,False,,
+R_105,3,data/interim/crops/rx105_03.png,Provair,False,False,provair,montelukast
+R_105,4,data/interim/crops/rx105_04.png,Doniva?,True,False,,
+R_105,5,data/interim/crops/rx105_05.png,Tinabil,False,False,,
+R_105,6,data/interim/crops/rx105_06.png,Moxaclav,False,False,,
+R_105,7,data/interim/crops/rx105_07.png,Nebulization with Windel Plus,False,True,,
+R_105,8,data/interim/crops/rx105_08.png,Nebulization with Budicort,False,True,,
+R_105,9,data/interim/crops/rx105_09.png,Gelora oral gel?,True,False,gelora,miconazole
+R_106,1,data/interim/crops/rx106_01.png,Alphapress,False,False,alphapress,prazosin
+R_106,2,data/interim/crops/rx106_02.png,Olmesan,False,False,olmesan,olmesartan
+R_106,3,data/interim/crops/rx106_03.png,Clopid,False,False,clopid,clopidogrel
+R_106,4,data/interim/crops/rx106_04.png,Remmo,False,False,,
+R_106,5,data/interim/crops/rx106_05.png,Cifibet,False,False,,
+R_106,6,data/interim/crops/rx106_06.png,Renxit?,True,False,renxit,flupenthixol + melitracen
+R_106,7,data/interim/crops/rx106_07.png,Imigran?,True,False,imigra,flunarizine
+R_107,1,data/interim/crops/rx107_01.png,Lorno,False,False,,
+R_107,2,data/interim/crops/rx107_02.png,Pantonix,False,False,,
+R_107,3,data/interim/crops/rx107_03.png,Lysivin?,True,False,,
+R_107,4,data/interim/crops/rx107_04.png,Relentus,False,False,relentus,tizanidine
+R_108,1,data/interim/crops/rx108_01.png,Flexi-SR,False,False,flexi sr,aceclofenac
+R_108,2,data/interim/crops/rx108_02.png,Beklo,False,False,beklo,baclofen
+R_108,3,data/interim/crops/rx108_03.png,Progut,False,False,progut,esomeprazole
+R_109,1,data/interim/crops/rx109_01.png,Losectil powder,False,False,losectil,omeprazole
+R_109,2,data/interim/crops/rx109_02.png,Acicid-plus?,True,False,ancid plus,aluminum hydroxide + magnesium hydroxide
+R_110,1,data/interim/crops/rx110_01.png,Ciprocin,False,False,ciprocin,ciprofloxacin
+R_110,2,data/interim/crops/rx110_02.png,Urocit?,True,False,,
+R_110,3,data/interim/crops/rx110_03.png,Zatral,False,False,zatral,alfuzosin
+R_111,1,data/interim/crops/rx111_01.png,Viaet?,True,False,,
+R_111,2,data/interim/crops/rx111_02.png,Napa One,False,False,napa,acetaminophen
+R_111,3,data/interim/crops/rx111_03.png,Alfumax ER,False,False,alfumax er,alfuzosin
+R_112,1,data/interim/crops/rx112_01.png,Lemon M?,True,False,,
+R_112,2,data/interim/crops/rx112_02.png,X-...?,True,False,,
+R_112,3,data/interim/crops/rx112_03.png,K-...?,True,False,,
+R_112,4,data/interim/crops/rx112_04.png,I.M. strap?,True,False,,
+R_113,1,data/interim/crops/rx113_01.png,Alfumax ER,False,False,alfumax er,alfuzosin
+R_113,2,data/interim/crops/rx113_02.png,Viaet?,True,False,,
+R_113,3,data/interim/crops/rx113_03.png,Fumokil?,True,False,,
+R_113,4,data/interim/crops/rx113_04.png,Citra-K,False,False,citra k,citric acid + potassium citrate
+R_114,1,data/interim/crops/rx114_01.png,Encorate?,True,False,encorate,valproic acid
+R_114,2,data/interim/crops/rx114_02.png,Nexcital,False,False,nexcital,escitalopram
+R_114,3,data/interim/crops/rx114_03.png,Rivotril,False,False,rivotril,clonazepam
+R_114,4,data/interim/crops/rx114_04.png,Bentix?,True,False,,
+R_115,1,data/interim/crops/rx115_01.png,(Bangla text),False,True,,
+R_115,2,data/interim/crops/rx115_02.png,(Bangla text),False,True,,
+R_115,3,data/interim/crops/rx115_03.png,(Bangla text),False,True,,
+R_115,4,data/interim/crops/rx115_04.png,(Bangla text),False,True,,
+R_116,1,data/interim/crops/rx116_01.png,Emistat?,True,False,emistat,ondansetron
+R_116,2,data/interim/crops/rx116_02.png,Monosul?,True,False,monosol,monosulfiram
+R_116,3,data/interim/crops/rx116_03.png,Maxpro,False,False,maxpro,esomeprazole
+R_116,4,data/interim/crops/rx116_04.png,Napa Extend,False,False,napa extend,acetaminophen
+R_117,1,data/interim/crops/rx117_01.png,Cefaclor,False,False,ceclor,cefaclor
+R_117,2,data/interim/crops/rx117_02.png,Etorix,False,False,etorix,etoricoxib
+R_117,3,data/interim/crops/rx117_03.png,Finix,False,False,finix,rabeprazole
+R_117,4,data/interim/crops/rx117_04.png,Cevit,False,False,cevit,ascorbic acid
+R_118,1,data/interim/crops/rx118_01.png,Ceftid,False,False,ceftid,cefixime
+R_119,1,data/interim/crops/rx119_01.png,Nepado eye drop,False,False,,
+R_120,1,data/interim/crops/rx120_01.png,Thyrox,False,False,thyrox,thyroxine/levothyroxine
+R_120,2,data/interim/crops/rx120_02.png,Fertility?,True,False,,
+R_120,3,data/interim/crops/rx120_03.png,Lefrol?,True,False,,
+R_120,4,data/interim/crops/rx120_04.png,Ovulon?,True,False,ovuclon,clomiphene
+R_120,5,data/interim/crops/rx120_05.png,Valeton?,True,False,,
+R_121,1,data/interim/crops/rx121_01.png,Momelo nasal spray,False,False,,
+R_121,2,data/interim/crops/rx121_02.png,Arlin,False,False,arlin,linezolid
+R_121,3,data/interim/crops/rx121_03.png,Bilan?,True,False,,
+R_121,4,data/interim/crops/rx121_04.png,Monocast,False,False,monocast,montelukast
+R_121,5,data/interim/crops/rx121_05.png,Nasovap,False,False,,
+R_122,1,data/interim/crops/rx122_01.png,Doxacontin?,True,False,,
+R_122,2,data/interim/crops/rx122_02.png,Sulprex,False,False,sulprex,ipratropium + salbutamol
+R_122,3,data/interim/crops/rx122_03.png,Alatrol?,True,False,alatrol,cetirizine
+R_122,4,data/interim/crops/rx122_04.png,Mycoral gel?,True,False,micoral,miconazole
+R_122,5,data/interim/crops/rx122_05.png,Filwel?,True,False,filwel,multiminerals + multivitamins
+R_122,6,data/interim/crops/rx122_06.png,Fexofin?,True,False,fexodin,fexofenadine
+R_122,7,data/interim/crops/rx122_07.png,Rivotril?,True,False,rivotril,clonazepam
+R_123,1,data/interim/crops/rx123_01.png,Prolacto,False,False,,
+R_123,2,data/interim/crops/rx123_02.png,Mave 135?,True,False,mave,mebeverine
+R_123,3,data/interim/crops/rx123_03.png,Rifaxin,False,False,rifaxin,rifaximin
+R_123,4,data/interim/crops/rx123_04.png,Zolium,False,False,zolium,alprazolam
+R_124,1,data/interim/crops/rx124_01.png,Adora?,True,False,adora,cefadroxil
+R_124,2,data/interim/crops/rx124_02.png,Napa Extend,False,False,napa extend,acetaminophen
+R_125,1,data/interim/crops/rx125_01.png,Lostril?,True,False,ostriol,calcitriol
+R_125,2,data/interim/crops/rx125_02.png,Arlin,False,False,arlin,linezolid
+R_125,3,data/interim/crops/rx125_03.png,Flamex,False,False,flamex,ibuprofen
+R_125,4,data/interim/crops/rx125_04.png,Zomups?,True,False,,
+R_125,5,data/interim/crops/rx125_05.png,Benidal?,True,False,bexidal,mebhydrolin
+R_125,6,data/interim/crops/rx125_06.png,Scabo,False,False,scabo,ivermectin
+R_126,1,data/interim/crops/rx126_01.png,Fibroproven?,True,False,,
+R_126,2,data/interim/crops/rx126_02.png,Remmo,False,False,,
+R_126,3,data/interim/crops/rx126_03.png,Solas?,True,False,solas,mebendazole
+R_126,4,data/interim/crops/rx126_04.png,Multivitamin,False,False,,
+R_127,1,data/interim/crops/rx127_01.png,Amlin?,True,False,amilin,amitriptyline
+R_127,2,data/interim/crops/rx127_02.png,Deprex,False,False,deprex,olanzapine
+R_127,3,data/interim/crops/rx127_03.png,Ovocal-D,False,False,,
+R_127,4,data/interim/crops/rx127_04.png,Sergel,False,False,sergel,esomeprazole
+R_127,5,data/interim/crops/rx127_05.png,Reserviz?,True,False,reservix,aceclofenac
+R_127,6,data/interim/crops/rx127_06.png,Cortan,False,False,cortan,prednisolone
+R_128,1,data/interim/crops/rx128_01.png,Oflacin / Rutix?,True,False,oflacin,ofloxacin
+R_128,2,data/interim/crops/rx128_02.png,Dexilant?,True,False,dexlan,dexlansoprazole
+R_128,3,data/interim/crops/rx128_03.png,Citra-K,False,False,citra k,citric acid + potassium citrate
+R_128,4,data/interim/crops/rx128_04.png,Napadol,False,False,napadol,acetaminophen + tramadol
+R_128,5,data/interim/crops/rx128_05.png,Epiclon?,True,False,epiclon,clonazepam
+R_128,6,data/interim/crops/rx128_06.png,Uromax,False,False,uromax,tamsulosin
+R_128,7,data/interim/crops/rx128_07.png,Cilocab?,True,False,,
+R_128,8,data/interim/crops/rx128_08.png,Rostab?,True,False,rostab,rosuvastatin
+R_129,1,data/interim/crops/rx129_01.png,Prucal?,True,False,,
+R_129,2,data/interim/crops/rx129_02.png,Rosuva,False,False,rosuva,rosuvastatin
+R_129,3,data/interim/crops/rx129_03.png,Lino-M?,True,False,,
+R_129,4,data/interim/crops/rx129_04.png,Sinjard?,True,False,,
+R_129,5,data/interim/crops/rx129_05.png,Ramoril?,True,False,ramoril,ramipril
+R_129,6,data/interim/crops/rx129_06.png,Pantonix,False,False,,
+R_129,7,data/interim/crops/rx129_07.png,Progut?,True,False,progut,esomeprazole
+R_130,1,data/interim/crops/rx130_01.png,Trevox,False,False,trevox,levofloxacin
+R_130,2,data/interim/crops/rx130_02.png,Fenofep?,True,False,fenofex,fexofenadine
+R_130,3,data/interim/crops/rx130_03.png,Monas,False,False,monas,montelukast
+R_130,4,data/interim/crops/rx130_04.png,Flutica,False,False,flutica,fluticasone
+R_130,5,data/interim/crops/rx130_05.png,Topicort?,True,False,topicort,hydrocortisone
+R_130,6,data/interim/crops/rx130_06.png,Famomax?,True,False,,
+R_131,1,data/interim/crops/rx131_01.png,Bilan?,True,False,,
+R_131,2,data/interim/crops/rx131_02.png,Vonomax,False,False,,
+R_132,1,data/interim/crops/rx132_01.png,Renova XR?,True,False,renova xr,acetaminophen
+R_132,2,data/interim/crops/rx132_02.png,Fexo,False,False,fexo,fexofenadine
+R_132,3,data/interim/crops/rx132_03.png,Monas,False,False,monas,montelukast
+R_132,4,data/interim/crops/rx132_04.png,Seclo,False,False,seclo,omeprazole
+R_132,5,data/interim/crops/rx132_05.png,Adovas?,True,False,,
+R_133,1,data/interim/crops/rx133_01.png,Itroder?,True,False,,
+R_133,2,data/interim/crops/rx133_02.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_133,3,data/interim/crops/rx133_03.png,Curafin cream?,True,False,,
+R_133,4,data/interim/crops/rx133_04.png,Pevitin cream?,True,False,pevitin,econazole + triamcinolone
+R_133,5,data/interim/crops/rx133_05.png,Dermazole bar,False,False,erazole,esomeprazole
+R_134,1,data/interim/crops/rx134_01.png,Aceclofenac,False,False,aceclofenac,aceclofenac
+R_134,2,data/interim/crops/rx134_02.png,Calcium carbonate,False,False,calcium a,calcium carbonate
+R_134,3,data/interim/crops/rx134_03.png,Vitamin D,False,False,vitamin z,multimineral a-z gold + multivitamin
+R_134,4,data/interim/crops/rx134_04.png,Omeprazole,False,False,omeprazole,omeprazole
+R_134,5,data/interim/crops/rx134_05.png,"Vitamin B1, B6",False,False,vitamin b1,thiamine
+R_134,6,data/interim/crops/rx134_06.png,B12,False,False,b126,vitamin
+R_134,7,data/interim/crops/rx134_07.png,Glucosamine,False,False,,
+R_134,8,data/interim/crops/rx134_08.png,Chondroitin sulfate,False,False,,
+R_135,1,data/interim/crops/rx135_01.png,Mupirocin ointment,False,False,mupiron,mupirocin
+R_135,2,data/interim/crops/rx135_02.png,Insulin glargine,False,False,insul glargine,insulin glargine
+R_135,3,data/interim/crops/rx135_03.png,Insulin soluble human,False,False,insul n,insulin
+R_135,4,data/interim/crops/rx135_04.png,Pantoprazole,False,False,pantoprazole,pantoprazole
+R_135,5,data/interim/crops/rx135_05.png,Rosuvastatin,False,False,,
+R_135,6,data/interim/crops/rx135_06.png,Aspirin,False,False,aspirin,acetylsalicylic acid
+R_135,7,data/interim/crops/rx135_07.png,Propranolol,False,False,propranolol,propranolol
+R_135,8,data/interim/crops/rx135_08.png,Levothyroxine,False,False,,
+R_135,9,data/interim/crops/rx135_09.png,Warfarin,False,False,,
+R_135,10,data/interim/crops/rx135_10.png,Cefuroxime,False,False,ceroxime,cefuroxime
+R_135,11,data/interim/crops/rx135_11.png,Clavulanic,False,False,,
+R_135,12,data/interim/crops/rx135_12.png,Cetirizine,False,False,cetirizine,cetirizine
+R_135,13,data/interim/crops/rx135_13.png,Paracetamol,False,False,paracetamol,acetaminophen
+R_135,14,data/interim/crops/rx135_14.png,"Vitamin B1, B6 & B12",False,False,vitamin,cyanocobalamin
+R_136,1,data/interim/crops/rx136_01.png,Atorvastatin,False,False,g atorvastatin,atorvastatin
+R_136,2,data/interim/crops/rx136_02.png,Metformin,False,False,metformin,metformin
+R_136,3,data/interim/crops/rx136_03.png,Linagliptin,False,False,,
+R_136,4,data/interim/crops/rx136_04.png,Phenoxymethyl penicillin,False,False,phenoxymethyl,phenoxymethylpenicillin
+R_136,5,data/interim/crops/rx136_05.png,Levothyroxine,False,False,,
+R_136,6,data/interim/crops/rx136_06.png,Olmesartan,False,False,olmesart,olmesartan
+R_136,7,data/interim/crops/rx136_07.png,Pantoprazole,False,False,pantoprazole,pantoprazole
+R_136,8,data/interim/crops/rx136_08.png,Spironolactone,False,False,,
+R_136,9,data/interim/crops/rx136_09.png,Frusemide,False,False,frusemide,furosemide
+R_136,10,data/interim/crops/rx136_10.png,Empagliflozin,False,False,,
+R_137,1,data/interim/crops/rx137_01.png,Fexofenadine,False,False,fexofenadine,fexofenadine
+R_138,1,data/interim/crops/rx138_01.png,Nepado eye drop,False,False,,
+R_138,2,data/interim/crops/rx138_02.png,Avanza,False,False,,
+R_139,1,data/interim/crops/rx139_01.png,Trexydin?,True,False,,
+R_139,2,data/interim/crops/rx139_02.png,Roxitem,False,False,,
+R_139,3,data/interim/crops/rx139_03.png,Nausifar MPS?,True,False,,
+R_140,1,data/interim/crops/rx140_01.png,Coralcal-DX,False,False,coralcal dx,calcium + cholecalciferol
+R_140,2,data/interim/crops/rx140_02.png,Neuro-B,False,False,neuro b,vitamin
+R_140,3,data/interim/crops/rx140_03.png,Pase,False,False,pase,clonazepam
+R_140,4,data/interim/crops/rx140_04.png,Exium,False,False,exium,esomeprazole
+R_141,1,data/interim/crops/rx141_01.png,Nitrofur SR,False,False,,
+R_141,2,data/interim/crops/rx141_02.png,Napa,False,False,napa,acetaminophen
+R_141,3,data/interim/crops/rx141_03.png,ZIF Forte,False,False,zif forte tr,carbonyl + folic acid + vitamin + vitamin b + zinc
+R_142,1,data/interim/crops/rx142_01.png,Zimax,False,False,zimax,azithromycin
+R_142,2,data/interim/crops/rx142_02.png,Itra,False,False,itra,itraconazole
+R_142,3,data/interim/crops/rx142_03.png,Progut MUPS,False,False,progut,esomeprazole
+R_142,4,data/interim/crops/rx142_04.png,Alben-DS,False,False,alben ds,albendazole
+R_142,5,data/interim/crops/rx142_05.png,Dancel shampoo,False,False,dancel shampoo,ketoconazole
+R_142,6,data/interim/crops/rx142_06.png,Xyril,False,False,xyril,hydroxyzine
+R_143,1,data/interim/crops/rx143_01.png,Cevit,False,False,cevit,ascorbic acid
+R_143,2,data/interim/crops/rx143_02.png,Xinc,False,False,xinc,zinc sulfate
+R_143,3,data/interim/crops/rx143_03.png,Ivera,False,False,ivera,ivermectin
+R_143,4,data/interim/crops/rx143_04.png,Azith,False,False,amzith,azithromycin
+R_143,5,data/interim/crops/rx143_05.png,D-Rise,False,False,,
+R_144,1,data/interim/crops/rx144_01.png,Iventi?,True,False,iventi,moxifloxacin
+R_144,2,data/interim/crops/rx144_02.png,Cevit,False,False,cevit,ascorbic acid
+R_144,3,data/interim/crops/rx144_03.png,Xinc,False,False,xinc,zinc sulfate
+R_144,4,data/interim/crops/rx144_04.png,D-Rise,False,False,,
+R_144,5,data/interim/crops/rx144_05.png,Ivera,False,False,ivera,ivermectin
+R_145,1,data/interim/crops/rx145_01.png,Afix?,True,False,afix,cefixime
+R_145,2,data/interim/crops/rx145_02.png,Ziradex?,True,False,,
+R_145,3,data/interim/crops/rx145_03.png,Cyron?,True,False,,
+R_145,4,data/interim/crops/rx145_04.png,Moniz?,True,False,,
+R_145,5,data/interim/crops/rx145_05.png,Artin?,True,False,atin,atenolol
+R_146,1,data/interim/crops/rx146_01.png,Uniop?,True,False,,
+R_146,2,data/interim/crops/rx146_02.png,Xidolac?,True,False,xidolac,ketorolac
+R_146,3,data/interim/crops/rx146_03.png,Losectil?,True,False,losectil,omeprazole
+R_146,4,data/interim/crops/rx146_04.png,Angenta?,True,False,angenta,flupenthixol + melitracen
+R_146,5,data/interim/crops/rx146_05.png,Probiotic?,True,False,,
+R_146,6,data/interim/crops/rx146_06.png,Bestcal-D?,True,False,,
+R_147,1,data/interim/crops/rx147_01.png,Camlor,False,False,,
+R_147,2,data/interim/crops/rx147_02.png,Exium MUPS,False,False,exium,esomeprazole
+R_147,3,data/interim/crops/rx147_03.png,Orthomax?,True,False,,
+R_147,4,data/interim/crops/rx147_04.png,Ostalox?,True,False,,
+R_147,5,data/interim/crops/rx147_05.png,Methomol?,True,False,,
+R_147,6,data/interim/crops/rx147_06.png,Fridol gel,False,False,,
+R_147,7,data/interim/crops/rx147_07.png,Coralex DX?,True,False,,
+R_147,8,data/interim/crops/rx147_08.png,D-Balance,False,False,,
+R_148,1,data/interim/crops/rx148_01.png,Resenix?,True,False,,
+R_148,2,data/interim/crops/rx148_02.png,Losec?,True,False,,
+R_148,3,data/interim/crops/rx148_03.png,Rocal-D,False,False,rocal d,calcium + cholecalciferol
+R_148,4,data/interim/crops/rx148_04.png,Neucos-B,False,False,neucos b,vitamin
+R_148,5,data/interim/crops/rx148_05.png,Rivotril,False,False,rivotril,clonazepam
+R_148,6,data/interim/crops/rx148_06.png,Renxit?,True,False,renxit,flupenthixol + melitracen
+R_149,1,data/interim/crops/rx149_01.png,Mirtaz?,True,False,mirtaz,mirtazapine
+R_149,2,data/interim/crops/rx149_02.png,Ubi-Q,False,False,ubi q,coenzyme q
+R_149,3,data/interim/crops/rx149_03.png,D-Rise,False,False,,
+R_150,1,data/interim/crops/rx150_01.png,Metsmall?,True,False,,
+R_150,2,data/interim/crops/rx150_02.png,Telma-20,False,False,,
+R_150,3,data/interim/crops/rx150_03.png,Ebixof?,True,False,,
+R_150,4,data/interim/crops/rx150_04.png,Pantobex?,True,False,pantobex,pantoprazole
+R_150,5,data/interim/crops/rx150_05.png,Ubiquel?,True,False,,
+R_151,1,data/interim/crops/rx151_01.png,Triloch,False,False,trilock,montelukast
+R_151,2,data/interim/crops/rx151_02.png,Pantonix,False,False,,
+R_151,3,data/interim/crops/rx151_03.png,Fexomin?,True,False,fexomin,fexofenadine
+R_151,4,data/interim/crops/rx151_04.png,Ulmox?,True,False,,
+R_152,1,data/interim/crops/rx152_01.png,Voltalin D?,True,False,voltalin d,diclofenac
+R_152,2,data/interim/crops/rx152_02.png,Cosmozole?,True,False,,
+R_152,3,data/interim/crops/rx152_03.png,Glimilax?,True,False,,
+R_152,4,data/interim/crops/rx152_04.png,VB3?,True,False,,
+R_153,1,data/interim/crops/rx153_01.png,Napa Extra,False,False,napa extra,acetaminophen + caffeine
+R_153,2,data/interim/crops/rx153_02.png,Fexo,False,False,fexo,fexofenadine
+R_154,1,data/interim/crops/rx154_01.png,Rispolux,False,False,risolux,risperidone
+R_154,2,data/interim/crops/rx154_02.png,Perkinil,False,False,perkinil,procyclidine
+R_154,3,data/interim/crops/rx154_03.png,Telazine,False,False,telazine,trifluoperazine
+R_154,4,data/interim/crops/rx154_04.png,Minium,False,False,minium,flunarizine
+R_154,5,data/interim/crops/rx154_05.png,Propranol,False,False,propranol,propranolol
+R_155,1,data/interim/crops/rx155_01.png,Clinex?,True,False,clinex,clindamycin
+R_155,2,data/interim/crops/rx155_02.png,Grra?,True,False,,
+R_155,3,data/interim/crops/rx155_03.png,Elvina cream?,True,False,,
+R_155,4,data/interim/crops/rx155_04.png,Loxifen?,True,False,,
+R_155,5,data/interim/crops/rx155_05.png,Ato gel / Siodil,False,False,atol,atenolol
+R_156,1,data/interim/crops/rx156_01.png,Reset,False,False,reset,acetaminophen
+R_156,2,data/interim/crops/rx156_02.png,Saline / ACI-ORS,False,False,e saline,dextrose + glucose + potassium chloride + sodium bicarbonate + sodium chloride + sodium citrate
+R_156,3,data/interim/crops/rx156_03.png,B-9,False,False,,
+R_156,4,data/interim/crops/rx156_04.png,Ziton,False,False,ziton,zinc sulfate
+R_156,5,data/interim/crops/rx156_05.png,Q-Rash,False,False,q rash,zinc oxide
+R_156,6,data/interim/crops/rx156_06.png,Rozith,False,False,rozith,azithromycin
+R_156,7,data/interim/crops/rx156_07.png,Ratinol Forte,False,False,ratinol forte,vitamin a
+R_157,1,data/interim/crops/rx157_01.png,Ostibac?,True,False,,
+R_157,2,data/interim/crops/rx157_02.png,Napa One,False,False,napa,acetaminophen
+R_157,3,data/interim/crops/rx157_03.png,Deflux?,True,False,deflux,domperidone
+R_157,4,data/interim/crops/rx157_04.png,Remmo,False,False,,
+R_157,5,data/interim/crops/rx157_05.png,Clopid,False,False,clopid,clopidogrel
+R_157,6,data/interim/crops/rx157_06.png,Clofenac suppo,False,False,clofenac,diclofenac + lidocaine
+R_158,1,data/interim/crops/rx158_01.png,Milcal?,True,False,,
+R_158,2,data/interim/crops/rx158_02.png,Osthigen?,True,False,,
+R_158,3,data/interim/crops/rx158_03.png,Naprosyn plus?,True,False,naprosyn,naproxen
+R_158,4,data/interim/crops/rx158_04.png,Robe?,True,False,,
+R_158,5,data/interim/crops/rx158_05.png,D-Cap,False,False,,
+R_158,6,data/interim/crops/rx158_06.png,Beklo?,True,False,beklo,baclofen
+R_158,7,data/interim/crops/rx158_07.png,TPC?,True,False,tpc,vitamin
+R_159,1,data/interim/crops/rx159_01.png,Sunbac?,True,False,sunac,diclofenac
+R_159,2,data/interim/crops/rx159_02.png,Ebastin,False,False,mebastin,mebhydrolin
+R_159,3,data/interim/crops/rx159_03.png,Nasal drop 0.05%,False,False,,
+R_159,4,data/interim/crops/rx159_04.png,Candibac drop,False,False,,
+R_160,1,data/interim/crops/rx160_01.png,Fluorometholone?,True,False,,
+R_160,2,data/interim/crops/rx160_02.png,Moxifloxacin?,True,False,moxilocin,moxifloxacin
+R_160,3,data/interim/crops/rx160_03.png,Phenylephrine?,True,False,,
+R_160,4,data/interim/crops/rx160_04.png,Dexamethasone?,True,False,dexamethasone,dexamethasone
+R_161,1,data/interim/crops/rx161_01.png,Tamen?,True,False,tamen,acetaminophen
+R_161,2,data/interim/crops/rx161_02.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_161,3,data/interim/crops/rx161_03.png,Aristovit M,False,False,aristovit m,multiminerals + multivitamins
+R_161,4,data/interim/crops/rx161_04.png,Razithro?,True,False,razithro,azithromycin
+R_162,1,data/interim/crops/rx162_01.png,Arixon?,True,False,,
+R_162,2,data/interim/crops/rx162_02.png,Toradolin?,True,False,toradolin,ketorolac
+R_162,3,data/interim/crops/rx162_03.png,Renacon?,True,False,renicon,ranitidine
+R_162,4,data/interim/crops/rx162_04.png,Dimovo?,True,False,,
+R_162,5,data/interim/crops/rx162_05.png,Finix?,True,False,finix,rabeprazole
+R_162,6,data/interim/crops/rx162_06.png,Ebatin?,True,False,ebatin,ebastine
+R_163,1,data/interim/crops/rx163_01.png,Uroben?,True,False,,
+R_163,2,data/interim/crops/rx163_02.png,Bliss?,True,False,,
+R_163,3,data/interim/crops/rx163_03.png,Maxpro,False,False,maxpro,esomeprazole
+R_163,4,data/interim/crops/rx163_04.png,Maxcal-D?,True,False,maxcal d,calcium + cholecalciferol
+R_163,5,data/interim/crops/rx163_05.png,Viset,False,False,viset,tiemonium
+R_164,1,data/interim/crops/rx164_01.png,Novorapid,False,False,,
+R_164,2,data/interim/crops/rx164_02.png,Ceftron,False,False,,
+R_165,1,data/interim/crops/rx165_01.png,Deltasone,False,False,deltasone,prednisolone
+R_165,2,data/interim/crops/rx165_02.png,T-Cef,False,False,t cef,cefixime
+R_165,3,data/interim/crops/rx165_03.png,Cef-?,True,False,,
+R_165,4,data/interim/crops/rx165_04.png,Pair?,True,False,pair,ketorolac
+R_165,5,data/interim/crops/rx165_05.png,Visral?,True,False,visral,tiemonium
+R_165,6,data/interim/crops/rx165_06.png,Milcal?,True,False,,
+R_166,1,data/interim/crops/rx166_01.png,Esonix-MUPS?,True,False,,
+R_166,2,data/interim/crops/rx166_02.png,Lumbac?,True,False,,
+R_166,3,data/interim/crops/rx166_03.png,?,True,False,,
+R_166,4,data/interim/crops/rx166_04.png,?,True,False,,
+R_166,5,data/interim/crops/rx166_05.png,?,True,False,,
+R_166,6,data/interim/crops/rx166_06.png,?,True,False,,
+R_166,7,data/interim/crops/rx166_07.png,?,True,False,,
+R_166,8,data/interim/crops/rx166_08.png,?,True,False,,
+R_166,9,data/interim/crops/rx166_09.png,Reconil?,True,False,reconil,hydroxychloroquine
+R_166,10,data/interim/crops/rx166_10.png,?,True,False,,
+R_167,1,data/interim/crops/rx167_01.png,Algin,False,False,algin,tiemonium
+R_167,2,data/interim/crops/rx167_02.png,Rociflo?,True,False,,
+R_167,3,data/interim/crops/rx167_03.png,Flexicox?,True,False,,
+R_167,4,data/interim/crops/rx167_04.png,Gabaron-CR?,True,False,,
+R_167,5,data/interim/crops/rx167_05.png,Esoral MUPS,False,False,esoral,esomeprazole
+R_167,6,data/interim/crops/rx167_06.png,XPA-XR,False,False,xpa xr,acetaminophen
+R_168,1,data/interim/crops/rx168_01.png,Maxcoral DX,False,False,maxical dx,calcium + cholecalciferol
+R_168,2,data/interim/crops/rx168_02.png,Baemax?,True,False,,
+R_168,3,data/interim/crops/rx168_03.png,Xelpro MUPS,False,False,xelpro,esomeprazole
+R_168,4,data/interim/crops/rx168_04.png,Radex?,True,False,radex,flupenthixol + melitracen
+R_168,5,data/interim/crops/rx168_05.png,Ebaim?,True,False,,
+R_168,6,data/interim/crops/rx168_06.png,Fenonix?,True,False,,
+R_168,7,data/interim/crops/rx168_07.png,Tufnil?,True,False,tufnil,tolfenamic
+R_169,1,data/interim/crops/rx169_01.png,Lorix plus lotion,False,False,lorix plus,crotamiton
+R_169,2,data/interim/crops/rx169_02.png,Alcet,False,False,alcet,levocetirizine + levocetrizine
+R_170,1,data/interim/crops/rx170_01.png,Ugurid?,True,False,,
+R_170,2,data/interim/crops/rx170_02.png,Metro,False,False,metro,metronidazole
+R_170,3,data/interim/crops/rx170_03.png,Hib Bath,False,False,,
+R_170,4,data/interim/crops/rx170_04.png,Povidone iodine,False,False,povidone,povidone iodine
+R_171,1,data/interim/crops/rx171_01.png,Jointflex,False,False,,
+R_171,2,data/interim/crops/rx171_02.png,Sona?,True,False,somna,zaleplone
+R_171,3,data/interim/crops/rx171_03.png,P/C,False,False,p c,acetaminophen + caffeine
+R_171,4,data/interim/crops/rx171_04.png,Omep,False,False,omep,omeprazole
+R_171,5,data/interim/crops/rx171_05.png,Zincade?,True,False,zincase,zinc sulfate
+R_172,1,data/interim/crops/rx172_01.png,Pungent whitening bar?,True,False,,
+R_172,2,data/interim/crops/rx172_02.png,Stretchnomics cream?,True,False,,
+R_173,1,data/interim/crops/rx173_01.png,Algin,False,False,algin,tiemonium
+R_173,2,data/interim/crops/rx173_02.png,Bregafa?,True,False,,
+R_173,3,data/interim/crops/rx173_03.png,Folive?,True,False,,
+R_173,4,data/interim/crops/rx173_04.png,B126?,True,False,b126,vitamin
+R_173,5,data/interim/crops/rx173_05.png,Diclogel?,True,False,,
+R_173,6,data/interim/crops/rx173_06.png,Sergel,False,False,sergel,esomeprazole
+R_174,1,data/interim/crops/rx174_01.png,Willfert-M?,True,False,,
+R_174,2,data/interim/crops/rx174_02.png,Xinc-B,False,False,xinc b,vitamin + zinc
+R_174,3,data/interim/crops/rx174_03.png,Contido?,True,False,,
+R_175,1,data/interim/crops/rx175_01.png,Solas,False,False,solas,mebendazole
+R_175,2,data/interim/crops/rx175_02.png,Ashonel?,True,False,,
+R_175,3,data/interim/crops/rx175_03.png,Rupenta?,True,False,rupenta,rupatadine
+R_175,4,data/interim/crops/rx175_04.png,Montel?,True,False,montela,montelukast
+R_175,5,data/interim/crops/rx175_05.png,Trego nasal ointment,False,False,,
+R_175,6,data/interim/crops/rx175_06.png,Solo nasal drop,False,False,solo,sodium chloride
+R_176,1,data/interim/crops/rx176_01.png,Eramin?,True,False,eramin,chlorpheniramine
+R_176,2,data/interim/crops/rx176_02.png,Antace?,True,False,antac,ranitidine
+R_176,3,data/interim/crops/rx176_03.png,Xalvor?,True,False,,
+R_176,4,data/interim/crops/rx176_04.png,B12-6?,True,False,b126,vitamin
+R_176,5,data/interim/crops/rx176_05.png,Moisinal?,True,False,,
+R_176,6,data/interim/crops/rx176_06.png,Dexpro?,True,False,dexpro,dexibuprofen
+R_176,7,data/interim/crops/rx176_07.png,Vital-D,False,False,,
+R_176,8,data/interim/crops/rx176_08.png,Vital-D,False,False,,
+R_177,1,data/interim/crops/rx177_01.png,Uzon?,True,False,,
+R_177,2,data/interim/crops/rx177_02.png,Crestone?,True,False,creston,rosuvastatin
+R_177,3,data/interim/crops/rx177_03.png,Sheltone?,True,False,,
+R_177,4,data/interim/crops/rx177_04.png,Maxpro,False,False,maxpro,esomeprazole
+R_177,5,data/interim/crops/rx177_05.png,Cevit DS?,True,False,cevit,ascorbic acid
+R_177,6,data/interim/crops/rx177_06.png,Xinc B?,True,False,xinc b,vitamin + zinc
+R_177,7,data/interim/crops/rx177_07.png,Mupitop ointment,False,False,,
+R_177,8,data/interim/crops/rx177_08.png,Flamex,False,False,flamex,ibuprofen
+R_178,1,data/interim/crops/rx178_01.png,Acitrex?,True,False,,
+R_178,2,data/interim/crops/rx178_02.png,Lactobac,False,False,,
+R_178,3,data/interim/crops/rx178_03.png,Septovit?,True,False,,
+R_179,1,data/interim/crops/rx179_01.png,Reservix,False,False,reservix,aceclofenac
+R_179,2,data/interim/crops/rx179_02.png,Ralel?,True,False,,
+R_179,3,data/interim/crops/rx179_03.png,Neurocare,False,False,neurocare,vitamin
+R_179,4,data/interim/crops/rx179_04.png,Domin,False,False,domin,domperidone
+R_179,5,data/interim/crops/rx179_05.png,Kalcoral-D,False,False,,
+R_179,6,data/interim/crops/rx179_06.png,Adelin?,True,False,,
+R_180,1,data/interim/crops/rx180_01.png,Ceftid,False,False,ceftid,cefixime
+R_180,2,data/interim/crops/rx180_02.png,Divafex?,True,False,dinafex,fexofenadine
+R_180,3,data/interim/crops/rx180_03.png,Micoral gel,False,False,miral gel,miconazole
+R_180,4,data/interim/crops/rx180_04.png,Bukof,False,False,bukof,butamirate
+R_180,5,data/interim/crops/rx180_05.png,V-plex,False,False,v plex,c + d + vitamin a + vitamin b + vitamin b complex + vitamin b-complex paediatric
+R_180,6,data/interim/crops/rx180_06.png,NID,False,False,nid,zinc sulfate
+R_180,7,data/interim/crops/rx180_07.png,Nebulization with,False,True,,
+R_180,8,data/interim/crops/rx180_08.png,Budetide,False,False,budenide,budesonide
+R_180,9,data/interim/crops/rx180_09.png,Normal saline,False,False,normal saline,sodium chloride
+R_181,1,data/interim/crops/rx181_01.png,Zithrin?,True,False,zithrin,azithromycin
+R_181,2,data/interim/crops/rx181_02.png,Bukof,False,False,bukof,butamirate
+R_181,3,data/interim/crops/rx181_03.png,Anset?,True,False,anset,ondansetron
+R_181,4,data/interim/crops/rx181_04.png,Renova?,True,False,renova,acetaminophen
+R_181,5,data/interim/crops/rx181_05.png,Ace suppository,False,False,ace,acetaminophen
+R_181,6,data/interim/crops/rx181_06.png,NID,False,False,nid,zinc sulfate
+R_181,7,data/interim/crops/rx181_07.png,Endrogenin?,True,False,,
+R_181,8,data/interim/crops/rx181_08.png,Neosaline,False,False,neosaline,dextrose + potassium chloride + sodium chloride + sodium citrate
+R_182,1,data/interim/crops/rx182_01.png,Carvista,False,False,carvista,carvedilol
+R_182,2,data/interim/crops/rx182_02.png,Omidon,False,False,omidon,domperidone
+R_182,3,data/interim/crops/rx182_03.png,Gavilac M solution,False,False,,
+R_182,4,data/interim/crops/rx182_04.png,Nexpro MUPS,False,False,,
+R_182,5,data/interim/crops/rx182_05.png,Coralcal-D,False,False,coralcal d,calcium + cholecalciferol
+R_183,1,data/interim/crops/rx183_01.png,Calmostrin?,True,False,,
+R_183,2,data/interim/crops/rx183_02.png,F.P. 6x?,True,False,,
+R_183,3,data/interim/crops/rx183_03.png,K.M. 6x?,True,False,k mm,phytonadione
+R_183,4,data/interim/crops/rx183_04.png,Mina?,True,False,minia,ketotifen
+R_184,1,data/interim/crops/rx184_01.png,Cardisen?,True,False,cardisan,losartan
+R_184,2,data/interim/crops/rx184_02.png,Ledum pal?,True,False,,
+R_184,3,data/interim/crops/rx184_03.png,Swit tab?,True,False,,
+R_184,4,data/interim/crops/rx184_04.png,Rheumatab?,True,False,,
+R_185,1,data/interim/crops/rx185_01.png,Gelsemium,False,False,,
+R_185,2,data/interim/crops/rx185_02.png,Natrum phos 6x,False,False,nalitrum,nalidixic acid
+R_185,3,data/interim/crops/rx185_03.png,Veratrum tab?,True,False,,
+R_186,1,data/interim/crops/rx186_01.png,Cantharis 6?,True,False,,
+R_186,2,data/interim/crops/rx186_02.png,Alkali?,True,False,,
+R_186,3,data/interim/crops/rx186_03.png,Specal?,True,False,,
+R_186,4,data/interim/crops/rx186_04.png,Magnesium phos 6x,False,False,,
+R_187,1,data/interim/crops/rx187_01.png,Zemicef,False,False,zemicef,cefixime
+R_187,2,data/interim/crops/rx187_02.png,Isovent,False,False,isovent,misoprostol
+R_187,3,data/interim/crops/rx187_03.png,Napa,False,False,napa,acetaminophen
+R_187,4,data/interim/crops/rx187_04.png,Progut,False,False,progut,esomeprazole
+R_187,5,data/interim/crops/rx187_05.png,Cevit DS,False,False,cevit,ascorbic acid
+R_187,6,data/interim/crops/rx187_06.png,Viodin,False,False,viodin,povidone iodine
+R_188,1,data/interim/crops/rx188_01.png,Purisol?,True,False,purinol,allopurinol
+R_188,2,data/interim/crops/rx188_02.png,Kiti?,True,False,,
+R_188,3,data/interim/crops/rx188_03.png,Montair,False,False,montair,montelukast
+R_188,4,data/interim/crops/rx188_04.png,Zemicef-SD?,True,False,zemicef ds,cefixime
+R_189,1,data/interim/crops/rx189_01.png,Zemicef,False,False,zemicef,cefixime
+R_189,2,data/interim/crops/rx189_02.png,Isovent,False,False,isovent,misoprostol
+R_189,3,data/interim/crops/rx189_03.png,Napa,False,False,napa,acetaminophen
+R_189,4,data/interim/crops/rx189_04.png,Progut MUPS,False,False,progut,esomeprazole
+R_189,5,data/interim/crops/rx189_05.png,Cevit DS,False,False,cevit,ascorbic acid
+R_190,1,data/interim/crops/rx190_01.png,Fpec plus?,True,False,ipec plus,folic acid + iron + zinc
+R_190,2,data/interim/crops/rx190_02.png,Kalcoral-D,False,False,,
+R_190,3,data/interim/crops/rx190_03.png,Sergel,False,False,sergel,esomeprazole
+R_190,4,data/interim/crops/rx190_04.png,Vertenol-D?,True,False,,
+R_191,1,data/interim/crops/rx191_01.png,Cox-E?,True,False,cox e,etoricoxib
+R_191,2,data/interim/crops/rx191_02.png,Cortibon?,True,False,,
+R_191,3,data/interim/crops/rx191_03.png,Fosscal-D?,True,False,fossical d,calcium + cholecalciferol
+R_191,4,data/interim/crops/rx191_04.png,Sergel,False,False,sergel,esomeprazole
+R_192,1,data/interim/crops/rx192_01.png,B126,False,False,b126,vitamin
+R_192,2,data/interim/crops/rx192_02.png,Becoral D?,True,False,,
+R_192,3,data/interim/crops/rx192_03.png,Pantonix,False,False,,
+R_192,4,data/interim/crops/rx192_04.png,Xinc B,False,False,xinc b,vitamin + zinc
+R_193,1,data/interim/crops/rx193_01.png,Progut MUPS,False,False,progut,esomeprazole
+R_193,2,data/interim/crops/rx193_02.png,Gavinor?,True,False,,
+R_193,3,data/interim/crops/rx193_03.png,Itokine?,True,False,,
+R_193,4,data/interim/crops/rx193_04.png,Nonvis?,True,False,,
+R_194,1,data/interim/crops/rx194_01.png,Moxaclav,False,False,,
+R_194,2,data/interim/crops/rx194_02.png,Napa Extend,False,False,napa extend,acetaminophen
+R_194,3,data/interim/crops/rx194_03.png,Dolofit?,True,False,,
+R_194,4,data/interim/crops/rx194_04.png,Triloch,False,False,trilock,montelukast
+R_194,5,data/interim/crops/rx194_05.png,Xalcort?,True,False,xalcort,deflazacort
+R_194,6,data/interim/crops/rx194_06.png,Progut MUPS,False,False,progut,esomeprazole
+R_194,7,data/interim/crops/rx194_07.png,Deconil?,True,False,deconil,butamirate
+R_194,8,data/interim/crops/rx194_08.png,Nebulization the patient SOS,False,True,,
+R_194,9,data/interim/crops/rx194_09.png,Windel plus,False,False,windel plus,ipratropium + salbutamol
+R_194,10,data/interim/crops/rx194_10.png,Budicort,False,False,budicort,budesonide
+R_194,11,data/interim/crops/rx194_11.png,Norsol,False,False,,
+R_195,1,data/interim/crops/rx195_01.png,Tracid?,True,False,tracid,tranexamic acid
+R_195,2,data/interim/crops/rx195_02.png,Claventin?,True,False,,
+R_195,3,data/interim/crops/rx195_03.png,Progut MUPS,False,False,progut,esomeprazole
+R_195,4,data/interim/crops/rx195_04.png,Afrin,False,False,,
+R_195,5,data/interim/crops/rx195_05.png,Ebatin,False,False,ebatin,ebastine
+R_195,6,data/interim/crops/rx195_06.png,Flucloxin,False,False,flucloxin,flucloxacillin
+R_196,1,data/interim/crops/rx196_01.png,Nabumax?,True,False,,
+R_196,2,data/interim/crops/rx196_02.png,Solupred,False,False,solupred,methylprednisolone
+R_196,3,data/interim/crops/rx196_03.png,Dexagut?,True,False,,
+R_197,1,data/interim/crops/rx197_01.png,Rofuclav,False,False,,
+R_197,2,data/interim/crops/rx197_02.png,Progut MUPS,False,False,progut,esomeprazole
+R_197,3,data/interim/crops/rx197_03.png,A-Fenac,False,False,a fenac,diclofenac
+R_197,4,data/interim/crops/rx197_04.png,Ozol?,True,False,ozole,omeprazole
+R_198,1,data/interim/crops/rx198_01.png,Dexa,False,False,dexa,dexamethasone
+R_198,2,data/interim/crops/rx198_02.png,Iroject,False,False,,
+R_198,3,data/interim/crops/rx198_03.png,Kalcoral-DX,False,False,,
+R_198,4,data/interim/crops/rx198_04.png,Rofozin?,True,False,,
+R_198,5,data/interim/crops/rx198_05.png,Gestron?,True,False,geston,allystrenol
+R_198,6,data/interim/crops/rx198_06.png,Nexum MUPS,False,False,nexum,esomeprazole
+R_198,7,data/interim/crops/rx198_07.png,Laxopic?,True,False,,
+R_199,1,data/interim/crops/rx199_01.png,Dexa,False,False,dexa,dexamethasone
+R_199,2,data/interim/crops/rx199_02.png,Iroject,False,False,,
+R_199,3,data/interim/crops/rx199_03.png,Fatisol,False,False,,
+R_199,4,data/interim/crops/rx199_04.png,Kalcoral-K,False,False,,
+R_199,5,data/interim/crops/rx199_05.png,Thofix-FZ?,True,False,,
+R_199,6,data/interim/crops/rx199_06.png,Alia-5?,True,False,adlina 5,linagliptin
+R_199,7,data/interim/crops/rx199_07.png,Defrol?,True,False,defrol,cholecalciferol
+R_199,8,data/interim/crops/rx199_08.png,Ecosprin,False,False,ecosprin,acetylsalicylic acid
+R_199,9,data/interim/crops/rx199_09.png,Maxpro MUPS,False,False,maxpro,esomeprazole
+R_199,10,data/interim/crops/rx199_10.png,Zinaclav?,True,False,,
+R_199,11,data/interim/crops/rx199_11.png,Afun cream,False,False,afun,clotrimazole
+R_200,1,data/interim/crops/rx200_01.png,Nabupain?,True,False,,
+R_200,2,data/interim/crops/rx200_02.png,Delanzo,False,False,,
+R_200,3,data/interim/crops/rx200_03.png,Bondrova pro?,True,False,bondrova,ibandronic
+R_200,4,data/interim/crops/rx200_04.png,Raditrol,False,False,,
+R_200,5,data/interim/crops/rx200_05.png,Bonigen?,True,False,,
+R_200,6,data/interim/crops/rx200_06.png,Nervex,False,False,nervex,mecobalamin

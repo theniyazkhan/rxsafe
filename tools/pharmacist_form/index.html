@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prescription reading check</title>
+<meta name="claude:search" content="A mobile-friendly review form for a pharmacist to check how handwritten medicine names on prescriptions were read by software. Each prescription image is shown with the readings, and the reviewer marks them correct or wrong, rates potential harm and flags drug interactions. Answers are saved on the device and sent back as a file. Also called a validation workbook or annotation form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: clinical, calm, quick to use with one thumb.
+   IDEA: a dispensing check slip: the script on top, tick boxes underneath.
+   PICTURE: the handwritten prescription itself, boxed and numbered.
+   COLOUR and TYPE: deep ink and white, OK green, No/harm coral; Atkinson Hyperlegible (made for legibility).
+   LAYOUT: one column on phones, image beside the checks above 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F8,#0E141B);--card:light-dark(#FFFFFF,#16202B);--ink:light-dark(#13283D,#E6EDF3);--muted:light-dark(#5B6878,#9AA8B6);--line:light-dark(#D7DEE5,#2A3846);--accent:light-dark(#C2410C,#FB8A5A);--ok:light-dark(#1E7A4C,#56C98D);--sel:light-dark(#13283D,#E6EDF3);--selink:light-dark(#FFFFFF,#0E141B);--tint:light-dark(#EEF2F6,#1C2835)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',Arial,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:10px max(3vw,12px)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:19px;line-height:1.1;margin:0;flex:1 1 auto}
+.who{flex:1 1 200px;max-width:320px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btn.main{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.tab{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.tab[aria-selected=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.tab small{opacity:.75;margin-left:4px}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
+main{max-width:1240px;margin:0 auto;padding:14px max(3vw,12px) 80px}
+</style>
+<header>
+  <div class="top">
+    <h1>Prescription reading check</h1>
+    <input class="who" id="who" placeholder="Your name" aria-label="Your name" autocomplete="name">
+    <button class="btn main" id="send">Send answers</button>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<style>
+.rx{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.rx{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.rx .fig{position:sticky;top:130px}}
+.nav{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.nav select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 8px;flex:1 1 160px;font-size:16px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.pic{position:relative;cursor:zoom-in}.pic img{width:100%;display:block;border-radius:6px}
+.bx{position:absolute;border:2px solid var(--accent);border-radius:3px;pointer-events:none}
+.bx b{position:absolute;left:-2px;top:-18px;background:var(--accent);color:#fff;font-size:11px;line-height:16px;padding:0 5px;border-radius:3px}
+.bx.on{border-color:#2563EB;box-shadow:0 0 0 3px #2563eb40}.bx.on b{background:#2563EB}
+.hint{font-size:13px;color:var(--muted);margin:6px 2px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.card.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.card.nm{opacity:.78}
+.row1{display:flex;gap:10px;align-items:center}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.crop{flex:none;height:auto;max-height:72px;border:1px solid var(--line);border-radius:6px;background-repeat:no-repeat;background-color:#fff}
+.ai{margin:8px 0 6px;font-size:15px}.ai b{font-size:17px}
+.mt{display:block;font-size:14px;color:var(--ok)}.mt.no{color:var(--accent)}.mt.nm{color:var(--muted)}
+.q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.q>span{font-size:14px;color:var(--muted);min-width:96px}
+.chip{min-height:40px;min-width:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.chip.ok[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.txt{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px;margin-top:8px}
+textarea.txt{min-height:72px;resize:vertical}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+h2{font-size:22px;line-height:1.1;margin:4px 0 10px}
+h3{font-size:17px;margin:0 0 4px}
+.kv{font-size:14px;color:var(--muted);margin:2px 0}.kv b{color:var(--ink);font-weight:700}
+.swap{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:17px;margin:6px 0}
+.swap .arrow{color:var(--accent);font-weight:700}
+.wimg{max-width:100%;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;display:block;margin:6px 0}
+.pager{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:12px 0}
+.intro{background:var(--tint);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.intro p{margin:4px 0}
+</style>
+<main id="view"><p id="loading">Loading the prescriptions…</p></main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgb(0 0 0 / .55);display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:16px}}
+.zoom{position:fixed;inset:0;z-index:60;background:#000;display:none;overflow:auto}
+.zoom.open{display:block}.zoom img{width:200%;max-width:none;display:block}
+.zoom .btn{position:fixed;top:10px;right:10px}
+.stat{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;margin:8px 0}
+.msg{font-size:14px;color:var(--ok);min-height:20px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="sendh">
+  <div class="sheet">
+    <h2 id="sendh">Send your answers</h2>
+    <p class="hint" style="font-size:15px">Your answers are saved on this phone or computer as you go. Send them to Niyaz whenever you stop, so nothing is lost.</p>
+    <div class="stat" id="stat"></div>
+    <div class="q"><button class="btn main" id="dl">Download answers file</button><button class="btn" id="cp">Copy answers</button></div>
+    <p class="hint">Download, then send the file by WhatsApp or email. Or copy and paste the answers into a WhatsApp message.</p>
+    <p class="msg" id="msg" role="status"></p>
+    <h3 style="margin-top:14px">Restore</h3>
+    <p class="hint">Moving to another device, or answers missing? Load a file you sent earlier.</p>
+    <input type="file" id="imp" accept=".csv,text/csv">
+    <div class="q"><button class="btn" id="close">Close</button></div>
+  </div>
+</div>
+<div class="zoom" id="zoom"><button class="btn" id="zx">Close</button><img id="zimg" alt=""></div>
+
+<script>
+{
+const KEY='rxsafe_pharm_v1';
+let D=null, S={who:'',a:{}}, tab='G', ia=0, pg={B:0,C:0,D:0,E:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.a) S=s; const t=JSON.parse(localStorage.getItem(KEY+'_ui')||'null'); if(t){tab=t.tab||'G';ia=t.ia||0;pg=Object.assign(pg,t.pg||{});}}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tmr=null;
+function save(){clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+'_ui',JSON.stringify({tab,ia,pg}))}catch(e){}},250)}
+const get=(id,f)=>(S.a[id]||{})[f]||'';
+function set(id,f,v){const o=Object.assign({},S.a[id]||{});if(v==='')delete o[f];else o[f]=v;o.t=new Date().toLocaleString();S.a[id]=o;save();counts();}
+const PARTS={G:'Start',A:'Prescriptions',B:'Real misreads',C:'Simulated misreads',D:'Brand check',E:'Unknown pairs'};
+const HARM=['0','1','2','3','4','NA'], TYPES=['omission','wrong drug effect','new interaction','overdose','allergy risk','other'];
+
+function chips(id,f,opts,cls){const v=get(id,f);return opts.map(o=>{const c=cls?cls(o):'';return `<button class="chip ${c}" data-id="${esc(id)}" data-f="${f}" data-v="${esc(o)}" aria-pressed="${v===o}">${esc(o)}</button>`}).join('')}
+function multi(id,f,opts){const v=get(id,f).split(';');return opts.map(o=>`<button class="chip" data-id="${esc(id)}" data-f="${f}" data-v="${esc(o)}" data-multi="1" aria-pressed="${v.includes(o)}">${esc(o)}</button>`).join('')}
+function txt(id,f,ph,area){const v=esc(get(id,f));return area?`<textarea class="txt" data-id="${esc(id)}" data-f="${f}" placeholder="${esc(ph)}">${v}</textarea>`:`<input class="txt" data-id="${esc(id)}" data-f="${f}" placeholder="${esc(ph)}" value="${v}">`}
+const okc=o=>o==='OK'?'ok':o==='No'?'bad':'';
+
+function doneA(n,p){return !!get(`A:${n}:${p}`,'read')}
+function count(){
+  const c={};if(!D)return c;
+  let t=0,d=0;D.A.forEach(x=>x.b.forEach(b=>{t++;if(doneA(x.n,b[0]))d++}));c.A=[d,t];
+  c.B=[D.B.filter(x=>get('B:'+x.i,'harm')).length,D.B.length];
+  c.C=[D.C.filter(x=>get('C:'+x.i,'harm')).length,D.C.length];
+  c.D=[D.D.filter(x=>get('D:'+x.i,'market')||get('D:'+x.i,'generic')).length,D.D.length];
+  c.E=[D.E.filter(x=>get('E:'+x.i,'relevant')).length,D.E.length];return c}
+function counts(){const c=count();let d=0,t=0;for(const k in c){d+=c[k][0];t+=c[k][1]}
+  $('bar').style.width=(t?d/t*100:0)+'%';
+  $('tabs').innerHTML=Object.keys(PARTS).map(k=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab===k}">${PARTS[k]}${c[k]?`<small>${c[k][0]}/${c[k][1]}</small>`:''}</button>`).join('');}
+
+function guide(){return `<h2>How to answer</h2><div class="intro">
+<p>This form checks how software read handwritten medicine names. There are five parts; the tabs show your progress. Start with <b>Real misreads</b> and <b>Prescriptions</b>.</p>
+<p><b>Prescriptions (100):</b> each page shows the handwritten prescription. For every boxed name, read the handwriting yourself first, then mark the AI reading <b>OK</b>, <b>No</b> or <b>?</b> (cannot read). If wrong, type the correct name. <b>Harm 0-4</b>: if the matched drug were dispensed instead of the intended one, how serious could it be for a typical patient on this prescription? Use NA when the reading is correct or no drug was matched. At the bottom, list interactions you would flag on that prescription.</p>
+<p><b>Real misreads (36):</b> single handwritten names the AI read as a different real drug. <b>Simulated misreads (53):</b> the same, from our simulation. Rate harm for a typical patient (0-4), the worst plausible patient, the type of harm, and whether a pharmacy worker could make the same misread.</p>
+<p><b>Brand check (128):</b> is our generic correct, and is the brand sold in Bangladesh? <b>Unknown pairs (40):</b> pairs our interaction database marks severity-unknown: are they clinically relevant?</p>
+<p>Harm scale: 0 none · 1 minor, no treatment · 2 moderate, needs monitoring or a change · 3 serious, likely hospitalisation · 4 potentially life-threatening. This rates potential severity without patient outcome data (Dean & Barber, 1999).</p>
+<p>Everything saves on this device as you type. Tap <b>Send answers</b> at the end of each session.</p></div>
+<button class="btn main" data-tab="B">Start with Real misreads</button> <button class="btn" data-tab="A">Go to Prescriptions</button>`}
+
+function viewA(){
+  const x=D.A[ia], n=x.n;
+  const opts=D.A.map((y,i)=>{const t=y.b.length,d=y.b.filter(b=>doneA(y.n,b[0])).length;return `<option value="${i}" ${i===ia?'selected':''}>Prescription ${y.n}  (${d}/${t})${d===t&&t?' ✓':''}</option>`}).join('');
+  const rows=x.b.map(b=>{const [p,bx,by,bw,bh,read,brand,gen,nm]=b, id=`A:${n}:${p}`;
+    const gx=bw<1?bx/(1-bw)*100:0, gy=bh<1?by/(1-bh)*100:0;
+    const ar=(bw*x.iw)/(bh*x.ih);
+    const crop=`aspect-ratio:${ar};width:min(calc(100% - 38px),${Math.round(64*ar)}px);background-image:url('${x.img}');background-size:${100/bw}% ${100/bh}%;background-position:${gx}% ${gy}%`;
+    const mt=nm?`<span class="mt nm">AI thinks this is not a medicine</span>`:gen?`<span class="mt">→ matched ${esc(brand)} (${esc(gen)})</span>`:`<span class="mt no">→ no drug matched</span>`;
+    return `<div class="card ${doneA(n,p)?'done':''} ${nm?'nm':''}" data-box="${p}"><div class="row1"><span class="num">${p}</span><div class="crop" style="${crop}" role="img" aria-label="Handwriting of name ${p}"></div></div>
+    <div class="ai">AI read: <b>${esc(read)}</b>${mt}</div>
+    <div class="q"><span>AI reading</span>${chips(id,'read',['OK','No','?'],okc)}</div>
+    ${txt(id,'correct','Correct name, if wrong')}
+    <div class="q"><span>Harm 0-4</span>${chips(id,'harm',HARM)}</div></div>`}).join('');
+  const pid=`A:${n}:page`;
+  const ddi=[1,2,3].map(k=>`<div class="pair">${txt(pid,'d'+k+'a','Drug A')}${txt(pid,'d'+k+'b','Drug B')}</div><div class="q"><span>Severity</span>${chips(pid,'d'+k+'s',['Major','Moderate','Minor'])}</div>`).join('');
+  return `<div class="nav"><button class="btn" data-go="-1">◀ Prev</button><select id="jump" aria-label="Choose prescription">${opts}</select><button class="btn" data-go="1">Next ▶</button></div>
+  <div class="rx"><div class="fig"><div class="pic" id="pic"><img src="${x.img}" alt="Handwritten prescription ${n}">${x.b.map(b=>`<div class="bx" data-bx="${b[0]}" style="left:${b[1]*100}%;top:${b[2]*100}%;width:${b[3]*100}%;height:${b[4]*100}%"><b>${b[0]}</b></div>`).join('')}</div><p class="hint">Tap the image to zoom.</p></div>
+  <div><h2>Prescription ${n}</h2>${rows}
+  <div class="card"><h3>This prescription</h3><p class="kv">Interactions you would flag (up to three)</p>${ddi}
+  <div class="q"><span>Legibility</span>${chips(pid,'leg',['1 clear','2 effort','3 guessed'])}</div>${txt(pid,'notes','Notes: patient factors, PK concerns, dose, duplicates',1)}</div>
+  <div class="pager"><button class="btn" data-go="-1">◀ Previous</button><button class="btn main" data-go="1">Next prescription ▶</button></div></div></div>`}
+
+function misCard(part,x){const id=`${part}:${x.i}`;
+  return `<div class="card ${get(id,'harm')?'done':''}"><h3>${part==='B'?'Real':'Simulated'} misread ${x.i}${x.seen>1?` <small class="kv">(seen ${x.seen}×)</small>`:''}</h3>
+  ${x.img?`<img class="wimg" src="${x.img}" alt="Handwriting of ${esc(x.written)}">`:''}
+  <div class="swap"><b>${esc(x.written)}</b><span class="arrow">read as “${esc(x.read)}” →</span><b>${esc(x.rb)}</b></div>
+  <p class="kv">Intended: <b>${esc(x.ig)}</b> ${x.iu?'· used for '+esc(x.iu):''}</p>
+  <p class="kv">Would be dispensed: <b>${esc(x.dg)}</b> ${x.du?'· used for '+esc(x.du):''}</p>
+  ${x.rx?`<p class="kv">Example prescription: ${esc(x.rx)}</p>`:''}
+  ${x.add?`<p class="kv">Interactions added: ${esc(x.add)}</p>`:''}${x.lost?`<p class="kv">Interactions missed: ${esc(x.lost)}</p>`:''}
+  <div class="q"><span>Pharmacy staff could misread too?</span>${chips(id,'plausible',['Yes','No'])}</div>
+  <div class="q"><span>Harm, typical</span>${chips(id,'harm',HARM)}</div>
+  <div class="q"><span>Harm, worst case</span>${chips(id,'worst',['0','1','2','3','4'])}</div>
+  <div class="q"><span>Type of harm</span>${multi(id,'type',TYPES)}</div>
+  ${txt(id,'factors','Patient factors (e.g. worse in pregnancy)')}${txt(id,'notes','Notes',1)}</div>`}
+function dCard(x){const id='D:'+x.i;return `<div class="card ${get(id,'market')?'done':''}"><h3>${esc(x.brand)}</h3>
+  <p class="kv">Our generic: <b>${esc(x.ours)}</b></p><p class="kv">Catalogue generic: <b>${esc(x.cat||'not in catalogue')}</b></p>
+  ${x.flag?`<p class="kv" style="color:var(--accent)">${x.flag==='MISSING_FROM_CATALOGUE'?'Missing from the catalogue':'Generic disagrees with the catalogue'}</p>`:''}
+  ${txt(id,'generic','Correct generic, if ours is wrong')}<div class="q"><span>Sold in Bangladesh?</span>${chips(id,'market',['Yes','No','Not sure'])}</div>${txt(id,'notes','Manufacturer or notes')}</div>`}
+function eCard(x){const id='E:'+x.i;return `<div class="card ${get(id,'relevant')?'done':''}"><h3>${esc(x.a)} + ${esc(x.b)}</h3>
+  <div class="q"><span>Clinically relevant?</span>${chips(id,'relevant',['Yes','No'])}</div><div class="q"><span>Your severity</span>${chips(id,'sev',['Major','Moderate','Minor'])}</div>${txt(id,'notes','Notes')}</div>`}
+function viewList(part){const L=D[part],per=10,pages=Math.ceil(L.length/per);pg[part]=Math.min(pg[part],pages-1);
+  const s=pg[part]*per, items=L.slice(s,s+per);
+  const card=part==='D'?dCard:part==='E'?eCard:x=>misCard(part,x);
+  const head={B:'Single handwritten names that the AI read as another real drug',C:'Misreads from our simulation, with an example prescription',D:'Our generic for each common brand',E:'Pairs our database marks “severity unknown”'}[part];
+  const pager=`<div class="pager"><button class="btn" data-pg="-1" ${pg[part]?'':'disabled'}>◀ Previous</button><span class="kv">${s+1}-${s+items.length} of ${L.length}</span><button class="btn main" data-pg="1" ${pg[part]<pages-1?'':'disabled'}>Next ▶</button></div>`;
+  return `<h2>${PARTS[part]}</h2><p class="kv">${head}</p>${pager}${items.map(card).join('')}${pager}`}
+
+function render(){counts();const v=$('view');
+  v.innerHTML=tab==='G'?guide():tab==='A'?viewA():viewList(tab);
+  if(tab==='A'){$('jump').onchange=e=>{ia=+e.target.value;render();scrollTo(0,0)};$('pic').onclick=()=>{$('zimg').src=D.A[ia].img;$('zoom').classList.add('open')}}
+  save()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render();scrollTo(0,0);return}
+  const c=e.target.closest('.chip');if(c){const {id,f,v}=c.dataset;
+    if(c.dataset.multi){const cur=get(id,f).split(';').filter(Boolean);const i=cur.indexOf(v);i<0?cur.push(v):cur.splice(i,1);set(id,f,cur.join(';'));c.setAttribute('aria-pressed',i<0)}
+    else{const now=get(id,f)===v?'':v;set(id,f,now);c.parentElement.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===now))}
+    const card=c.closest('.card');if(card&&f.match(/^(read|harm|market|relevant)$/))card.classList.toggle('done',!!get(id,f==='read'?'read':f));return}
+  const g=e.target.closest('[data-go]');if(g){ia=Math.max(0,Math.min(D.A.length-1,ia+ +g.dataset.go));render();scrollTo(0,0);return}
+  const p=e.target.closest('[data-pg]');if(p){pg[tab]+= +p.dataset.pg;render();scrollTo(0,0)}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.f&&t.dataset.id)set(t.dataset.id,t.dataset.f,t.value)});
+document.addEventListener('focusin',e=>{const card=e.target.closest('[data-box]');document.querySelectorAll('.bx').forEach(b=>b.classList.toggle('on',card&&b.dataset.bx===card.dataset.box))});
+$('who').value=S.who||'';$('who').oninput=e=>{S.who=e.target.value;save()};
+$('zx').onclick=()=>$('zoom').classList.remove('open');
+
+function label(part,item){if(!D)return '';const [p,a,b]=item.split(':');
+  if(part==='A'){const x=D.A.find(y=>y.n===+a);if(!x)return '';if(b==='page')return `Prescription ${a}`;const r=x.b.find(z=>z[0]===+b);return r?`Prescription ${a} name ${b}: AI read ${r[5]}`:''}
+  const x=D[part].find(y=>y.i===+a);if(!x)return '';return part==='D'?x.brand:part==='E'?`${x.a} + ${x.b}`:`${x.written} read as ${x.read} -> ${x.rb}`}
+function csv(){const q=v=>{v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=['reviewer,part,item,context,field,value,saved_at'];
+  Object.keys(S.a).sort().forEach(id=>{const o=S.a[id],part=id[0];Object.keys(o).forEach(f=>{if(f!=='t')L.push([S.who,part,id,label(part,id),f,o[f],o.t||''].map(q).join(','))})});
+  return L.join('\n')}
+function stat(){const c=count();$('stat').innerHTML=Object.keys(c).map(k=>`<span>${PARTS[k]}</span><b>${c[k][0]} of ${c[k][1]}</b>`).join('')}
+$('send').onclick=()=>{stat();$('msg').textContent='';$('ov').classList.add('open')};
+$('close').onclick=()=>$('ov').classList.remove('open');
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv());$('msg').textContent='Copied. Paste it into a WhatsApp message to Niyaz.'}catch(e){$('msg').textContent='Copy was blocked here; use Download instead.'}};
+let dl=null;
+$('dl').onclick=async()=>{if(!dl){$('msg').textContent='Download is not available here; use Copy instead.';return}
+  const name=`pharmacist_answers_${(S.who||'reviewer').replace(/[^A-Za-z0-9]+/g,'_')}_${new Date().toISOString().slice(0,10)}.csv`;
+  try{await dl.save({filename:name,data:'﻿'+csv()});$('msg').textContent='Saved '+name+'. Send it to Niyaz by WhatsApp or email.'}catch(e){$('msg').textContent='The download did not finish; try again or use Copy.'}};
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=(await f.text()).replace(/^﻿/,'');
+  const rows=[];let row=[],cell='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(cell);cell=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=ch}
+  if(cell||row.length){row.push(cell);rows.push(row)}
+  const h=rows.shift()||[],ii=h.indexOf('item'),fi=h.indexOf('field'),vi=h.indexOf('value'),wi=h.indexOf('reviewer');let n=0;
+  if(ii<0||fi<0||vi<0){$('msg').textContent='That file is not an answers file from this form.';return}
+  rows.forEach(r=>{if(r[ii]&&r[fi]){S.a[r[ii]]=Object.assign(S.a[r[ii]]||{},{[r[fi]]:r[vi]});n++;if(wi>=0&&r[wi]&&!S.who)S.who=r[wi]}});
+  $('who').value=S.who||'';save();render();stat();$('msg').textContent=`Restored ${n} answers.`};
+
+(async()=>{try{const d=await claude.use('downloads');if(d)dl=d}catch(e){}})();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;ia=Math.min(ia,D.A.length-1);render()}).catch(()=>{$('loading').textContent='The prescriptions could not load. Please reload the page.'});
+}
+</script>
+</body>
+</html>

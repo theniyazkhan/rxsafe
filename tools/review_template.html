@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prescription review: side by side</title>
+<style>
+  :root { --ink:#16233A; --muted:#5B6474; --line:#D6D2C8; --paper:#F7F6F2; --accent:#B4441A; --ok:#1F6F43; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:var(--paper); }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  button, select, input[type=number] { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .spacer { flex:1; }
+  .progress { font-size:13px; color:var(--muted); }
+  main { display:grid; grid-template-columns: minmax(320px, 46%) 1fr; gap:16px; padding:16px; }
+  .page-wrap { position:relative; background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px; align-self:start; position:sticky; top:64px; }
+  .page { position:relative; width:100%; }
+  .page img { width:100%; display:block; }
+  .box { position:absolute; border:2px solid var(--accent); border-radius:3px; }
+  .box span { position:absolute; left:-2px; top:-20px; background:var(--accent); color:#fff; font-size:11px; font-weight:bold; padding:1px 5px; border-radius:3px; }
+  .box.active { border-color:#1d6fd6; box-shadow:0 0 0 3px rgba(29,111,214,.25); }
+  .box.active span { background:#1d6fd6; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:#FBFAF7; }
+  .crop { width:220px; height:56px; background-repeat:no-repeat; border:1px solid var(--line); border-radius:4px; background-color:#fff; }
+  td input[type=text] { width:100%; font-size:14px; padding:6px; border:1px solid var(--line); border-radius:4px; }
+  td input[type=text].done { border-color:var(--ok); background:#F2FAF5; }
+  .ai { font-size:13px; line-height:1.4; }
+  .ai b { font-weight:600; }
+  .ai .lbl { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; display:block; margin-top:4px; }
+  .ai .lbl:first-child { margin-top:0; }
+  .hidden-ai .ai { visibility:hidden; }
+  .match { color:var(--ok); }
+  .nomatch { color:var(--accent); }
+  .note { font-size:12px; color:var(--muted); padding:8px 16px; }
+  label.chk { font-size:13px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prescription review</h1>
+  <button id="prev">◀ Prev</button>
+  <span>Page <input type="number" id="jump" min="1" max="200" style="width:70px"> of 200</span>
+  <button id="next">Next ▶</button>
+  <label class="chk"><input type="checkbox" id="blind" checked> Hide AI readings (type yours first)</label>
+  <span class="spacer"></span>
+  <span class="progress" id="progress"></span>
+  <button id="loadGemini">Load Gemini CSV</button>
+  <input type="file" id="geminiFile" accept=".csv" style="display:none">
+  <button class="primary" id="export">Export my readings (CSV)</button>
+</header>
+<p class="note">Save this file in the same folder as the <b>images</b> folder (Dataset\Dataset). Your typing is kept in this browser automatically; use Export to get a CSV. Type each name exactly as written (letters as you see them), tick "not a medicine" for advice, diet, fluids rate etc.</p>
+<main>
+  <div class="page-wrap"><div class="page" id="page"></div></div>
+  <div><table><thead><tr><th>#</th><th>Crop</th><th>Your reading</th><th>AI readings</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+const PAGES = __DATA__;
+const KEY = 'rxreview_v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { store = {}; }
+let gemini = {};
+try { gemini = JSON.parse(localStorage.getItem(KEY + '_gemini') || '{}'); } catch (e) { gemini = {}; }
+let cur = 0;
+try { cur = Math.max(0, Math.min(199, parseInt(localStorage.getItem(KEY + '_page') || '0', 10) || 0)); } catch (e) {}
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); localStorage.setItem(KEY + '_page', String(cur)); } catch (e) {} }
+function k(n, p) { return n + '-' + p; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function progress() {
+  let total = 0, done = 0;
+  PAGES.forEach(pg => pg.boxes.forEach(b => { total++; const s = store[k(pg.n, b.p)]; if (s && (s.t || s.nm)) done++; }));
+  document.getElementById('progress').textContent = done + ' / ' + total + ' names done';
+}
+
+function render() {
+  const pg = PAGES[cur];
+  document.getElementById('jump').value = pg.n;
+  const src = 'images/' + pg.f;
+  const page = document.getElementById('page');
+  page.innerHTML = '<img src="' + esc(src) + '" alt="Prescription page ' + pg.n + '">' +
+    pg.boxes.map(b => '<div class="box" id="box' + b.p + '" style="left:' + (b.x * 100) + '%;top:' + (b.y * 100) + '%;width:' + (b.w * 100) + '%;height:' + (b.h * 100) + '%"><span>' + b.p + '</span></div>').join('');
+  const rows = document.getElementById('rows');
+  rows.innerHTML = pg.boxes.map(b => {
+    const s = store[k(pg.n, b.p)] || {};
+    const gx = b.w < 1 ? (b.x / (1 - b.w)) * 100 : 0, gy = b.h < 1 ? (b.y / (1 - b.h)) * 100 : 0;
+    const crop = 'background-image:url(\'' + src + '\');background-size:' + (100 / b.w) + '% ' + (100 / b.h) + '%;background-position:' + gx + '% ' + gy + '%';
+    const gem = gemini[k(pg.n, b.p)];
+    const ai = '<span class="lbl">Claude</span>' + esc(b.c || '—') +
+      (b.g ? ' <span class="match">→ ' + esc(b.b) + ' (' + esc(b.g) + ')</span>' : ' <span class="nomatch">→ no catalogue match</span>') +
+      '<span class="lbl">Gemini</span>' + (gem ? esc(gem) : '<i>not loaded</i>');
+    return '<tr data-p="' + b.p + '"><td><b>' + b.p + '</b></td><td><div class="crop" style="' + crop + '"></div></td>' +
+      '<td><input type="text" data-p="' + b.p + '" value="' + esc(s.t || '') + '" class="' + (s.t ? 'done' : '') + '" placeholder="as written">' +
+      '<label class="chk"><input type="checkbox" data-nm="' + b.p + '"' + (s.nm ? ' checked' : '') + '> not a medicine</label></td>' +
+      '<td class="ai">' + ai + '</td></tr>';
+  }).join('');
+  rows.querySelectorAll('input[type=text]').forEach(inp => {
+    inp.addEventListener('input', () => { const key = k(pg.n, inp.dataset.p); store[key] = Object.assign(store[key] || {}, {t: inp.value}); inp.className = inp.value ? 'done' : ''; save(); progress(); });
+    inp.addEventListener('focus', () => highlight(inp.dataset.p));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const all = [...rows.querySelectorAll('input[type=text]')]; const i = all.indexOf(inp); if (i < all.length - 1) all[i + 1].focus(); else go(1); } });
+  });
+  rows.querySelectorAll('input[data-nm]').forEach(c => c.addEventListener('change', () => { const key = k(pg.n, c.dataset.nm); store[key] = Object.assign(store[key] || {}, {nm: c.checked}); save(); progress(); }));
+  rows.querySelectorAll('tr').forEach(tr => tr.addEventListener('mouseenter', () => highlight(tr.dataset.p)));
+  document.body.classList.toggle('hidden-ai', document.getElementById('blind').checked);
+  save(); progress();
+}
+function highlight(p) { document.querySelectorAll('.box').forEach(b => b.classList.toggle('active', b.id === 'box' + p)); }
+function go(d) { cur = Math.max(0, Math.min(PAGES.length - 1, cur + d)); render(); window.scrollTo(0, 0); }
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+document.getElementById('jump').onchange = e => { const n = parseInt(e.target.value, 10); const i = PAGES.findIndex(p => p.n === n); if (i >= 0) { cur = i; render(); } };
+document.getElementById('blind').onchange = e => document.body.classList.toggle('hidden-ai', e.target.checked);
+
+function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+document.getElementById('export').onclick = () => {
+  const lines = ['rx_id,position,human_reading,not_medicine,claude_reading,claude_brand,claude_generic,gemini_reading'];
+  PAGES.forEach(pg => pg.boxes.forEach(b => { const s = store[k(pg.n, b.p)] || {}; lines.push([
+    'R_' + String(pg.n).padStart(3, '0'), b.p, s.t || '', s.nm ? 'Y' : '', b.c, b.b, b.g, gemini[k(pg.n, b.p)] || ''].map(csvCell).join(',')); }));
+  const blob = new Blob(['﻿' + lines.join('\n')], {type: 'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'human_readings_200_pages.csv'; a.click();
+};
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+document.getElementById('loadGemini').onclick = () => document.getElementById('geminiFile').click();
+document.getElementById('geminiFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const rows = parseCSV(t.replace(/^﻿/, '')); const head = rows.shift();
+    const ri = head.indexOf('rx_id'), pi = head.indexOf('position'), vi = head.indexOf('vlm_text');
+    if (ri < 0 || pi < 0 || vi < 0) { document.getElementById('progress').textContent = 'That CSV has no rx_id/position/vlm_text columns'; return; }
+    rows.forEach(r => { if (r[ri]) gemini[k(parseInt(r[ri].replace('R_', ''), 10), parseInt(r[pi], 10))] = r[vi]; });
+    try { localStorage.setItem(KEY + '_gemini', JSON.stringify(gemini)); } catch (err) {}
+    render();
+  });
+};
+render();
+</script>
+</body>
+</html>

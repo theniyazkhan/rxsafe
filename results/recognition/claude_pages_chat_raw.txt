@@ -1,0 +1,1086 @@
+1-1|Fodexil
+1-2|Methotrex
+1-3|Folita
+1-4|Neurocare?
+1-5|Alcet
+2-1|Azonox
+2-2|Alcet
+2-3|Nutizen cream
+3-1|Flacort
+3-2|Maxima
+3-3|Alcet
+3-4|Xerosoft oint
+3-5|Ezex cream
+4-1|Fixocard
+5-1|Rifax
+5-2|Rostil SR?
+5-3|Finix
+5-4|Flexit
+6-1|Itragen
+6-2|Alcet
+6-3|Durent?
+6-4|Lulifin cream
+7-1|Zimax
+7-2|Itra
+7-3|Progut MUPS
+7-4|Alben-DS
+7-5|Dancel shampoo
+7-6|Xyril
+8-1|Betacap TR
+8-2|Valex
+8-3|Migrex?
+8-4|Deflux
+8-5|Maxpro
+9-1|Urodart
+9-2|Floriz
+9-3|D-Rise
+9-4|D-Rise
+9-5|Methicol
+9-6|Velkin
+10-1|Nabumet
+10-2|Olmeta?
+10-3|Somip TS?
+11-1|Trego ointment
+11-2|Napa DS
+11-3|Amit-10
+12-1|Rosuva-10
+12-2|Epitra
+12-3|Vit E
+12-4|Nexcital
+12-5|Reef-D
+13-1|Solivo
+13-2|Coral HD-DX?
+13-3|B-126?
+13-4|Calcirol
+14-1|Axicef plus
+14-2|Tinabil?
+14-3|Triloch?
+14-4|Doxoven
+15-1|Endoscopy
+15-2|Colonoscopy
+16-1|Zimax
+16-2|Informet?
+16-3|Pondo?
+16-4|Olonix?
+17-1|Kitonex?
+17-2|Histacin
+17-3|Diprosal lotion
+18-1|Cephradin
+18-2|Pantonix
+18-3|Fexo
+18-4|Scabo
+19-1|Xinc-B
+19-2|Calcium
+19-3|Domin
+20-1|Abetis
+20-2|Amdocal
+20-3|Indever
+20-4|Menaril
+20-5|Revert
+21-1|AZ
+21-2|P/C
+21-3|Pantonix
+21-4|Fenadin
+22-1|Xinc B
+22-2|Napa
+22-3|Viset
+22-4|Imax?
+22-5|Orofresh OS/Meo Ral OS?
+22-6|Mycon oral gel
+23-1|Ace
+23-2|Napa suppository
+23-3|Thunglate?
+24-1|Linzolid
+24-2|Pantid?
+25-1|Levipil
+26-1|Solas
+26-2|Alrc
+26-3|Byzend?
+27-1|Floromox-D?
+27-2|Clearfresh clin gel?
+27-3|Ondever
+27-4|Noremi?
+27-5|Omidon
+27-6|Renova
+27-7|Tufnil
+28-1|Amoxiall?
+28-2|Fexo
+29-1|5% DNS
+29-2|Napa
+29-3|Napa
+29-4|5% DNS
+30-1|Tazid
+30-2|ORS
+30-3|Napa
+30-4|Histal?
+31-1|10% DA
+31-2|Ceftazidime
+31-3|Kacin
+31-4|K-one
+31-5|Filin?
+32-1|Penvik
+32-2|Furoclav
+32-3|Lasix
+33-1|NP solution
+33-2|10% DA
+33-3|Electrodex-10?
+33-4|Ceftazidime
+33-5|Amikacin
+33-6|I-Prex?
+33-7|Solo nasal drop
+33-8|nostrils
+34-1|5% DNS
+34-2|1200ml IV @ 20 microdrops/min
+34-3|Napa
+34-4|Nebulization 3% NaCl
+35-1|5% DNS
+35-2|Omeprazole
+35-3|Algin
+36-1|Ceftriaxone
+36-2|Napa
+36-3|Napa
+36-4|Sedil
+37-1|NG tube feeding (F-75)
+37-2|Colistin
+37-3|Orastin
+37-4|Iracet
+37-5|Napa
+37-6|Bicozin
+37-7|Bg?
+37-8|Trihexy
+37-9|Nystat drop
+37-10|Micosol gel?
+37-11|Monitor vitals
+38-1|5% DNS
+38-2|I/V @ 30 drops/min
+38-3|Ciprofloxacin
+38-4|Emistat
+38-5|ORS-N
+38-6|Napa
+38-7|Nebulization 3% NaCl
+38-8|Norsol nasal drop?
+39-1|Napa
+39-2|Ceftriaxone
+40-1|5% DNS
+40-2|Ceftriaxone
+40-3|Emistat
+40-4|Algin
+41-1|Cholera saline
+41-2|Xinc
+41-3|ORS
+41-4|Emistat
+41-5|Napa
+41-6|Cholera saline
+42-1|Moxaclav
+42-2|Lasix
+42-3|Nebulization with Budicort
+42-4|Nebulization with Sulprex
+42-5|Histacin
+42-6|Calbo-D
+42-7|B complex
+42-8|Cortan
+42-9|Famotack?
+43-1|Fluid - PDOT 528 ml
+43-2|Ceftriaxone
+43-3|Lasix
+43-4|Atova
+43-5|Nifin SR
+43-6|Alphapress
+43-7|Enaril
+43-8|Histacin
+43-9|Lulizol cream
+43-10|Elimate plus lotion
+44-1|Emistat
+44-2|I/V 0.5ml
+44-3|Napa
+44-4|1 TSF P/O
+44-5|Histacin
+44-6|Norsol nasal drop
+44-7|5% DNS
+44-8|@ 20 ml/hr
+44-9|pump (0.5ml) inj
+44-10|100 ml IVF
+45-1|NPO
+45-2|NP-OP suction SOS
+45-3|5% DNS
+45-4|Ceftriaxone
+45-5|Nebulization 3% NaCl
+45-6|Norsol nasal drop
+46-1|Napa
+46-2|Napa
+46-3|Sedil
+47-1|Diet - EBF
+47-2|Vit D
+48-1|Diet-1
+48-2|5% DNS
+48-3|Meropenem
+48-4|Vancomycin
+48-5|Omeprazole
+48-6|P/C
+48-7|Windel plus
+48-8|Emistat
+49-1|OP-NP suction
+49-2|5% DNS
+49-3|Ceftriaxone
+49-4|(4.8ml) + 10ml I/V fluid
+49-5|Solo nasal drop
+49-6|Drop Ace
+50-1|Diet - N
+50-2|Emistat
+50-3|Zinc
+51-1|Diet - NPO, TFO
+51-2|5% DNS
+51-3|Sedil
+51-4|Napa
+51-5|Napa suppo
+52-1|5% DNS
+52-2|Ceftriaxone
+52-3|Solo nasal drop
+52-4|Drop Ace
+53-1|OP-NP suction
+53-2|5% DNS
+53-3|Ceftriaxone
+53-4|Solo nasal drop
+53-5|Drop Ace
+54-1|5% DNS
+54-2|I/V @ 39 microdrops/min
+54-3|Emistat
+54-4|Napa
+54-5|Napa
+55-1|5% DNS
+55-2|Tazid
+55-3|Kacin
+55-4|Norsol nasal drop
+55-5|Nebulization 3% NaCl
+55-6|Napa
+56-1|Diet - Regular
+56-2|5% DNS
+56-3|Napa
+56-4|Napa
+56-5|5% DNS
+56-6|I/V @ 29 microdrops/min
+56-7|5% DNS
+57-1|Ecosprin
+57-2|Lopirel
+57-3|Atova
+57-4|Cotson
+57-5|Moxaclav
+57-6|Ivaprex?
+57-7|Osartil
+57-8|Pantonix
+57-9|GTN SR
+57-10|Pethidine
+57-11|Emistat
+58-1|Diet - Normal
+58-2|Naproxen
+58-3|Omeprazole / Famotid
+58-4|P/C
+58-5|Emistat
+58-6|Omeprazole
+58-7|Algin
+59-1|Xetril?
+60-1|Diet - Liquid
+60-2|Ecosprin
+60-3|Clopid
+60-4|Tiginor
+60-5|Bislol
+60-6|Nidocard RTD
+60-7|Ramace
+60-8|Cardinex
+60-9|Pethidine
+60-10|Emistat
+60-11|Pantobex
+60-12|Panderra?
+61-1|Halopid
+61-2|Perkinil
+61-3|Sedil
+61-4|Epilim Chrono
+61-5|Multivitamin
+61-6|Omeprazole
+62-1|Diet - Normal
+62-2|Perkinil
+62-3|Lozicum
+62-4|Motigut
+62-5|Omeprazole
+62-6|Avolac
+62-7|Glysup
+63-1|Sizonil?
+63-2|Tripon?
+64-1|Diet: Normal
+64-2|Halopid
+64-3|Perkinil
+64-4|Sedil
+64-5|Epilim Chrono
+64-6|Multivitamin
+64-7|Omeprazole
+65-1|Diet: Normal
+65-2|Halopid
+65-3|Perkinil
+65-4|Sedil
+65-5|Epilim Chrono
+65-6|Multivitamin
+65-7|Omeprazole
+66-1|Ariprex
+67-1|Ceftriaxone
+67-2|Lasix
+67-3|Iracet
+67-4|Emistat
+67-5|Ramoril
+67-6|Reconil
+67-7|MMF
+67-8|Atova
+67-9|Famotid
+67-10|P/C
+67-11|Anadol
+67-12|Solupred
+68-1|Sperid / Frenid?
+68-2|Trihexy
+68-3|Convules ER
+68-4|Clonipres ER
+69-1|Ceftriaxone
+69-2|Iracet
+69-3|Emistat
+69-4|Ramoril
+69-5|Omeprazole
+69-6|P/C
+69-7|100 mL N/S
+69-8|Solupred
+69-9|Fosfen
+69-10|6 cc N/S stat
+69-11|1000 mL N/S
+69-12|Fosfen
+70-1|Ceftriaxone
+70-2|Iracet
+70-3|Emistat
+70-4|Omeprazole
+70-5|Reconil
+70-6|Ramoril
+70-7|Atova
+70-8|P/C
+70-9|Solupred
+71-1|Meropenem
+71-2|Peptid
+71-3|Lasix
+71-4|GTN
+71-5|Sodibicarb
+71-6|Nezovas?
+71-7|Bisoren
+71-8|Ecosprin
+71-9|Atova
+71-10|Febus
+72-1|Turbocef
+72-2|Remmo
+72-3|Rolac
+72-4|Voltalin
+72-5|Perkinil
+72-6|Sedil
+73-1|Ceftriaxone
+73-2|Vancomycin
+73-3|Virux
+73-4|Roxadex
+73-5|Emistat
+73-6|Paracetamol
+73-7|Rosu
+73-8|Telmidip
+73-9|Ancor
+73-10|Linax plus?
+73-11|Omeprazole
+74-1|Neofloxacin?
+74-2|Filmet
+74-3|Algin
+75-1|Hartmant
+75-2|DNS
+75-3|D/A
+75-4|Nabulex
+75-5|Vergon
+75-6|Ceftriaxone
+75-7|Omeprazol
+75-8|Ketorolac
+75-9|Voltalin
+75-10|Turbocef
+75-11|Napa
+75-12|Perkinil
+75-13|Remmo
+75-14|Rivo
+75-15|Rolac
+75-16|Diclofen suppository
+75-17|Voltalin
+75-18|Cerit?
+76-1|Ciprox
+76-2|Nexe?
+77-1|Ceftriaxone
+77-2|Moxquin
+77-3|Clindamycin
+77-4|Omeprazole
+77-5|Diasulin RSC?
+77-6|Bislol
+77-7|Rosuva
+77-8|Empa
+77-9|Febus
+77-10|KCL
+77-11|Nalepsin
+77-12|Windel plus
+77-13|N/S 3000 ml
+77-14|Anelog
+77-15|Mininin Melt?
+78-1|Ceftriaxone
+78-2|Moxquin
+78-3|Clindamycin
+78-4|Omeprazole
+78-5|Diasulin R3C?
+78-6|Bislol
+78-7|Rosuva
+78-8|Empa
+78-9|Febus
+78-10|KCL
+78-11|Anelog
+78-12|Domperidone
+78-13|Avolac
+78-14|Mininin Melt?
+78-15|Emistat
+78-16|Rivotril
+79-1|Maxima
+79-2|Tergolin?
+79-3|Moxquin
+79-4|Nalepsin
+79-5|Tom 3?
+79-6|Reset
+79-7|Diasulin R
+79-8|Bislol
+79-9|Rosuva
+79-10|Empa
+79-11|KCl
+79-12|Febus
+80-1|Ceftriaxone
+80-2|Moxquin
+80-3|Clindamycin
+80-4|Diasulin
+80-5|Bislol
+80-6|Rosuva
+80-7|Empa
+80-8|Febus
+80-9|Anclog
+80-10|Domin
+80-11|Omep
+80-12|KT/KCL
+81-1|Dianulin?
+81-2|Bislol
+81-3|Rosuva
+81-4|Empa
+81-5|Febus
+81-6|KCL
+81-7|Anclog
+81-8|Domperidone
+81-9|Avolac
+81-10|Windel plus
+82-1|Diasulin
+82-2|Bislol
+82-3|Rosuva
+82-4|Empa
+82-5|Febus
+82-6|Anclog
+82-7|Domin
+82-8|Omep
+82-9|Lyric
+83-1|Ceftriaxone
+83-2|Moxibac
+83-3|Optimox
+83-4|Actrapid R
+83-5|NS
+83-6|Actrapid R
+83-7|5% DA
+83-8|Omeprazole
+83-9|NS
+83-10|Lasix
+84-1|Cef-3
+84-2|Dicaltrol plus
+84-3|Famotid
+84-4|Cortan
+84-5|Cotson
+84-6|Atova
+85-1|5% DNS
+85-2|NS
+85-3|Emistat
+85-4|Paracetamol
+85-5|Anadol
+85-6|Proxidap?
+86-1|N/S
+86-2|N/S
+86-3|Actrapid
+86-4|Emistat
+86-5|Ceftriaxone
+86-6|Omep
+87-1|Protear eye drop
+87-2|Napa Extend
+88-1|Kindical DS?
+88-2|Feup?
+89-1|Coralcal D
+89-2|Solvit B?
+89-3|Iteeplus?
+90-1|Acidolax?
+90-2|Feroz plus?
+90-3|Cralum-DV?
+90-4|Sergel caps
+91-1|Naproxyn
+91-2|Sergel 20
+91-3|Relaxo
+91-4|Melpred
+91-5|Prolica
+92-1|Ceftron
+92-2|Metro
+92-3|Rolac
+92-4|Progut
+93-1|Ciprocin
+93-2|Metro
+93-3|Cytomis
+93-4|Ternilla?
+93-5|Esmix-M?
+93-6|Avolac
+94-1|Lindel?
+94-2|Sinamin?
+94-3|Xeclor?
+94-4|Oxynex nasal drop
+94-5|Freid HC cream?
+94-6|Lorix plus lotion
+94-7|Lorix plus lotion
+95-1|Zinco?
+95-2|Sizonix?
+95-3|XPE XR?
+95-4|Ninaro?
+95-5|Citodon?
+95-6|Halcoral DX?
+95-7|A to Z
+96-1|Progut MUPS
+96-2|Pantop?
+97-1|Moxaclav DS?
+97-2|Nitrocin SR?
+97-3|Atorin?
+97-4|Rosu
+97-5|M-Kast?
+97-6|Promin?
+98-1|Xinc
+98-2|Alinix
+98-3|Goodbac-L?
+98-4|Tetrasol lotion
+98-5|Renova
+99-1|Clopid
+99-2|Rosu
+99-3|Olmesan
+99-4|Metazol?
+99-5|Remsir?
+99-6|Iracet
+99-7|Cerevas
+100-1|Alphapress
+100-2|Olmesan
+100-3|Clopid
+100-4|Rosu
+100-5|Remsir?
+100-6|Iracet
+101-1|Naprosyn
+101-2|Myolax
+101-3|Nexum MUPS?
+101-4|Kindical-D
+101-5|Frenxit?
+101-6|Napa Rapid
+101-7|Ofodio?
+102-1|Clopid
+102-2|Cifibet?
+102-3|Alphapress
+102-4|Olmesan
+102-5|Indolis SR?
+102-6|Maxpro
+102-7|Maxicon
+103-1|Alphapress
+103-2|Olmesan
+103-3|Clopid
+103-4|Fusid
+103-5|Remmo
+103-6|Remsir?
+104-1|Nifin SR
+104-2|Cifibet?
+105-1|Bexitrol-F Bexicap
+105-2|Indica-G Rotacap?
+105-3|Provair
+105-4|Doniva?
+105-5|Tinabil
+105-6|Moxaclav
+105-7|Nebulization with Windel Plus
+105-8|Nebulization with Budicort
+105-9|Gelora oral gel?
+106-1|Alphapress
+106-2|Olmesan
+106-3|Clopid
+106-4|Remmo
+106-5|Cifibet
+106-6|Renxit?
+106-7|Imigran?
+107-1|Lorno
+107-2|Pantonix
+107-3|Lysivin?
+107-4|Relentus
+108-1|Flexi-SR
+108-2|Beklo
+108-3|Progut
+109-1|Losectil powder
+109-2|Acicid-plus?
+110-1|Ciprocin
+110-2|Urocit?
+110-3|Zatral
+111-1|Viaet?
+111-2|Napa One
+111-3|Alfumax ER
+112-1|Lemon M?
+112-2|X-...?
+112-3|K-...?
+112-4|I.M. strap?
+113-1|Alfumax ER
+113-2|Viaet?
+113-3|Fumokil?
+113-4|Citra-K
+114-1|Encorate?
+114-2|Nexcital
+114-3|Rivotril
+114-4|Bentix?
+115-1|(Bangla text)
+115-2|(Bangla text)
+115-3|(Bangla text)
+115-4|(Bangla text)
+116-1|Emistat?
+116-2|Monosul?
+116-3|Maxpro
+116-4|Napa Extend
+117-1|Cefaclor
+117-2|Etorix
+117-3|Finix
+117-4|Cevit
+118-1|Ceftid
+119-1|Nepado eye drop
+120-1|Thyrox
+120-2|Fertility?
+120-3|Lefrol?
+120-4|Ovulon?
+120-5|Valeton?
+121-1|Momelo nasal spray
+121-2|Arlin
+121-3|Bilan?
+121-4|Monocast
+121-5|Nasovap
+122-1|Doxacontin?
+122-2|Sulprex
+122-3|Alatrol?
+122-4|Mycoral gel?
+122-5|Filwel?
+122-6|Fexofin?
+122-7|Rivotril?
+123-1|Prolacto
+123-2|Mave 135?
+123-3|Rifaxin
+123-4|Zolium
+124-1|Adora?
+124-2|Napa Extend
+125-1|Lostril?
+125-2|Arlin
+125-3|Flamex
+125-4|Zomups?
+125-5|Benidal?
+125-6|Scabo
+126-1|Fibroproven?
+126-2|Remmo
+126-3|Solas?
+126-4|Multivitamin
+127-1|Amlin?
+127-2|Deprex
+127-3|Ovocal-D
+127-4|Sergel
+127-5|Reserviz?
+127-6|Cortan
+128-1|Oflacin / Rutix?
+128-2|Dexilant?
+128-3|Citra-K
+128-4|Napadol
+128-5|Epiclon?
+128-6|Uromax
+128-7|Cilocab?
+128-8|Rostab?
+129-1|Prucal?
+129-2|Rosuva
+129-3|Lino-M?
+129-4|Sinjard?
+129-5|Ramoril?
+129-6|Pantonix
+129-7|Progut?
+130-1|Trevox
+130-2|Fenofep?
+130-3|Monas
+130-4|Flutica
+130-5|Topicort?
+130-6|Famomax?
+131-1|Bilan?
+131-2|Vonomax
+132-1|Renova XR?
+132-2|Fexo
+132-3|Monas
+132-4|Seclo
+132-5|Adovas?
+133-1|Itroder?
+133-2|Alcet
+133-3|Curafin cream?
+133-4|Pevitin cream?
+133-5|Dermazole bar
+134-1|Aceclofenac
+134-2|Calcium carbonate
+134-3|Vitamin D
+134-4|Omeprazole
+134-5|Vitamin B1, B6
+134-6|B12
+134-7|Glucosamine
+134-8|Chondroitin sulfate
+135-1|Mupirocin ointment
+135-2|Insulin glargine
+135-3|Insulin soluble human
+135-4|Pantoprazole
+135-5|Rosuvastatin
+135-6|Aspirin
+135-7|Propranolol
+135-8|Levothyroxine
+135-9|Warfarin
+135-10|Cefuroxime
+135-11|Clavulanic
+135-12|Cetirizine
+135-13|Paracetamol
+135-14|Vitamin B1, B6 & B12
+136-1|Atorvastatin
+136-2|Metformin
+136-3|Linagliptin
+136-4|Phenoxymethyl penicillin
+136-5|Levothyroxine
+136-6|Olmesartan
+136-7|Pantoprazole
+136-8|Spironolactone
+136-9|Frusemide
+136-10|Empagliflozin
+137-1|Fexofenadine
+138-1|Nepado eye drop
+138-2|Avanza
+139-1|Trexydin?
+139-2|Roxitem
+139-3|Nausifar MPS?
+140-1|Coralcal-DX
+140-2|Neuro-B
+140-3|Pase
+140-4|Exium
+141-1|Nitrofur SR
+141-2|Napa
+141-3|ZIF Forte
+142-1|Zimax
+142-2|Itra
+142-3|Progut MUPS
+142-4|Alben-DS
+142-5|Dancel shampoo
+142-6|Xyril
+143-1|Cevit
+143-2|Xinc
+143-3|Ivera
+143-4|Azith
+143-5|D-Rise
+144-1|Iventi?
+144-2|Cevit
+144-3|Xinc
+144-4|D-Rise
+144-5|Ivera
+145-1|Afix?
+145-2|Ziradex?
+145-3|Cyron?
+145-4|Moniz?
+145-5|Artin?
+146-1|Uniop?
+146-2|Xidolac?
+146-3|Losectil?
+146-4|Angenta?
+146-5|Probiotic?
+146-6|Bestcal-D?
+147-1|Camlor
+147-2|Exium MUPS
+147-3|Orthomax?
+147-4|Ostalox?
+147-5|Methomol?
+147-6|Fridol gel
+147-7|Coralex DX?
+147-8|D-Balance
+148-1|Resenix?
+148-2|Losec?
+148-3|Rocal-D
+148-4|Neucos-B
+148-5|Rivotril
+148-6|Renxit?
+149-1|Mirtaz?
+149-2|Ubi-Q
+149-3|D-Rise
+150-1|Metsmall?
+150-2|Telma-20
+150-3|Ebixof?
+150-4|Pantobex?
+150-5|Ubiquel?
+151-1|Triloch
+151-2|Pantonix
+151-3|Fexomin?
+151-4|Ulmox?
+152-1|Voltalin D?
+152-2|Cosmozole?
+152-3|Glimilax?
+152-4|VB3?
+153-1|Napa Extra
+153-2|Fexo
+154-1|Rispolux
+154-2|Perkinil
+154-3|Telazine
+154-4|Minium
+154-5|Propranol
+155-1|Clinex?
+155-2|Grra?
+155-3|Elvina cream?
+155-4|Loxifen?
+155-5|Ato gel / Siodil
+156-1|Reset
+156-2|Saline / ACI-ORS
+156-3|B-9
+156-4|Ziton
+156-5|Q-Rash
+156-6|Rozith
+156-7|Ratinol Forte
+157-1|Ostibac?
+157-2|Napa One
+157-3|Deflux?
+157-4|Remmo
+157-5|Clopid
+157-6|Clofenac suppo
+158-1|Milcal?
+158-2|Osthigen?
+158-3|Naprosyn plus?
+158-4|Robe?
+158-5|D-Cap
+158-6|Beklo?
+158-7|TPC?
+159-1|Sunbac?
+159-2|Ebastin
+159-3|Nasal drop 0.05%
+159-4|Candibac drop
+160-1|Fluorometholone?
+160-2|Moxifloxacin?
+160-3|Phenylephrine?
+160-4|Dexamethasone?
+161-1|Tamen?
+161-2|Alcet
+161-3|Aristovit M
+161-4|Razithro?
+162-1|Arixon?
+162-2|Toradolin?
+162-3|Renacon?
+162-4|Dimovo?
+162-5|Finix?
+162-6|Ebatin?
+163-1|Uroben?
+163-2|Bliss?
+163-3|Maxpro
+163-4|Maxcal-D?
+163-5|Viset
+164-1|Novorapid
+164-2|Ceftron
+165-1|Deltasone
+165-2|T-Cef
+165-3|Cef-?
+165-4|Pair?
+165-5|Visral?
+165-6|Milcal?
+166-1|Esonix-MUPS?
+166-2|Lumbac?
+166-3|?
+166-4|?
+166-5|?
+166-6|?
+166-7|?
+166-8|?
+166-9|Reconil?
+166-10|?
+167-1|Algin
+167-2|Rociflo?
+167-3|Flexicox?
+167-4|Gabaron-CR?
+167-5|Esoral MUPS
+167-6|XPA-XR
+168-1|Maxcoral DX
+168-2|Baemax?
+168-3|Xelpro MUPS
+168-4|Radex?
+168-5|Ebaim?
+168-6|Fenonix?
+168-7|Tufnil?
+169-1|Lorix plus lotion
+169-2|Alcet
+170-1|Ugurid?
+170-2|Metro
+170-3|Hib Bath
+170-4|Povidone iodine
+171-1|Jointflex
+171-2|Sona?
+171-3|P/C
+171-4|Omep
+171-5|Zincade?
+172-1|Pungent whitening bar?
+172-2|Stretchnomics cream?
+173-1|Algin
+173-2|Bregafa?
+173-3|Folive?
+173-4|B126?
+173-5|Diclogel?
+173-6|Sergel
+174-1|Willfert-M?
+174-2|Xinc-B
+174-3|Contido?
+175-1|Solas
+175-2|Ashonel?
+175-3|Rupenta?
+175-4|Montel?
+175-5|Trego nasal ointment
+175-6|Solo nasal drop
+176-1|Eramin?
+176-2|Antace?
+176-3|Xalvor?
+176-4|B12-6?
+176-5|Moisinal?
+176-6|Dexpro?
+176-7|Vital-D
+176-8|Vital-D
+177-1|Uzon?
+177-2|Crestone?
+177-3|Sheltone?
+177-4|Maxpro
+177-5|Cevit DS?
+177-6|Xinc B?
+177-7|Mupitop ointment
+177-8|Flamex
+178-1|Acitrex?
+178-2|Lactobac
+178-3|Septovit?
+179-1|Reservix
+179-2|Ralel?
+179-3|Neurocare
+179-4|Domin
+179-5|Kalcoral-D
+179-6|Adelin?
+180-1|Ceftid
+180-2|Divafex?
+180-3|Micoral gel
+180-4|Bukof
+180-5|V-plex
+180-6|NID
+180-7|Nebulization with
+180-8|Budetide
+180-9|Normal saline
+181-1|Zithrin?
+181-2|Bukof
+181-3|Anset?
+181-4|Renova?
+181-5|Ace suppository
+181-6|NID
+181-7|Endrogenin?
+181-8|Neosaline
+182-1|Carvista
+182-2|Omidon
+182-3|Gavilac M solution
+182-4|Nexpro MUPS
+182-5|Coralcal-D
+183-1|Calmostrin?
+183-2|F.P. 6x?
+183-3|K.M. 6x?
+183-4|Mina?
+184-1|Cardisen?
+184-2|Ledum pal?
+184-3|Swit tab?
+184-4|Rheumatab?
+185-1|Gelsemium
+185-2|Natrum phos 6x
+185-3|Veratrum tab?
+186-1|Cantharis 6?
+186-2|Alkali?
+186-3|Specal?
+186-4|Magnesium phos 6x
+187-1|Zemicef
+187-2|Isovent
+187-3|Napa
+187-4|Progut
+187-5|Cevit DS
+187-6|Viodin
+188-1|Purisol?
+188-2|Kiti?
+188-3|Montair
+188-4|Zemicef-SD?
+189-1|Zemicef
+189-2|Isovent
+189-3|Napa
+189-4|Progut MUPS
+189-5|Cevit DS
+190-1|Fpec plus?
+190-2|Kalcoral-D
+190-3|Sergel
+190-4|Vertenol-D?
+191-1|Cox-E?
+191-2|Cortibon?
+191-3|Fosscal-D?
+191-4|Sergel
+192-1|B126
+192-2|Becoral D?
+192-3|Pantonix
+192-4|Xinc B
+193-1|Progut MUPS
+193-2|Gavinor?
+193-3|Itokine?
+193-4|Nonvis?
+194-1|Moxaclav
+194-2|Napa Extend
+194-3|Dolofit?
+194-4|Triloch
+194-5|Xalcort?
+194-6|Progut MUPS
+194-7|Deconil?
+194-8|Nebulization the patient SOS
+194-9|Windel plus
+194-10|Budicort
+194-11|Norsol
+195-1|Tracid?
+195-2|Claventin?
+195-3|Progut MUPS
+195-4|Afrin
+195-5|Ebatin
+195-6|Flucloxin
+196-1|Nabumax?
+196-2|Solupred
+196-3|Dexagut?
+197-1|Rofuclav
+197-2|Progut MUPS
+197-3|A-Fenac
+197-4|Ozol?
+198-1|Dexa
+198-2|Iroject
+198-3|Kalcoral-DX
+198-4|Rofozin?
+198-5|Gestron?
+198-6|Nexum MUPS
+198-7|Laxopic?
+199-1|Dexa
+199-2|Iroject
+199-3|Fatisol
+199-4|Kalcoral-K
+199-5|Thofix-FZ?
+199-6|Alia-5?
+199-7|Defrol?
+199-8|Ecosprin
+199-9|Maxpro MUPS
+199-10|Zinaclav?
+199-11|Afun cream
+200-1|Nabupain?
+200-2|Delanzo
+200-3|Bondrova pro?
+200-4|Raditrol
+200-5|Bonigen?
+200-6|Nervex

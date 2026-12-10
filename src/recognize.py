@@ -16,6 +16,9 @@ Commands
    python -m src.recognize run --index data/interim/crops_index.csv \
           --out results/recognition/gemini_pages.csv
 
+   Add --engine claude (and ANTHROPIC_API_KEY) to run the same crops through Claude
+   instead, e.g. --out results/recognition/claude_pages.csv
+
 3. Read RxHandBD medicine-name crops (gold labels, so CER is measurable):
    python -m src.recognize rxhandbd --dir "C:/Users/<you>/Downloads/RxHand Original" --limit 600
 
@@ -132,15 +135,65 @@ class GeminiRecognizer:
         return ""
 
 
+
+class ClaudeRecognizer:
+    """Same interface as GeminiRecognizer, via the Anthropic API (pip install anthropic).
+
+    Set ANTHROPIC_API_KEY. Uses the same prompt file as the Gemini run, so the two
+    recognisers see identical instructions.
+    """
+
+    def __init__(self, model: str = "claude-opus-5-5",
+                 prompt_file: str = "prompts/vlm_crop.txt") -> None:
+        import anthropic
+
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise RuntimeError("Set ANTHROPIC_API_KEY first.")
+        self.client = anthropic.Anthropic()
+        self.model = model
+        with open(prompt_file, encoding="utf-8") as f:
+            self.prompt = f.read()
+
+    def recognize(self, image_path: str, retries: int = 8) -> str:
+        import base64
+        import mimetypes
+
+        mime = mimetypes.guess_type(image_path)[0] or "image/png"
+        data = base64.b64encode(open(image_path, "rb").read()).decode()
+        delay = 4.0
+        for attempt in range(retries):
+            try:
+                msg = self.client.messages.create(
+                    model=self.model, max_tokens=64, temperature=0,
+                    messages=[{"role": "user", "content": [
+                        {"type": "image", "source": {"type": "base64", "media_type": mime, "data": data}},
+                        {"type": "text", "text": self.prompt}]}])
+                text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+                return text.strip().splitlines()[0].strip(" \"'`") if text.strip() else ""
+            except Exception as e:  # rate limit / overload
+                if attempt == retries - 1:
+                    raise
+                print(f"  retry {attempt + 1} after error: {str(e)[:80]}")
+                time.sleep(delay)
+                delay = min(delay * 2, 120.0)
+        return ""
+
+
+def make_recognizer(engine: str, model: str | None):
+    if engine == "claude":
+        return ClaudeRecognizer(model=model or "claude-opus-5-5")
+    return GeminiRecognizer(model=model or DEFAULT_MODEL)
+
 def run_batch(index_csv: str, out_csv: str, path_col: str = "crop_path",
-              model: str = DEFAULT_MODEL, sleep: float = 4.5) -> None:
+              model: str | None = None, sleep: float = 4.5, engine: str = "gemini") -> None:
     """Resumable batch run. Free tier: ~10-15 requests/min, hence the sleep."""
     idx = pd.read_csv(index_csv)
     done = set()
     if os.path.exists(out_csv):
         done = set(pd.read_csv(out_csv)[path_col])
     os.makedirs(os.path.dirname(out_csv) or ".", exist_ok=True)
-    rec = GeminiRecognizer(model=model)
+    rec = make_recognizer(engine, model)
+    model = rec.model
     todo = idx[~idx[path_col].isin(done)]
     print(f"{len(done)} done, {len(todo)} to go with {model}")
     for i, row in enumerate(todo.itertuples(), start=1):
@@ -244,7 +297,8 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--index", default="data/interim/crops_index.csv")
     r.add_argument("--out", default="results/recognition/gemini_pages.csv")
-    r.add_argument("--model", default=DEFAULT_MODEL)
+    r.add_argument("--model", default=None)
+    r.add_argument("--engine", choices=["gemini", "claude"], default="gemini")
     r.add_argument("--sleep", type=float, default=4.5)
     h = sub.add_parser("rxhandbd")
     h.add_argument("--dir", default="data/raw/rxhandbd")
@@ -252,7 +306,9 @@ def main() -> None:
     h.add_argument("--all-words", action="store_true",
                    help="keep non-medicine words too")
     h.add_argument("--limit", type=int, default=None)
-    h.add_argument("--model", default=DEFAULT_MODEL)
+    h.add_argument("--model", default=None)
+    h.add_argument("--engine", choices=["gemini", "claude"], default="gemini")
+    h.add_argument("--out", default=None)
     h.add_argument("--sleep", type=float, default=6.5)
     s = sub.add_parser("score")
     s.add_argument("--pred", default="results/recognition/gemini_rxhandbd.csv")
@@ -262,11 +318,11 @@ def main() -> None:
     if a.cmd == "crop":
         crop_boxes(a.images, a.labels)
     elif a.cmd == "run":
-        run_batch(a.index, a.out, model=a.model, sleep=a.sleep)
+        run_batch(a.index, a.out, model=a.model, sleep=a.sleep, engine=a.engine)
     elif a.cmd == "rxhandbd":
         idx = rxhandbd_index(a.dir, a.split, a.limit, medicines_only=not a.all_words)
-        run_batch(idx, "results/recognition/gemini_rxhandbd.csv", model=a.model,
-                  sleep=a.sleep)
+        out = a.out or f"results/recognition/{a.engine}_rxhandbd.csv"
+        run_batch(idx, out, model=a.model, sleep=a.sleep, engine=a.engine)
     elif a.cmd == "score":
         score(a.pred)
     elif a.cmd == "goldsheet":

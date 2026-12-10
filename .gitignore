@@ -37,3 +37,6 @@ data/interim/*
 !**/.gitkeep
 # results/runs/*
 # !results/runs/.gitkeep
+tools/pharmacist_form/img/
+tools/pharmacist_form/data.json
+data/interim/
