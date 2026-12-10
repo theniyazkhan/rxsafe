@@ -193,3 +193,23 @@ Prescription-level bootstrap (1,000 resamples, one repetition) for SWR:
 
 Counting DDInter "Unknown" pairs changes SWR by at most 0.03 (pool A) and
 0.008 (pool B), so excluding them drives no conclusion.
+
+## Finding 9 (in progress): real prescription pages (`src/page_readings.py`)
+
+The 200-page set has 1,086 boxed names; 69 (6.4%) are orders rather than
+medicines (diet, fluid rates, suction). Of the 1,017 medicine names, the second
+reader (Claude, `results/recognition/claude_pages_chat.csv`) marked 302 (30%)
+as uncertain, and 688 (68%) of its readings reach a generic through Stage N
+(retrying without dosage-form words and with the first word).
+
+Two gaps seen only on real pages:
+- 86 names (8.5%) are written as generics, mostly inpatient orders (ceftriaxone
+  x18, omeprazole x14); brand-only Stage N loses 34 of them.
+- Recurring brands missing from the catalogue: Pantonix, Moxaclav, Osartil,
+  Remmo, Ceftron.
+
+Pending: Gemini run on all 1,086 crops (`results/recognition/gemini_pages.csv`,
+296 done at 21:25), the blind human reference reading, and scoring with
+`python -m src.page_readings score`. Informal check on 30 labelled RxHandBD
+crops: Claude 76.7% exact (CER 5.7%), Gemini 60.0% (10.9%) on the same crops
+(`claude_rxhandbd_selftest30.csv`); too small to report as a result.
