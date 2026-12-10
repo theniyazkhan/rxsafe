@@ -65,9 +65,10 @@ Failure = 1 - SWR. "Gold N" = exact lookup, no fuzzy repair.
 
 ## Finding 3: token-accuracy control (fig4, `tables/control.csv`)
 
-Corrupting only dose/form/duration tokens down to 93.7% line character accuracy
-leaves SWR unchanged (A 0.506, B 1.000). Corrupting only medicine names to a
-*higher* line accuracy of 98.1% cuts SWR to 0.30 (A) / 0.66 (B). Aggregate
+Corrupting only dose/form/duration tokens down to 93.7% (A) / 93.9% (B) line
+character accuracy leaves SWR unchanged (A 0.506, B 1.000). Corrupting only
+medicine names to a *higher* line accuracy of 98.1% (A) / 97.9% (B) cuts SWR to
+0.30 (A) / 0.66 (B). Aggregate
 character accuracy, the figure recognition papers report, does not predict
 safety-screen performance.
 
