@@ -11,14 +11,38 @@ if time is short, do sheet 3 and 4 for the first 30 pages only.
 | # | Sheet | Rows | Time | What we need |
 |---|---|---|---|---|
 | 1 | `01_brand_verification.csv` | 128 brands | ~60 min | Is our generic correct? Is the brand on sale in Bangladesh? Start with the rows marked `GENERIC_DISAGREES` and `MISSING_FROM_CATALOGUE`. |
-| 6 | `06_gemini_misread_review.csv` | 36 pairs | ~40 min | Real misreads by the AI reader (Gemini): the written brand was read as another real brand. Rate the harm as for sheet 2. |
-| 2 | `02_misread_risk_review.csv` | 53 pairs | ~60 min | Simulated misreads: if the pharmacy gave the *resolved* drug instead of the *intended* one, how harmful would it be? |
+| 6 | `06_gemini_misread_review_v2.csv` | 36 pairs | ~40 min | Real misreads by the AI reader (Gemini): the written brand was read as another real brand. Rate the harm as for sheet 2. |
+| 2 | `02_misread_risk_review_v2.csv` | 53 pairs | ~60 min | Simulated misreads: if the pharmacy gave the *resolved* drug instead of the *intended* one, how harmful would it be? |
 | 5 | `05_unknown_pairs_review.csv` | 40 pairs | ~20 min | Our database marks these pairs "severity unknown". Is any of them clinically relevant? |
 | 3 | `03_rx_annotation.csv` | 100 pages | ~4 h | Read each prescription and list the medicines exactly as written plus the generic. |
 | 4 | `04_rx_interactions.csv` | 100 pages | ~2 h | For the same pages, the interactions you would flag, with severity and the reference used. |
 
 Please do sheets 3 and 4 **on your own**, without looking at any software output.
 That keeps your reading independent of ours.
+
+## Sheets 2 and 6: the patient behind each swap
+
+The software reads one handwritten word at a time. The handwriting dataset is a set
+of single-word images with no patient, diagnosis or source page attached, so we
+cannot show you the real prescription a misread came from. Instead each row gives:
+
+- `intended_used_for` / `dispensed_used_for`: what each drug is normally used for
+  (from the Bangladeshi medicine database).
+- `example_prescription`: the full medicine list of a simulated prescription
+  (sized to match Bangladeshi prescription audits) on which this swap happened.
+  The swapped medicine is shown in [brackets] as `[Intended READ AS Wrong]`. No real
+  patient is behind it. In sheet 6 only 9 of 36 rows have one; for the rest, rate
+  the swap on its own.
+
+Please rate as follows:
+
+- `harm_if_dispensed_0to4`: a **typical patient** who would be prescribed the
+  intended drug for its usual use, taking the other medicines shown.
+- `harm_worst_case_0to4`: the **worst plausible patient** for that prescription
+  (for example elderly, pregnant, renal or hepatic impairment). Leave it empty if it
+  is the same as the typical score.
+- `patient_factors`: who would be at more or less risk, in a few words (for example
+  "worse in pregnancy", "little extra harm in palliative cancer care").
 
 ## Sheets 2 and 6: how to rate harm (`harm_if_dispensed_0to4`)
 
