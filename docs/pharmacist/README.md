@@ -34,6 +34,14 @@ cannot show you the real prescription a misread came from. Instead each row give
   patient is behind it. In sheet 6 only 9 of 36 rows have one; for the rest, rate
   the swap on its own.
 
+**This is a rating of potential severity, not of actual harm to a patient.** It
+follows the idea of Dean and Barber (1999), whose validated method scores how
+serious a medication error *could* be without knowing the patient's history or
+outcome. Patient-level tools such as WHO-UMC causality assessment need a real case
+and do not apply here. Judge from the two drugs' pharmacology (including
+pharmacokinetics) and the other medicines shown. If you truly cannot judge a row,
+write `NA` and say why in `pharmacist_notes`.
+
 Please rate as follows:
 
 - `harm_if_dispensed_0to4`: a **typical patient** who would be prescribed the
