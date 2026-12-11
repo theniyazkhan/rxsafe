@@ -208,8 +208,31 @@ Two gaps seen only on real pages:
 - Recurring brands missing from the catalogue: Pantonix, Moxaclav, Osartil,
   Remmo, Ceftron.
 
-Pending: Gemini run on all 1,086 crops (`results/recognition/gemini_pages.csv`,
-296 done at 21:25), the blind human reference reading, and scoring with
-`python -m src.page_readings score`. Informal check on 30 labelled RxHandBD
+Gemini page run stopped at 498 of 1,086 boxes (84 pages, 438 medicine names).
+Agreement with the second reader on those 438 (not accuracy): same name after
+removing strength 68.7%; Stage N reaches a generic for 67.4% (Gemini) and 75.8%
+(second reader); where both do (289), same generic 95.8%; 12 names (4.2%) give
+different real drugs (e.g. Zimax azithromycin vs Timax esomeprazole, Iracet
+levetiracetam vs Irocef cefradine).
+
+Pending: rest of the Gemini run, the blind human reference reading, and scoring
+with `python -m src.page_readings score`. Informal check on 30 labelled RxHandBD
 crops: Claude 76.7% exact (CER 5.7%), Gemini 60.0% (10.9%) on the same crops
 (`claude_rxhandbd_selftest30.csv`); too small to report as a result.
+
+## Finding 10 (interim): pharmacist review, first answers 2026-12-11
+
+Source: `data/validation/pharmacist_answers_partial_2026-12-11.csv` (one reviewer).
+- Part B plausibility, all 36: a human could plausibly make 12 (33%), not 24.
+- Part B harm, first 10: typical 1 x7, 2 x2, 0 x1 (median 1); worst case (9
+  answered) 4 x4, 3 x2, 2 x2, 0 x1. All 5 class-changing substitutions scored
+  3-4 worst case vs 1 of 4 same-use. Barbit -> irbesartan: 4 (fatal fetal
+  toxicity); Desolon -> triamcinolone: 3 (contraceptive failure).
+- Part A, 3 pages / 13 names: all readings correct. Page 7 interactions vs
+  DDInter: agree on itraconazole + esomeprazole (Moderate); DDInter has no entry
+  for itraconazole + hydroxyzine (his Major) or azithromycin + hydroxyzine;
+  DDInter adds itraconazole + albendazole and 3 alerts from topical ketoconazole.
+- Part D, 10/128 brands: 7 on market, 3 unsure; generic accepted 6, queried 1.
+- Part E, 20/40 Unknown pairs: none clinically relevant.
+- Note: he entered harm for some correctly read names; harm applies only to a
+  wrong reading, so those are ignored.
