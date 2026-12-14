@@ -1,0 +1,108 @@
+{
+  "rxhandbd": {
+    "plain_0.85": {
+      "all_600": {
+        "correct": 0.7133,
+        "wrong": 0.0633,
+        "flag": 0.2233
+      },
+      "test_136": {
+        "correct": 0.625,
+        "wrong": 0.0368,
+        "flag": 0.3382
+      }
+    },
+    "safe": {
+      "all_600": {
+        "correct": 0.6967,
+        "wrong": 0.0267,
+        "flag": 0.2767
+      },
+      "test_136": {
+        "correct": 0.6103,
+        "wrong": 0.0074,
+        "flag": 0.3824
+      }
+    },
+    "v2": {
+      "all_600": {
+        "correct": 0.6983,
+        "wrong": 0.0283,
+        "flag": 0.2733
+      },
+      "test_136": {
+        "correct": 0.6103,
+        "wrong": 0.0074,
+        "flag": 0.3824
+      }
+    }
+  },
+  "pages_verified": {
+    "pages": 43,
+    "medicine_names": 241,
+    "ok": 235,
+    "no": 3,
+    "unclear": 3,
+    "second_reader_correct_share": 0.9874
+  },
+  "coverage_on_verified_names": {
+    "names": 237,
+    "v1_reaches_generic": 0.7553,
+    "v2_reaches_generic": 0.7764,
+    "v2_routes": {
+      "brand": 153,
+      "none": 53,
+      "generic": 23,
+      "brand_fuzzy": 7,
+      "generic_fuzzy": 1
+    },
+    "v1_v2_disagree": 0
+  },
+  "gemini_on_verified_pages": {
+    "pages": 39,
+    "names": 175,
+    "exact": 0.7486,
+    "cer": 0.0921,
+    "v1": {
+      "correct": 0.7486,
+      "wrong": 0.0286,
+      "flag": 0.2229
+    },
+    "v2": {
+      "correct": 0.8,
+      "wrong": 0.0114,
+      "flag": 0.1886
+    }
+  },
+  "screen_on_real_pages": {
+    "prescriptions": 39,
+    "reference_ddi_alerts": 45,
+    "correct_reading_v1": {
+      "tp": 41.0,
+      "fp": 3.0,
+      "fn": 4.0,
+      "precision": 0.9318,
+      "recall": 0.9111,
+      "swr": 0.9348,
+      "major_recall": 1.0
+    },
+    "gemini_v1": {
+      "tp": 31.0,
+      "fp": 4.0,
+      "fn": 14.0,
+      "precision": 0.8857,
+      "recall": 0.6889,
+      "swr": 0.7391,
+      "major_recall": 1.0
+    },
+    "gemini_v2": {
+      "tp": 33.0,
+      "fp": 1.0,
+      "fn": 12.0,
+      "precision": 0.9706,
+      "recall": 0.7333,
+      "swr": 0.7391,
+      "major_recall": 0.8182
+    }
+  }
+}

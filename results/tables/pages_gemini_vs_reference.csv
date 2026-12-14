@@ -1,0 +1,176 @@
+rx_id,page,position,verdict,claude,reference,g_v1,g_v2,route_v2,vlm_text,exact,cer,out_v1,out_v2
+R_011,11,2,OK,Napa DS,Napa DS,['acetaminophen'],['acetaminophen'],brand,Naprox,False,0.5714285714285714,wrong,wrong
+R_011,11,3,OK,Amit-10,Amit-10,,['amitriptyline'],brand,Amit-40,True,0.0,flag,correct
+R_013,13,4,OK,Calcirol,Calcirol,['cholecalciferol'],['cholecalciferol'],brand,Calcirol,True,0.0,correct,correct
+R_016,16,1,OK,Zimax,Zimax,['azithromycin'],['azithromycin'],brand,Timax,False,0.2,wrong,flag
+R_016,16,2,OK,Informet?,Informet,['metformin'],['metformin'],brand,infornil,False,0.375,flag,flag
+R_019,19,1,OK,Xinc-B,Xinc-B,"['vitamin', 'zinc']","['vitamin', 'zinc']",brand,Xinc-B,True,0.0,correct,correct
+R_019,19,3,OK,Domin,Domin,['domperidone'],['domperidone'],brand,Domin,True,0.0,correct,correct
+R_022,22,1,OK,Xinc B,Xinc B,"['vitamin', 'zinc']","['vitamin', 'zinc']",brand,Xinc B,True,0.0,correct,correct
+R_022,22,2,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,NAPA,True,0.0,correct,correct
+R_022,22,3,OK,Viset,Viset,['tiemonium'],['tiemonium'],brand,VISET,True,0.0,correct,correct
+R_022,22,4,OK,Imax?,Imax,['esomeprazole'],['esomeprazole'],brand,Imax C 20,False,0.5,correct,correct
+R_022,22,5,OK,Orofresh OS/Meo Ral OS?,Orofresh OS/Meo Ral OS,,"['rhubarb', 'salicylic']",brand,OROFRESHA,False,0.5909090909090909,flag,flag
+R_022,22,6,OK,Mycon oral gel,Mycon oral gel,['miconazole'],['miconazole'],brand,MYCON ORAL GEL,True,0.0,correct,correct
+R_023,23,1,OK,Ace,Ace,['acetaminophen'],['acetaminophen'],brand,Ace,True,0.0,correct,correct
+R_023,23,2,OK,Napa suppository,Napa suppository,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_023,23,3,OK,Thunglate?,Thunglate,['theophylline'],['theophylline'],brand_fuzzy,Thynglata,False,0.2222222222222222,flag,flag
+R_024,24,1,OK,Linzolid,Linzolid,['linezolid'],['linezolid'],brand,LINZOLID,True,0.0,correct,correct
+R_024,24,2,OK,Pantid?,Pantid,['pantoprazole'],['pantoprazole'],brand,PANTLD,False,0.16666666666666666,flag,flag
+R_025,25,1,OK,Levipil,Levipil,['levetiracetam'],['levetiracetam'],brand,Levipil,True,0.0,correct,correct
+R_028,28,1,No,Amoxiall?,Amoxicillin,['amoxicillin'],['amoxicillin'],generic,Amoxi'cll,False,0.36363636363636365,flag,flag
+R_028,28,2,OK,Fexo,Fexo,['fexofenadine'],['fexofenadine'],brand,feros-12,False,0.5,flag,flag
+R_030,30,2,OK,ORS,ORS,"['glucose', 'potassium chloride', 'sodium bicarbonate', 'sodium chloride']","['glucose', 'potassium chloride', 'sodium bicarbonate', 'sodium chloride']",brand,ORS,True,0.0,correct,correct
+R_030,30,3,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_030,30,4,OK,Histal?,Histal,['chlorpheniramine'],['chlorpheniramine'],brand,Histal,True,0.0,correct,correct
+R_033,33,4,OK,Ceftazidime,Ceftazidime,,['ceftazidime'],generic,ceftazidime,True,0.0,flag,correct
+R_033,33,5,OK,Amikacin,Amikacin,['amikacin'],['amikacin'],generic,Amikacin,True,0.0,correct,correct
+R_033,33,7,OK,Solo nasal drop,Solo nasal drop,['sodium chloride'],['sodium chloride'],brand,solo nasal drop,True,0.0,correct,correct
+R_039,39,1,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_039,39,2,OK,Ceftriaxone,Ceftriaxone,,['ceftriaxone'],generic,ceftriaxone,True,0.0,flag,correct
+R_041,41,2,OK,Xinc,Xinc,['zinc sulfate'],['zinc sulfate'],brand,Xinc,True,0.0,correct,correct
+R_041,41,3,OK,ORS,ORS,"['glucose', 'potassium chloride', 'sodium bicarbonate', 'sodium chloride']","['glucose', 'potassium chloride', 'sodium bicarbonate', 'sodium chloride']",brand,ORS,True,0.0,correct,correct
+R_041,41,4,OK,Emistat,Emistat,['ondansetron'],['ondansetron'],brand,Emistal,False,0.14285714285714285,correct,correct
+R_041,41,5,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_046,46,1,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,NAPA,True,0.0,correct,correct
+R_046,46,2,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,NAPA,True,0.0,correct,correct
+R_046,46,3,OK,Sedil,Sedil,['diazepam'],['diazepam'],brand,Sedil,True,0.0,correct,correct
+R_048,48,3,OK,Meropenem,Meropenem,['meropenem'],['meropenem'],generic,Meropenem,True,0.0,correct,correct
+R_048,48,4,OK,Vancomycin,Vancomycin,['vancomycin'],['vancomycin'],generic,Vancomycin,True,0.0,correct,correct
+R_048,48,5,OK,Omeprazole,Omeprazole,['omeprazole'],['omeprazole'],brand,Omeprazole,True,0.0,correct,correct
+R_048,48,6,OK,P/C,P/C,"['acetaminophen', 'caffeine']","['acetaminophen', 'caffeine']",brand,Plc,False,0.3333333333333333,flag,flag
+R_048,48,7,OK,Windel plus,Windel plus,"['ipratropium', 'salbutamol']","['ipratropium', 'salbutamol']",brand,Windel plus,True,0.0,correct,correct
+R_048,48,8,OK,Emistat,Emistat,['ondansetron'],['ondansetron'],brand,Emistat,True,0.0,correct,correct
+R_052,52,2,OK,Ceftriaxone,Ceftriaxone,,['ceftriaxone'],generic,ceftriaxone,True,0.0,flag,correct
+R_052,52,3,OK,Solo nasal drop,Solo nasal drop,['sodium chloride'],['sodium chloride'],brand,Solonasal drop,False,1.25,flag,flag
+R_052,52,4,OK,Drop Ace,Drop Ace,['acetaminophen'],['acetaminophen'],brand,Dncp.Ace,False,1.6666666666666667,flag,flag
+R_055,55,3,OK,Kacin,Kacin,['amikacin'],['amikacin'],brand,Kaein,False,0.2,wrong,flag
+R_055,55,6,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_056,56,3,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_056,56,4,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_057,57,1,OK,Ecosprin,Ecosprin,['acetylsalicylic acid'],['acetylsalicylic acid'],brand,Ecosprin,True,0.0,correct,correct
+R_057,57,10,OK,Pethidine,Pethidine,['meperidine'],['meperidine'],generic,Pethidine,True,0.0,correct,correct
+R_057,57,11,OK,Emistat,Emistat,['ondansetron'],['ondansetron'],brand,Emistat,True,0.0,correct,correct
+R_057,57,2,OK,Lopirel,Lopirel,['clopidogrel'],['clopidogrel'],brand,Lopincl,False,0.2857142857142857,flag,flag
+R_057,57,3,OK,Atova,Atova,['atorvastatin'],['atorvastatin'],brand,Atova,True,0.0,correct,correct
+R_057,57,4,OK,Cotson,Cotson,['hydrocortisone'],['hydrocortisone'],brand,Cotson,True,0.0,correct,correct
+R_057,57,6,OK,Ivaprex?,Ivaprex,['ivabradine'],['ivabradine'],brand,Ivoprex,False,0.14285714285714285,correct,flag
+R_057,57,9,OK,GTN SR,GTN SR,['nitroglycerin'],['nitroglycerin'],brand,GTN SR,True,0.0,correct,correct
+R_058,58,2,OK,Naproxen,Naproxen,['naproxen'],['naproxen'],brand,Naproxen,True,0.0,correct,correct
+R_058,58,3,OK,Omeprazole / Famotid,Omeprazole / Famotid,['omeprazole'],['omeprazole'],brand,Omeprazole,True,0.0,correct,correct
+R_058,58,4,OK,P/C,P/C,"['acetaminophen', 'caffeine']","['acetaminophen', 'caffeine']",brand,PIC,False,0.3333333333333333,flag,flag
+R_058,58,5,OK,Emistat,Emistat,['ondansetron'],['ondansetron'],brand,Emistat,True,0.0,correct,correct
+R_058,58,6,OK,Omeprazole,Omeprazole,['omeprazole'],['omeprazole'],brand,Omeprazole,True,0.0,correct,correct
+R_058,58,7,OK,Algin,Algin,['tiemonium'],['tiemonium'],brand,Algin,True,0.0,correct,correct
+R_059,59,1,OK,Xetril?,Xetril,['clonazepam'],['clonazepam'],brand,Xetril (0.5 mg),True,0.0,correct,correct
+R_060,60,10,OK,Emistat,Emistat,['ondansetron'],['ondansetron'],brand,Emistat,True,0.0,correct,correct
+R_060,60,11,OK,Pantobex,Pantobex,['pantoprazole'],['pantoprazole'],brand,Pantobex,True,0.0,correct,correct
+R_060,60,2,OK,Ecosprin,Ecosprin,['acetylsalicylic acid'],['acetylsalicylic acid'],brand,Ecosprin,True,0.0,correct,correct
+R_060,60,3,OK,Clopid,Clopid,['clopidogrel'],['clopidogrel'],brand,Clopid,True,0.0,correct,correct
+R_060,60,5,OK,Bislol,Bislol,['bisoprolol'],['bisoprolol'],brand,Bistol,False,0.16666666666666666,flag,flag
+R_060,60,6,OK,Nidocard RTD,Nidocard RTD,['nitroglycerin'],['nitroglycerin'],brand,Nidocard RTD,True,0.0,correct,correct
+R_060,60,7,OK,Ramace,Ramace,['ramipril'],['ramipril'],brand,Ramace,True,0.0,correct,correct
+R_060,60,8,OK,Cardinex,Cardinex,['enoxaparin'],['enoxaparin'],brand,Cardinex,True,0.0,correct,correct
+R_060,60,9,OK,Pethidine,Pethidine,['meperidine'],['meperidine'],generic,pethidine,True,0.0,correct,correct
+R_061,61,1,OK,Halopid,Halopid,['haloperidol'],['haloperidol'],brand,Haloprid 5mg,False,0.14285714285714285,correct,correct
+R_061,61,2,OK,Perkinil,Perkinil,['procyclidine'],['procyclidine'],brand,Perkinil,True,0.0,correct,correct
+R_061,61,3,OK,Sedil,Sedil,['diazepam'],['diazepam'],brand,Sedil,True,0.0,correct,correct
+R_061,61,4,OK,Epilim Chrono,Epilim Chrono,['valproic acid'],['valproic acid'],brand,Epilim Chrono,True,0.0,correct,correct
+R_061,61,5,OK,Multivitamin,Multivitamin,,['multivitamins'],generic_fuzzy,Multivitamin,True,0.0,flag,correct
+R_061,61,6,OK,Omeprazole,Omeprazole,['omeprazole'],['omeprazole'],brand,Omeprazole,True,0.0,correct,correct
+R_063,63,1,OK,Sizonil?,Sizonil,['trifluoperazine'],['trifluoperazine'],brand,Sizonil,True,0.0,correct,correct
+R_066,66,1,OK,Ariprex,Ariprex,['aripiprazole'],['aripiprazole'],brand,Ariprex,True,0.0,correct,correct
+R_068,68,1,OK,Sperid / Frenid?,Sperid / Frenid,['risperidone'],['risperidone'],brand,Speric,False,0.16666666666666666,flag,flag
+R_068,68,2,OK,Trihexy,Trihexy,['trihexyphenidyl'],['trihexyphenidyl'],brand_fuzzy,trihexy,True,0.0,correct,correct
+R_068,68,3,OK,Convules ER,Convules ER,['valproic acid'],['valproic acid'],brand,Conveules,False,0.125,correct,correct
+R_071,71,1,OK,Meropenem,Meropenem,['meropenem'],['meropenem'],generic,Meropenem,True,0.0,correct,correct
+R_071,71,10,OK,Febus,Febus,['febuxostat'],['febuxostat'],brand,Febus,True,0.0,correct,correct
+R_071,71,2,OK,Peptid,Peptid,['famotidine'],['famotidine'],brand,Peptid,True,0.0,correct,correct
+R_071,71,3,OK,Lasix,Lasix,['furosemide'],['furosemide'],brand,Lasix,True,0.0,correct,correct
+R_071,71,4,OK,GTN,GTN,,['nitroglycerin'],generic,GTN,True,0.0,flag,correct
+R_071,71,5,OK,Sodibicarb,Sodibicarb,['sodium bicarbonate'],['sodium bicarbonate'],brand_fuzzy,Sodichor,False,0.5,flag,flag
+R_071,71,7,OK,Bisoren,Bisoren,['bisoprolol'],['bisoprolol'],brand,Bisorcen,False,0.14285714285714285,correct,correct
+R_071,71,8,OK,Ecosprin,Ecosprin,['acetylsalicylic acid'],['acetylsalicylic acid'],brand,Ecosprin,True,0.0,correct,correct
+R_071,71,9,OK,Atova,Atova,['atorvastatin'],['atorvastatin'],brand,Atova,True,0.0,correct,correct
+R_072,72,1,OK,Turbocef,Turbocef,['cefuroxime'],['cefuroxime'],brand,Torbacef,False,0.25,flag,flag
+R_072,72,3,OK,Rolac,Rolac,['ketorolac'],['ketorolac'],brand,Roke 10,False,0.6,correct,flag
+R_072,72,4,OK,Voltalin,Voltalin,['diclofenac'],['diclofenac'],brand,voltalin,True,0.0,correct,correct
+R_072,72,5,OK,Perkinil,Perkinil,['procyclidine'],['procyclidine'],brand,perkinil,True,0.0,correct,correct
+R_072,72,6,OK,Sedil,Sedil,['diazepam'],['diazepam'],brand,Sedil,True,0.0,correct,correct
+R_075,75,10,OK,Turbocef,Turbocef,['cefuroxime'],['cefuroxime'],brand,Torbocef,False,0.125,correct,correct
+R_075,75,11,OK,Napa,Napa,['acetaminophen'],['acetaminophen'],brand,Napa,True,0.0,correct,correct
+R_075,75,12,OK,Perkinil,Perkinil,['procyclidine'],['procyclidine'],brand,Perkinil,True,0.0,correct,correct
+R_075,75,14,OK,Rivo,Rivo,['clonazepam'],['clonazepam'],brand,Rivo,True,0.0,correct,correct
+R_075,75,15,OK,Rolac,Rolac,['ketorolac'],['ketorolac'],brand,Rold J,False,0.6,wrong,flag
+R_075,75,16,OK,Diclofen suppository,Diclofen suppository,['diclofenac'],['diclofenac'],brand,Diclofen,True,0.0,correct,correct
+R_075,75,17,OK,Voltalin,Voltalin,['diclofenac'],['diclofenac'],brand,volterlin,False,0.25,flag,flag
+R_075,75,4,OK,Nabulex,Nabulex,['nalbuphine'],['nalbuphine'],brand,Nabulex,True,0.0,correct,correct
+R_075,75,5,OK,Vergon,Vergon,['prochlorperazine'],['prochlorperazine'],brand,Vergon,True,0.0,correct,correct
+R_075,75,6,OK,Ceftriaxone,Ceftriaxone,,['ceftriaxone'],generic,Ceftriaxone,True,0.0,flag,correct
+R_075,75,7,OK,Omeprazol,Omeprazol,['omeprazole'],['omeprazole'],brand_fuzzy,Omeprazol,True,0.0,correct,correct
+R_075,75,8,OK,Ketorolac,Ketorolac,['ketorolac'],['ketorolac'],brand,Ketorolac,True,0.0,correct,correct
+R_075,75,9,OK,Voltalin,Voltalin,['diclofenac'],['diclofenac'],brand,voltaren,False,0.25,flag,flag
+R_076,76,1,OK,Ciprox,Ciprox,['ciprofloxacin'],['ciprofloxacin'],brand,ciprox,True,0.0,correct,correct
+R_076,76,2,OK,Nexe?,Nexe,['esomeprazole'],['esomeprazole'],brand,Nexozo,False,0.75,flag,flag
+R_078,78,1,OK,Ceftriaxone,Ceftriaxone,,['ceftriaxone'],generic,ceftriaxon,False,0.09090909090909091,flag,correct
+R_078,78,10,OK,KCL,KCL,['potassium chloride'],['potassium chloride'],generic,KCL,True,0.0,correct,correct
+R_078,78,12,OK,Domperidone,Domperidone,,['domperidone'],generic,Domporoidon,False,0.2727272727272727,flag,flag
+R_078,78,15,OK,Emistat,Emistat,['ondansetron'],['ondansetron'],brand,Emistat,True,0.0,correct,correct
+R_078,78,16,OK,Rivotril,Rivotril,['clonazepam'],['clonazepam'],brand,Rivotril,True,0.0,correct,correct
+R_078,78,2,OK,Moxquin,Moxquin,['moxifloxacin'],['moxifloxacin'],brand,Moxquin,True,0.0,correct,correct
+R_078,78,3,OK,Clindamycin,Clindamycin,['clindamycin'],['clindamycin'],generic,Clindamycin,True,0.0,correct,correct
+R_078,78,4,OK,Omeprazole,Omeprazole,['omeprazole'],['omeprazole'],brand,omaprazolesomg,False,0.5,flag,flag
+R_078,78,6,OK,Bislol,Bislol,['bisoprolol'],['bisoprolol'],brand,Bisilof,False,0.3333333333333333,flag,flag
+R_078,78,7,OK,Rosuva,Rosuva,['rosuvastatin'],['rosuvastatin'],brand,Rosuva,True,0.0,correct,correct
+R_078,78,9,OK,Febus,Febus,['febuxostat'],['febuxostat'],brand,Febus,True,0.0,correct,correct
+R_079,79,1,OK,Maxima,Maxima,['esomeprazole'],['esomeprazole'],brand,Maxima,True,0.0,correct,correct
+R_079,79,11,OK,KCl,KCl,['potassium chloride'],['potassium chloride'],generic,KCI,False,0.3333333333333333,flag,flag
+R_079,79,12,OK,Febus,Febus,['febuxostat'],['febuxostat'],brand,Fabus,False,0.2,flag,flag
+R_079,79,2,OK,Tergolin?,Tergolin,['teicoplanin'],['teicoplanin'],brand_fuzzy,Tergolin,True,0.0,correct,correct
+R_079,79,3,OK,Moxquin,Moxquin,['moxifloxacin'],['moxifloxacin'],brand,Moxquin,True,0.0,correct,correct
+R_079,79,6,OK,Reset,Reset,['acetaminophen'],['acetaminophen'],brand,Reset,True,0.0,correct,correct
+R_079,79,8,OK,Bislol,Bislol,['bisoprolol'],['bisoprolol'],brand,Bigl0l,False,0.3333333333333333,flag,flag
+R_079,79,9,OK,Rosuva,Rosuva,['rosuvastatin'],['rosuvastatin'],brand,Rosuva,True,0.0,correct,correct
+R_007,7,1,OK,Zimax,Zimax,['azithromycin'],['azithromycin'],brand,Zimax,True,0.0,correct,correct
+R_007,7,2,OK,Itra,Itra,['itraconazole'],['itraconazole'],brand,Itta,False,0.25,flag,flag
+R_007,7,3,OK,Progut MUPS,Progut MUPS,['esomeprazole'],['esomeprazole'],brand,Progut Mups,True,0.0,correct,correct
+R_007,7,4,OK,Alben-DS,Alben-DS,['albendazole'],['albendazole'],brand,Alben-DS,True,0.0,correct,correct
+R_007,7,5,OK,Dancel shampoo,Dancel shampoo,['ketoconazole'],['ketoconazole'],brand,Dancel shampoo,True,0.0,correct,correct
+R_007,7,6,OK,Xyril,Xyril,['hydroxyzine'],['hydroxyzine'],brand,xydil,False,0.2,flag,flag
+R_080,80,1,OK,Ceftriaxone,Ceftriaxone,,['ceftriaxone'],generic,CEFTRIAXONE,True,0.0,flag,correct
+R_080,80,10,OK,Domin,Domin,['domperidone'],['domperidone'],brand,DOMIN,True,0.0,correct,correct
+R_080,80,11,OK,Omep,Omep,['omeprazole'],['omeprazole'],brand,OMEP,True,0.0,correct,correct
+R_080,80,12,OK,KT/KCL,KT/KCL,,['ketorolac'],brand,KT/KCl,True,0.0,flag,correct
+R_080,80,2,OK,Moxquin,Moxquin,['moxifloxacin'],['moxifloxacin'],brand,MOXQUIN,True,0.0,correct,correct
+R_080,80,3,OK,Clindamycin,Clindamycin,['clindamycin'],['clindamycin'],generic,CLINDAMYCIN,True,0.0,correct,correct
+R_080,80,5,OK,Bislol,Bislol,['bisoprolol'],['bisoprolol'],brand,Bisotol,False,0.3333333333333333,wrong,wrong
+R_080,80,6,OK,Rosuva,Rosuva,['rosuvastatin'],['rosuvastatin'],brand,ROSUVA,True,0.0,correct,correct
+R_080,80,8,OK,Febus,Febus,['febuxostat'],['febuxostat'],brand,FFBUS,False,0.2,flag,flag
+R_080,80,9,OK,Anclog,Anclog,['clopidogrel'],['clopidogrel'],brand,ANCLOG (75 mg),True,0.0,correct,correct
+R_081,81,10,OK,Windel plus,Windel plus,"['ipratropium', 'salbutamol']","['ipratropium', 'salbutamol']",brand,e-Windel Plus,False,0.18181818181818182,correct,correct
+R_081,81,2,OK,Bislol,Bislol,['bisoprolol'],['bisoprolol'],brand,BISLOL,True,0.0,correct,correct
+R_081,81,3,OK,Rosuva,Rosuva,['rosuvastatin'],['rosuvastatin'],brand,Rosuva lomy,False,0.8333333333333334,correct,correct
+R_081,81,5,OK,Febus,Febus,['febuxostat'],['febuxostat'],brand,FEBUS,True,0.0,correct,correct
+R_081,81,6,OK,KCL,KCL,['potassium chloride'],['potassium chloride'],generic,KCL,True,0.0,correct,correct
+R_081,81,7,OK,Anclog,Anclog,['clopidogrel'],['clopidogrel'],brand,ANCLOG,True,0.0,correct,correct
+R_081,81,8,OK,Domperidone,Domperidone,,['domperidone'],generic,Domperidone 10mg,True,0.0,flag,correct
+R_082,82,2,OK,Bislol,Bislol,['bisoprolol'],['bisoprolol'],brand,BISLOL,True,0.0,correct,correct
+R_082,82,3,OK,Rosuva,Rosuva,['rosuvastatin'],['rosuvastatin'],brand,ROSUVA,True,0.0,correct,correct
+R_082,82,5,OK,Febus,Febus,['febuxostat'],['febuxostat'],brand,FEBUS,True,0.0,correct,correct
+R_082,82,6,OK,Anclog,Anclog,['clopidogrel'],['clopidogrel'],brand,ANCLOG,True,0.0,correct,correct
+R_082,82,7,OK,Domin,Domin,['domperidone'],['domperidone'],brand,DOMIN,True,0.0,correct,correct
+R_082,82,8,OK,Omep,Omep,['omeprazole'],['omeprazole'],brand,OMEP,True,0.0,correct,correct
+R_082,82,9,OK,Lyric,Lyric,['pregabalin'],['pregabalin'],brand,Lyric,True,0.0,correct,correct
+R_083,83,1,OK,Ceftriaxone,Ceftriaxone,,['ceftriaxone'],generic,Ceftriaxone,True,0.0,flag,correct
+R_083,83,10,OK,Lasix,Lasix,['furosemide'],['furosemide'],brand,Lasix,True,0.0,correct,correct
+R_083,83,2,OK,Moxibac,Moxibac,['moxifloxacin'],['moxifloxacin'],brand,moxibac,True,0.0,correct,correct
+R_083,83,3,OK,Optimox,Optimox,['moxifloxacin'],['moxifloxacin'],brand,Optimax,False,0.14285714285714285,correct,flag
+R_083,83,4,OK,Actrapid R,Actrapid R,['insulin'],['insulin'],brand_fuzzy,Actrapid R,True,0.0,correct,correct
+R_083,83,6,OK,Actrapid R,Actrapid R,['insulin'],['insulin'],brand_fuzzy,Actrapid R,True,0.0,correct,correct
+R_083,83,8,OK,Omeprazole,Omeprazole,['omeprazole'],['omeprazole'],brand,Omeprazole,True,0.0,correct,correct
+R_084,84,1,OK,Cef-3,Cef-3,['cefixime'],['cefixime'],brand,CEF-3,True,0.0,correct,correct
+R_084,84,2,OK,Dicaltrol plus,Dicaltrol plus,"['calcitriol', 'calcium']","['calcitriol', 'calcium']",brand,DICALTROL PLUS,True,0.0,correct,correct
+R_084,84,3,OK,Famotid,Famotid,['famotidine'],['famotidine'],brand,FAMOTID,True,0.0,correct,correct
+R_084,84,4,OK,Cortan,Cortan,['prednisolone'],['prednisolone'],brand,CORTAN,True,0.0,correct,correct
+R_009,9,1,OK,Urodart,Urodart,['dutasteride'],['dutasteride'],brand,Urodart,True,0.0,correct,correct
+R_009,9,5,OK,Methicol,Methicol,['mecobalamin'],['mecobalamin'],brand,Methicol,True,0.0,correct,correct

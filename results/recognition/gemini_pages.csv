@@ -1,0 +1,499 @@
+rx_id,position,crop_path,vlm_text,model
+R_001,1,data/interim/crops/rx001_01.png,Fodesil,gemini-3.5-flash-lite
+R_001,2,data/interim/crops/rx001_02.png,Methotrex,gemini-3.5-flash-lite
+R_001,3,data/interim/crops/rx001_03.png,Folita,gemini-3.5-flash-lite
+R_001,4,data/interim/crops/rx001_04.png,Neuroforte,gemini-3.5-flash-lite
+R_001,5,data/interim/crops/rx001_05.png,Alcer,gemini-3.5-flash-lite
+R_002,1,data/interim/crops/rx002_01.png,Azonox,gemini-3.5-flash-lite
+R_002,2,data/interim/crops/rx002_02.png,Alfac,gemini-3.5-flash-lite
+R_002,3,data/interim/crops/rx002_03.png,Nuliza Creem,gemini-3.5-flash-lite
+R_003,1,data/interim/crops/rx003_01.png,Flacort,gemini-3.5-flash-lite
+R_003,2,data/interim/crops/rx003_02.png,Maxima,gemini-3.5-flash-lite
+R_003,3,data/interim/crops/rx003_03.png,Aleef,gemini-3.5-flash-lite
+R_003,4,data/interim/crops/rx003_04.png,Xerosoft omt,gemini-3.5-flash-lite
+R_003,5,data/interim/crops/rx003_05.png,Etex cream,gemini-3.5-flash-lite
+R_004,1,data/interim/crops/rx004_01.png,Fiad,gemini-3.5-flash-lite
+R_005,1,data/interim/crops/rx005_01.png,Rifax,gemini-3.5-flash-lite
+R_005,2,data/interim/crops/rx005_02.png,Rostor SR,gemini-3.5-flash-lite
+R_005,3,data/interim/crops/rx005_03.png,finix 20,gemini-3.5-flash-lite
+R_005,4,data/interim/crops/rx005_04.png,flxunf,gemini-3.5-flash-lite
+R_006,1,data/interim/crops/rx006_01.png,Itragen,gemini-3.5-flash-lite
+R_006,2,data/interim/crops/rx006_02.png,Mee,gemini-3.5-flash-lite
+R_006,3,data/interim/crops/rx006_03.png,Durant,gemini-3.5-flash-lite
+R_006,4,data/interim/crops/rx006_04.png,Lucifer,gemini-3.5-flash-lite
+R_007,1,data/interim/crops/rx007_01.png,Zimax,gemini-3.5-flash-lite
+R_007,2,data/interim/crops/rx007_02.png,Itta,gemini-3.5-flash-lite
+R_007,3,data/interim/crops/rx007_03.png,Progut Mups,gemini-3.5-flash-lite
+R_007,4,data/interim/crops/rx007_04.png,Alben-DS,gemini-3.5-flash-lite
+R_007,5,data/interim/crops/rx007_05.png,Dancel shampoo,gemini-3.5-flash-lite
+R_007,6,data/interim/crops/rx007_06.png,xydil,gemini-3.5-flash-lite
+R_008,1,data/interim/crops/rx008_01.png,BETACAP TR,gemini-3.5-flash-lite
+R_008,2,data/interim/crops/rx008_02.png,VALEX,gemini-3.5-flash-lite
+R_008,3,data/interim/crops/rx008_03.png,MIGREX,gemini-3.5-flash-lite
+R_008,4,data/interim/crops/rx008_04.png,DEFLUX,gemini-3.5-flash-lite
+R_008,5,data/interim/crops/rx008_05.png,MAXPRO,gemini-3.5-flash-lite
+R_009,1,data/interim/crops/rx009_01.png,Urodart,gemini-3.5-flash-lite
+R_009,2,data/interim/crops/rx009_02.png,Floriz,gemini-3.5-flash-lite
+R_009,3,data/interim/crops/rx009_03.png,D-Rise,gemini-3.5-flash-lite
+R_009,4,data/interim/crops/rx009_04.png,D- Rise,gemini-3.5-flash-lite
+R_009,5,data/interim/crops/rx009_05.png,Methicol,gemini-3.5-flash-lite
+R_009,6,data/interim/crops/rx009_06.png,Veikin,gemini-3.5-flash-lite
+R_010,1,data/interim/crops/rx010_01.png,Nabumet,gemini-3.5-flash-lite
+R_010,2,data/interim/crops/rx010_02.png,Otheta,gemini-3.5-flash-lite
+R_010,3,data/interim/crops/rx010_03.png,Soimp TS,gemini-3.5-flash-lite
+R_011,1,data/interim/crops/rx011_01.png,Trego ointment,gemini-3.5-flash-lite
+R_011,2,data/interim/crops/rx011_02.png,Naprox,gemini-3.5-flash-lite
+R_011,3,data/interim/crops/rx011_03.png,Amit-40,gemini-3.5-flash-lite
+R_012,1,data/interim/crops/rx012_01.png,Rosuva,gemini-3.5-flash-lite
+R_012,2,data/interim/crops/rx012_02.png,Epitra '5,gemini-3.5-flash-lite
+R_012,3,data/interim/crops/rx012_03.png,Vit E,gemini-3.5-flash-lite
+R_012,4,data/interim/crops/rx012_04.png,Nexcital,gemini-3.5-flash-lite
+R_012,5,data/interim/crops/rx012_05.png,Reef,gemini-3.5-flash-lite
+R_013,1,data/interim/crops/rx013_01.png,Solivo,gemini-3.5-flash-lite
+R_013,2,data/interim/crops/rx013_02.png,Coval 130,gemini-3.5-flash-lite
+R_013,3,data/interim/crops/rx013_03.png,B-126,gemini-3.5-flash-lite
+R_013,4,data/interim/crops/rx013_04.png,Calcirol,gemini-3.5-flash-lite
+R_014,1,data/interim/crops/rx014_01.png,Axicet plus,gemini-3.5-flash-lite
+R_014,2,data/interim/crops/rx014_02.png,Tinalbil Rey,gemini-3.5-flash-lite
+R_014,3,data/interim/crops/rx014_03.png,Trilocham,gemini-3.5-flash-lite
+R_014,4,data/interim/crops/rx014_04.png,Doxoven,gemini-3.5-flash-lite
+R_015,1,data/interim/crops/rx015_01.png,Endoscopy,gemini-3.5-flash-lite
+R_015,2,data/interim/crops/rx015_02.png,colonoscopy,gemini-3.5-flash-lite
+R_016,1,data/interim/crops/rx016_01.png,Timax,gemini-3.5-flash-lite
+R_016,2,data/interim/crops/rx016_02.png,infornil,gemini-3.5-flash-lite
+R_016,3,data/interim/crops/rx016_03.png,pomlo,gemini-3.5-flash-lite
+R_016,4,data/interim/crops/rx016_04.png,Olonex 5,gemini-3.5-flash-lite
+R_017,1,data/interim/crops/rx017_01.png,Kidnex,gemini-3.5-flash-lite
+R_017,2,data/interim/crops/rx017_02.png,Histacurin,gemini-3.5-flash-lite
+R_017,3,data/interim/crops/rx017_03.png,Diprosal lotion,gemini-3.5-flash-lite
+R_018,1,data/interim/crops/rx018_01.png,Cephradin,gemini-3.5-flash-lite
+R_018,2,data/interim/crops/rx018_02.png,pantonic,gemini-3.5-flash-lite
+R_018,3,data/interim/crops/rx018_03.png,Fexo,gemini-3.5-flash-lite
+R_018,4,data/interim/crops/rx018_04.png,Scabo,gemini-3.5-flash-lite
+R_019,1,data/interim/crops/rx019_01.png,Xinc-B,gemini-3.5-flash-lite
+R_019,2,data/interim/crops/rx019_02.png,calcium,gemini-3.5-flash-lite
+R_019,3,data/interim/crops/rx019_03.png,Domin,gemini-3.5-flash-lite
+R_020,1,data/interim/crops/rx020_01.png,Abetis,gemini-3.5-flash-lite
+R_020,2,data/interim/crops/rx020_02.png,Amdocal,gemini-3.5-flash-lite
+R_020,3,data/interim/crops/rx020_03.png,Indever,gemini-3.5-flash-lite
+R_020,4,data/interim/crops/rx020_04.png,Menaril,gemini-3.5-flash-lite
+R_020,5,data/interim/crops/rx020_05.png,Revert,gemini-3.5-flash-lite
+R_021,1,data/interim/crops/rx021_01.png,AZ 500,gemini-3.5-flash-lite
+R_021,2,data/interim/crops/rx021_02.png,P/C,gemini-3.5-flash-lite
+R_021,3,data/interim/crops/rx021_03.png,Pantopronic,gemini-3.5-flash-lite
+R_021,4,data/interim/crops/rx021_04.png,Fexadin,gemini-3.5-flash-lite
+R_022,1,data/interim/crops/rx022_01.png,Xinc B,gemini-3.5-flash-lite
+R_022,2,data/interim/crops/rx022_02.png,NAPA,gemini-3.5-flash-lite
+R_022,3,data/interim/crops/rx022_03.png,VISET,gemini-3.5-flash-lite
+R_022,4,data/interim/crops/rx022_04.png,Imax C 20,gemini-3.5-flash-lite
+R_022,5,data/interim/crops/rx022_05.png,OROFRESHA,gemini-3.5-flash-lite
+R_022,6,data/interim/crops/rx022_06.png,MYCON ORAL GEL,gemini-3.5-flash-lite
+R_023,1,data/interim/crops/rx023_01.png,Ace,gemini-3.5-flash-lite
+R_023,2,data/interim/crops/rx023_02.png,Napa,gemini-3.5-flash-lite
+R_023,3,data/interim/crops/rx023_03.png,Thynglata,gemini-3.5-flash-lite
+R_024,1,data/interim/crops/rx024_01.png,LINZOLID,gemini-3.5-flash-lite
+R_024,2,data/interim/crops/rx024_02.png,PANTLD,gemini-3.5-flash-lite
+R_025,1,data/interim/crops/rx025_01.png,Levipil,gemini-3.5-flash-lite
+R_026,1,data/interim/crops/rx026_01.png,solas 100,gemini-3.5-flash-lite
+R_026,2,data/interim/crops/rx026_02.png,Alveo,gemini-3.5-flash-lite
+R_026,3,data/interim/crops/rx026_03.png,Thyzerol,gemini-3.5-flash-lite
+R_027,1,data/interim/crops/rx027_01.png,Floromox-D,gemini-3.5-flash-lite
+R_027,2,data/interim/crops/rx027_02.png,Tearfresh DM gel,gemini-3.5-flash-lite
+R_027,3,data/interim/crops/rx027_03.png,Ondever 10,gemini-3.5-flash-lite
+R_027,4,data/interim/crops/rx027_04.png,noréum 10,gemini-3.5-flash-lite
+R_027,5,data/interim/crops/rx027_05.png,omnridon,gemini-3.5-flash-lite
+R_027,6,data/interim/crops/rx027_06.png,Renova,gemini-3.5-flash-lite
+R_027,7,data/interim/crops/rx027_07.png,Tufnil,gemini-3.5-flash-lite
+R_028,1,data/interim/crops/rx028_01.png,Amoxi'cll,gemini-3.5-flash-lite
+R_028,2,data/interim/crops/rx028_02.png,feros-12,gemini-3.5-flash-lite
+R_029,1,data/interim/crops/rx029_01.png,DNS,gemini-3.5-flash-lite
+R_029,2,data/interim/crops/rx029_02.png,Napa,gemini-3.5-flash-lite
+R_029,3,data/interim/crops/rx029_03.png,Napa,gemini-3.5-flash-lite
+R_029,4,data/interim/crops/rx029_04.png,5% DNS,gemini-3.5-flash-lite
+R_030,1,data/interim/crops/rx030_01.png,Tazid,gemini-3.5-flash-lite
+R_030,2,data/interim/crops/rx030_02.png,ORS,gemini-3.5-flash-lite
+R_030,3,data/interim/crops/rx030_03.png,Napa,gemini-3.5-flash-lite
+R_030,4,data/interim/crops/rx030_04.png,Histal,gemini-3.5-flash-lite
+R_031,1,data/interim/crops/rx031_01.png,DA,gemini-3.5-flash-lite
+R_031,2,data/interim/crops/rx031_02.png,ceftazidime,gemini-3.5-flash-lite
+R_031,3,data/interim/crops/rx031_03.png,kacin,gemini-3.5-flash-lite
+R_031,4,data/interim/crops/rx031_04.png,K-One,gemini-3.5-flash-lite
+R_031,5,data/interim/crops/rx031_05.png,Filin,gemini-3.5-flash-lite
+R_032,1,data/interim/crops/rx032_01.png,Penvik,gemini-3.5-flash-lite
+R_032,2,data/interim/crops/rx032_02.png,Furzoclav,gemini-3.5-flash-lite
+R_032,3,data/interim/crops/rx032_03.png,Lasix,gemini-3.5-flash-lite
+R_033,1,data/interim/crops/rx033_01.png,NP Suniton,gemini-3.5-flash-lite
+R_033,2,data/interim/crops/rx033_02.png,10% DA (4ml),gemini-3.5-flash-lite
+R_033,3,data/interim/crops/rx033_03.png,Electrodex-10,gemini-3.5-flash-lite
+R_033,4,data/interim/crops/rx033_04.png,ceftazidime,gemini-3.5-flash-lite
+R_033,5,data/interim/crops/rx033_05.png,Amikacin,gemini-3.5-flash-lite
+R_033,6,data/interim/crops/rx033_06.png,eI-provx,gemini-3.5-flash-lite
+R_033,7,data/interim/crops/rx033_07.png,solo nasal drop,gemini-3.5-flash-lite
+R_033,8,data/interim/crops/rx033_08.png,nostrils,gemini-3.5-flash-lite
+R_034,1,data/interim/crops/rx034_01.png,St. Dns,gemini-3.5-flash-lite
+R_034,2,data/interim/crops/rx034_02.png,1200ml IV @ 20 drops/min over,gemini-3.5-flash-lite
+R_034,3,data/interim/crops/rx034_03.png,napa,gemini-3.5-flash-lite
+R_034,4,data/interim/crops/rx034_04.png,nebulization e 3% nacl 3ml,gemini-3.5-flash-lite
+R_035,1,data/interim/crops/rx035_01.png,5% DNS,gemini-3.5-flash-lite
+R_035,2,data/interim/crops/rx035_02.png,Omeprazole,gemini-3.5-flash-lite
+R_035,3,data/interim/crops/rx035_03.png,Algin,gemini-3.5-flash-lite
+R_036,1,data/interim/crops/rx036_01.png,CEFTRIAXONE,gemini-3.5-flash-lite
+R_036,2,data/interim/crops/rx036_02.png,Napa,gemini-3.5-flash-lite
+R_036,3,data/interim/crops/rx036_03.png,Napa,gemini-3.5-flash-lite
+R_036,4,data/interim/crops/rx036_04.png,sedil,gemini-3.5-flash-lite
+R_037,1,data/interim/crops/rx037_01.png,NG tube feeding (F-75),gemini-3.5-flash-lite
+R_037,2,data/interim/crops/rx037_02.png,Calistin,gemini-3.5-flash-lite
+R_037,3,data/interim/crops/rx037_03.png,Omastin,gemini-3.5-flash-lite
+R_037,4,data/interim/crops/rx037_04.png,Irocef,gemini-3.5-flash-lite
+R_037,5,data/interim/crops/rx037_05.png,Napa,gemini-3.5-flash-lite
+R_037,6,data/interim/crops/rx037_06.png,Bicozin,gemini-3.5-flash-lite
+R_037,7,data/interim/crops/rx037_07.png,Bo,gemini-3.5-flash-lite
+R_037,8,data/interim/crops/rx037_08.png,Tri-hexy,gemini-3.5-flash-lite
+R_037,9,data/interim/crops/rx037_09.png,Nystat drop,gemini-3.5-flash-lite
+R_037,10,data/interim/crops/rx037_10.png,Micosal gel,gemini-3.5-flash-lite
+R_037,11,data/interim/crops/rx037_11.png,Monitor vitals,gemini-3.5-flash-lite
+R_038,1,data/interim/crops/rx038_01.png,Inf 5%DNS (500mL,gemini-3.5-flash-lite
+R_038,2,data/interim/crops/rx038_02.png,I V @ 30 gtt/min,gemini-3.5-flash-lite
+R_038,3,data/interim/crops/rx038_03.png,ciprofloxacin,gemini-3.5-flash-lite
+R_038,4,data/interim/crops/rx038_04.png,Emiotat,gemini-3.5-flash-lite
+R_038,5,data/interim/crops/rx038_05.png,ORS-N,gemini-3.5-flash-lite
+R_038,6,data/interim/crops/rx038_06.png,Napa,gemini-3.5-flash-lite
+R_038,7,data/interim/crops/rx038_07.png,Nebulization c 3% NaCl (3mL),gemini-3.5-flash-lite
+R_038,8,data/interim/crops/rx038_08.png,Norosol Nasal Drops,gemini-3.5-flash-lite
+R_039,1,data/interim/crops/rx039_01.png,Napa,gemini-3.5-flash-lite
+R_039,2,data/interim/crops/rx039_02.png,ceftriaxone,gemini-3.5-flash-lite
+R_040,1,data/interim/crops/rx040_01.png,5% DNS,gemini-3.5-flash-lite
+R_040,2,data/interim/crops/rx040_02.png,ceftriaxone,gemini-3.5-flash-lite
+R_040,3,data/interim/crops/rx040_03.png,Emistat,gemini-3.5-flash-lite
+R_040,4,data/interim/crops/rx040_04.png,Algin,gemini-3.5-flash-lite
+R_041,1,data/interim/crops/rx041_01.png,cholera saline,gemini-3.5-flash-lite
+R_041,2,data/interim/crops/rx041_02.png,Xinc,gemini-3.5-flash-lite
+R_041,3,data/interim/crops/rx041_03.png,ORS,gemini-3.5-flash-lite
+R_041,4,data/interim/crops/rx041_04.png,Emistal,gemini-3.5-flash-lite
+R_041,5,data/interim/crops/rx041_05.png,Napa,gemini-3.5-flash-lite
+R_041,6,data/interim/crops/rx041_06.png,Cholera saline,gemini-3.5-flash-lite
+R_042,1,data/interim/crops/rx042_01.png,Moxaclav,gemini-3.5-flash-lite
+R_042,2,data/interim/crops/rx042_02.png,lasix,gemini-3.5-flash-lite
+R_042,3,data/interim/crops/rx042_03.png,Budesonide,gemini-3.5-flash-lite
+R_042,4,data/interim/crops/rx042_04.png,Sulprex,gemini-3.5-flash-lite
+R_042,5,data/interim/crops/rx042_05.png,Hintacin,gemini-3.5-flash-lite
+R_042,6,data/interim/crops/rx042_06.png,Calbo-D,gemini-3.5-flash-lite
+R_042,7,data/interim/crops/rx042_07.png,B-complex,gemini-3.5-flash-lite
+R_042,8,data/interim/crops/rx042_08.png,Costan,gemini-3.5-flash-lite
+R_042,9,data/interim/crops/rx042_09.png,famotacle,gemini-3.5-flash-lite
+R_043,1,data/interim/crops/rx043_01.png,PDO,gemini-3.5-flash-lite
+R_043,2,data/interim/crops/rx043_02.png,ceftriaxone,gemini-3.5-flash-lite
+R_043,3,data/interim/crops/rx043_03.png,Lasix,gemini-3.5-flash-lite
+R_043,4,data/interim/crops/rx043_04.png,Atova,gemini-3.5-flash-lite
+R_043,5,data/interim/crops/rx043_05.png,Nifin,gemini-3.5-flash-lite
+R_043,6,data/interim/crops/rx043_06.png,Alphapness,gemini-3.5-flash-lite
+R_043,7,data/interim/crops/rx043_07.png,Enaril,gemini-3.5-flash-lite
+R_043,8,data/interim/crops/rx043_08.png,Histacin,gemini-3.5-flash-lite
+R_043,9,data/interim/crops/rx043_09.png,Luli 201,gemini-3.5-flash-lite
+R_043,10,data/interim/crops/rx043_10.png,Elimate plus lotion,gemini-3.5-flash-lite
+R_044,1,data/interim/crops/rx044_01.png,EMISTAT,gemini-3.5-flash-lite
+R_044,2,data/interim/crops/rx044_02.png,I/V,gemini-3.5-flash-lite
+R_044,3,data/interim/crops/rx044_03.png,P-NAPA,gemini-3.5-flash-lite
+R_044,4,data/interim/crops/rx044_04.png,TSF P/O,gemini-3.5-flash-lite
+R_044,5,data/interim/crops/rx044_05.png,HISTACIN,gemini-3.5-flash-lite
+R_044,6,data/interim/crops/rx044_06.png,Norsol,gemini-3.5-flash-lite
+R_044,7,data/interim/crops/rx044_07.png,DNS,gemini-3.5-flash-lite
+R_044,8,data/interim/crops/rx044_08.png,dros,gemini-3.5-flash-lite
+R_044,9,data/interim/crops/rx044_09.png,pump,gemini-3.5-flash-lite
+R_044,10,data/interim/crops/rx044_10.png,IVF,gemini-3.5-flash-lite
+R_045,1,data/interim/crops/rx045_01.png,NPO,gemini-3.5-flash-lite
+R_045,2,data/interim/crops/rx045_02.png,NP-OP Suction SOS,gemini-3.5-flash-lite
+R_045,3,data/interim/crops/rx045_03.png,DNS,gemini-3.5-flash-lite
+R_045,4,data/interim/crops/rx045_04.png,ceftriaxone,gemini-3.5-flash-lite
+R_045,5,data/interim/crops/rx045_05.png,Nebulization c 3% Nael 4 hourly,gemini-3.5-flash-lite
+R_045,6,data/interim/crops/rx045_06.png,Norsol,gemini-3.5-flash-lite
+R_046,1,data/interim/crops/rx046_01.png,NAPA,gemini-3.5-flash-lite
+R_046,2,data/interim/crops/rx046_02.png,NAPA,gemini-3.5-flash-lite
+R_046,3,data/interim/crops/rx046_03.png,Sedil,gemini-3.5-flash-lite
+R_047,1,data/interim/crops/rx047_01.png,Diet-EOF,gemini-3.5-flash-lite
+R_047,2,data/interim/crops/rx047_02.png,vit D,gemini-3.5-flash-lite
+R_048,1,data/interim/crops/rx048_01.png,diet,gemini-3.5-flash-lite
+R_048,2,data/interim/crops/rx048_02.png,5% DNS (432 ml) I/V,gemini-3.5-flash-lite
+R_048,3,data/interim/crops/rx048_03.png,Meropenem,gemini-3.5-flash-lite
+R_048,4,data/interim/crops/rx048_04.png,Vancomycin,gemini-3.5-flash-lite
+R_048,5,data/interim/crops/rx048_05.png,Omeprazole,gemini-3.5-flash-lite
+R_048,6,data/interim/crops/rx048_06.png,Plc,gemini-3.5-flash-lite
+R_048,7,data/interim/crops/rx048_07.png,Windel plus,gemini-3.5-flash-lite
+R_048,8,data/interim/crops/rx048_08.png,Emistat,gemini-3.5-flash-lite
+R_049,1,data/interim/crops/rx049_01.png,OP-NP Suction,gemini-3.5-flash-lite
+R_049,2,data/interim/crops/rx049_02.png,5% DNS (480 ml),gemini-3.5-flash-lite
+R_049,3,data/interim/crops/rx049_03.png,ceftriaxone,gemini-3.5-flash-lite
+R_049,4,data/interim/crops/rx049_04.png,4.8ml,gemini-3.5-flash-lite
+R_049,5,data/interim/crops/rx049_05.png,Solonasal drop,gemini-3.5-flash-lite
+R_049,6,data/interim/crops/rx049_06.png,Ace,gemini-3.5-flash-lite
+R_050,1,data/interim/crops/rx050_01.png,Diet,gemini-3.5-flash-lite
+R_050,2,data/interim/crops/rx050_02.png,Emistat,gemini-3.5-flash-lite
+R_050,3,data/interim/crops/rx050_03.png,Syp Zinc,gemini-3.5-flash-lite
+R_051,1,data/interim/crops/rx051_01.png,"Diet - NPO, TFO",gemini-3.5-flash-lite
+R_051,2,data/interim/crops/rx051_02.png,5% DNS,gemini-3.5-flash-lite
+R_051,3,data/interim/crops/rx051_03.png,Sedil,gemini-3.5-flash-lite
+R_051,4,data/interim/crops/rx051_04.png,Napa,gemini-3.5-flash-lite
+R_051,5,data/interim/crops/rx051_05.png,Napa,gemini-3.5-flash-lite
+R_052,1,data/interim/crops/rx052_01.png,DNS,gemini-3.5-flash-lite
+R_052,2,data/interim/crops/rx052_02.png,ceftriaxone,gemini-3.5-flash-lite
+R_052,3,data/interim/crops/rx052_03.png,Solonasal drop,gemini-3.5-flash-lite
+R_052,4,data/interim/crops/rx052_04.png,Dncp.Ace,gemini-3.5-flash-lite
+R_053,1,data/interim/crops/rx053_01.png,OP-NP suction,gemini-3.5-flash-lite
+R_053,2,data/interim/crops/rx053_02.png,5% DNS (480 ml),gemini-3.5-flash-lite
+R_053,3,data/interim/crops/rx053_03.png,Ceftriaxone,gemini-3.5-flash-lite
+R_053,4,data/interim/crops/rx053_04.png,Solonasal drop,gemini-3.5-flash-lite
+R_053,5,data/interim/crops/rx053_05.png,Drop. Ace,gemini-3.5-flash-lite
+R_054,1,data/interim/crops/rx054_01.png,5% DNS (234 mL),gemini-3.5-flash-lite
+R_054,2,data/interim/crops/rx054_02.png,IV,gemini-3.5-flash-lite
+R_054,3,data/interim/crops/rx054_03.png,Emistat,gemini-3.5-flash-lite
+R_054,4,data/interim/crops/rx054_04.png,Napa,gemini-3.5-flash-lite
+R_054,5,data/interim/crops/rx054_05.png,Napa,gemini-3.5-flash-lite
+R_055,1,data/interim/crops/rx055_01.png,DNS,gemini-3.5-flash-lite
+R_055,2,data/interim/crops/rx055_02.png,Tazid,gemini-3.5-flash-lite
+R_055,3,data/interim/crops/rx055_03.png,Kaein,gemini-3.5-flash-lite
+R_055,4,data/interim/crops/rx055_04.png,Nonsol,gemini-3.5-flash-lite
+R_055,5,data/interim/crops/rx055_05.png,Nebulization with 3% NaCl,gemini-3.5-flash-lite
+R_055,6,data/interim/crops/rx055_06.png,Napa,gemini-3.5-flash-lite
+R_056,1,data/interim/crops/rx056_01.png,Diet-Regular (Fluid rich),gemini-3.5-flash-lite
+R_056,2,data/interim/crops/rx056_02.png,DNS,gemini-3.5-flash-lite
+R_056,3,data/interim/crops/rx056_03.png,Napa,gemini-3.5-flash-lite
+R_056,4,data/interim/crops/rx056_04.png,Napa,gemini-3.5-flash-lite
+R_056,5,data/interim/crops/rx056_05.png,f.5% DNS,gemini-3.5-flash-lite
+R_056,6,data/interim/crops/rx056_06.png,I/V @ 29 Mdrops/min,gemini-3.5-flash-lite
+R_056,7,data/interim/crops/rx056_07.png,5% DNS,gemini-3.5-flash-lite
+R_057,1,data/interim/crops/rx057_01.png,Ecosprin,gemini-3.5-flash-lite
+R_057,2,data/interim/crops/rx057_02.png,Lopincl,gemini-3.5-flash-lite
+R_057,3,data/interim/crops/rx057_03.png,Atova,gemini-3.5-flash-lite
+R_057,4,data/interim/crops/rx057_04.png,Cotson,gemini-3.5-flash-lite
+R_057,5,data/interim/crops/rx057_05.png,Moxaclav,gemini-3.5-flash-lite
+R_057,6,data/interim/crops/rx057_06.png,Ivoprex,gemini-3.5-flash-lite
+R_057,7,data/interim/crops/rx057_07.png,Osartil,gemini-3.5-flash-lite
+R_057,8,data/interim/crops/rx057_08.png,Pantorix,gemini-3.5-flash-lite
+R_057,9,data/interim/crops/rx057_09.png,GTN SR,gemini-3.5-flash-lite
+R_057,10,data/interim/crops/rx057_10.png,Pethidine,gemini-3.5-flash-lite
+R_057,11,data/interim/crops/rx057_11.png,Emistat,gemini-3.5-flash-lite
+R_058,1,data/interim/crops/rx058_01.png,Diet - Normal,gemini-3.5-flash-lite
+R_058,2,data/interim/crops/rx058_02.png,Naproxen,gemini-3.5-flash-lite
+R_058,3,data/interim/crops/rx058_03.png,Omeprazole,gemini-3.5-flash-lite
+R_058,4,data/interim/crops/rx058_04.png,PIC,gemini-3.5-flash-lite
+R_058,5,data/interim/crops/rx058_05.png,Emistat,gemini-3.5-flash-lite
+R_058,6,data/interim/crops/rx058_06.png,Omeprazole,gemini-3.5-flash-lite
+R_058,7,data/interim/crops/rx058_07.png,Algin,gemini-3.5-flash-lite
+R_059,1,data/interim/crops/rx059_01.png,Xetril (0.5 mg),gemini-3.5-flash-lite
+R_060,1,data/interim/crops/rx060_01.png,Diet - Liquid,gemini-3.5-flash-lite
+R_060,2,data/interim/crops/rx060_02.png,Ecosprin,gemini-3.5-flash-lite
+R_060,3,data/interim/crops/rx060_03.png,Clopid,gemini-3.5-flash-lite
+R_060,4,data/interim/crops/rx060_04.png,Tiginor,gemini-3.5-flash-lite
+R_060,5,data/interim/crops/rx060_05.png,Bistol,gemini-3.5-flash-lite
+R_060,6,data/interim/crops/rx060_06.png,Nidocard RTD,gemini-3.5-flash-lite
+R_060,7,data/interim/crops/rx060_07.png,Ramace,gemini-3.5-flash-lite
+R_060,8,data/interim/crops/rx060_08.png,Cardinex,gemini-3.5-flash-lite
+R_060,9,data/interim/crops/rx060_09.png,pethidine,gemini-3.5-flash-lite
+R_060,10,data/interim/crops/rx060_10.png,Emistat,gemini-3.5-flash-lite
+R_060,11,data/interim/crops/rx060_11.png,Pantobex,gemini-3.5-flash-lite
+R_060,12,data/interim/crops/rx060_12.png,Pandura,gemini-3.5-flash-lite
+R_061,1,data/interim/crops/rx061_01.png,Haloprid 5mg,gemini-3.5-flash-lite
+R_061,2,data/interim/crops/rx061_02.png,Perkinil,gemini-3.5-flash-lite
+R_061,3,data/interim/crops/rx061_03.png,Sedil,gemini-3.5-flash-lite
+R_061,4,data/interim/crops/rx061_04.png,Epilim Chrono,gemini-3.5-flash-lite
+R_061,5,data/interim/crops/rx061_05.png,Multivitamin,gemini-3.5-flash-lite
+R_061,6,data/interim/crops/rx061_06.png,Omeprazole,gemini-3.5-flash-lite
+R_062,1,data/interim/crops/rx062_01.png,Diet - Normal,gemini-3.5-flash-lite
+R_062,2,data/interim/crops/rx062_02.png,Perkinil,gemini-3.5-flash-lite
+R_062,3,data/interim/crops/rx062_03.png,Lozium,gemini-3.5-flash-lite
+R_062,4,data/interim/crops/rx062_04.png,Motigut,gemini-3.5-flash-lite
+R_062,5,data/interim/crops/rx062_05.png,omeprazole,gemini-3.5-flash-lite
+R_062,6,data/interim/crops/rx062_06.png,Avolac,gemini-3.5-flash-lite
+R_062,7,data/interim/crops/rx062_07.png,Glysyp,gemini-3.5-flash-lite
+R_063,1,data/interim/crops/rx063_01.png,Sizonil,gemini-3.5-flash-lite
+R_063,2,data/interim/crops/rx063_02.png,Tripan,gemini-3.5-flash-lite
+R_064,1,data/interim/crops/rx064_01.png,Diet : Normal,gemini-3.5-flash-lite
+R_064,2,data/interim/crops/rx064_02.png,Halopid,gemini-3.5-flash-lite
+R_064,3,data/interim/crops/rx064_03.png,Perkinil,gemini-3.5-flash-lite
+R_064,4,data/interim/crops/rx064_04.png,Sedil,gemini-3.5-flash-lite
+R_064,5,data/interim/crops/rx064_05.png,Epilim Chrono,gemini-3.5-flash-lite
+R_064,6,data/interim/crops/rx064_06.png,Multivitamin,gemini-3.5-flash-lite
+R_064,7,data/interim/crops/rx064_07.png,omeprazole,gemini-3.5-flash-lite
+R_065,1,data/interim/crops/rx065_01.png,Diet,gemini-3.5-flash-lite
+R_065,2,data/interim/crops/rx065_02.png,Halopid,gemini-3.5-flash-lite
+R_065,3,data/interim/crops/rx065_03.png,Perhinil,gemini-3.5-flash-lite
+R_065,4,data/interim/crops/rx065_04.png,Sedil,gemini-3.5-flash-lite
+R_065,5,data/interim/crops/rx065_05.png,Epilim Chrono,gemini-3.5-flash-lite
+R_065,6,data/interim/crops/rx065_06.png,Multivitamin,gemini-3.5-flash-lite
+R_065,7,data/interim/crops/rx065_07.png,omeprazole,gemini-3.5-flash-lite
+R_066,1,data/interim/crops/rx066_01.png,Ariprex,gemini-3.5-flash-lite
+R_067,1,data/interim/crops/rx067_01.png,Ceftriaxone,gemini-3.5-flash-lite
+R_067,2,data/interim/crops/rx067_02.png,lasix,gemini-3.5-flash-lite
+R_067,3,data/interim/crops/rx067_03.png,Iracet,gemini-3.5-flash-lite
+R_067,4,data/interim/crops/rx067_04.png,Emistat,gemini-3.5-flash-lite
+R_067,5,data/interim/crops/rx067_05.png,Ramoril,gemini-3.5-flash-lite
+R_067,6,data/interim/crops/rx067_06.png,Reconil,gemini-3.5-flash-lite
+R_067,7,data/interim/crops/rx067_07.png,MMF,gemini-3.5-flash-lite
+R_067,8,data/interim/crops/rx067_08.png,Atova,gemini-3.5-flash-lite
+R_067,9,data/interim/crops/rx067_09.png,famotid,gemini-3.5-flash-lite
+R_067,10,data/interim/crops/rx067_10.png,PIC,gemini-3.5-flash-lite
+R_067,11,data/interim/crops/rx067_11.png,Anadol,gemini-3.5-flash-lite
+R_067,12,data/interim/crops/rx067_12.png,Solupred,gemini-3.5-flash-lite
+R_068,1,data/interim/crops/rx068_01.png,Speric,gemini-3.5-flash-lite
+R_068,2,data/interim/crops/rx068_02.png,trihexy,gemini-3.5-flash-lite
+R_068,3,data/interim/crops/rx068_03.png,Conveules,gemini-3.5-flash-lite
+R_068,4,data/interim/crops/rx068_04.png,Clonipres,gemini-3.5-flash-lite
+R_069,1,data/interim/crops/rx069_01.png,CEFTRIAXONE,gemini-3.5-flash-lite
+R_069,2,data/interim/crops/rx069_02.png,IRACET,gemini-3.5-flash-lite
+R_069,3,data/interim/crops/rx069_03.png,EMISTAT,gemini-3.5-flash-lite
+R_069,4,data/interim/crops/rx069_04.png,RAMORIL,gemini-3.5-flash-lite
+R_069,5,data/interim/crops/rx069_05.png,OMEPRAZOLE,gemini-3.5-flash-lite
+R_069,6,data/interim/crops/rx069_06.png,p/c,gemini-3.5-flash-lite
+R_069,7,data/interim/crops/rx069_07.png,100 mL N/S,gemini-3.5-flash-lite
+R_069,8,data/interim/crops/rx069_08.png,Solupred,gemini-3.5-flash-lite
+R_069,9,data/interim/crops/rx069_09.png,FOSFEN,gemini-3.5-flash-lite
+R_069,10,data/interim/crops/rx069_10.png,6 cc N/S stat,gemini-3.5-flash-lite
+R_069,11,data/interim/crops/rx069_11.png,1000 mL N/S,gemini-3.5-flash-lite
+R_069,12,data/interim/crops/rx069_12.png,FOSFEN,gemini-3.5-flash-lite
+R_070,1,data/interim/crops/rx070_01.png,CEFTRIAXONE,gemini-3.5-flash-lite
+R_070,2,data/interim/crops/rx070_02.png,TRACET,gemini-3.5-flash-lite
+R_070,3,data/interim/crops/rx070_03.png,EMISTAT,gemini-3.5-flash-lite
+R_070,4,data/interim/crops/rx070_04.png,OMEPRAZOLE,gemini-3.5-flash-lite
+R_070,5,data/interim/crops/rx070_05.png,RECONIL,gemini-3.5-flash-lite
+R_070,6,data/interim/crops/rx070_06.png,RAMORIL,gemini-3.5-flash-lite
+R_070,7,data/interim/crops/rx070_07.png,ATOVA,gemini-3.5-flash-lite
+R_070,8,data/interim/crops/rx070_08.png,P/C,gemini-3.5-flash-lite
+R_070,9,data/interim/crops/rx070_09.png,SOLUPRED,gemini-3.5-flash-lite
+R_071,1,data/interim/crops/rx071_01.png,Meropenem,gemini-3.5-flash-lite
+R_071,2,data/interim/crops/rx071_02.png,Peptid,gemini-3.5-flash-lite
+R_071,3,data/interim/crops/rx071_03.png,Lasix,gemini-3.5-flash-lite
+R_071,4,data/interim/crops/rx071_04.png,GTN,gemini-3.5-flash-lite
+R_071,5,data/interim/crops/rx071_05.png,Sodichor,gemini-3.5-flash-lite
+R_071,6,data/interim/crops/rx071_06.png,Nexovas,gemini-3.5-flash-lite
+R_071,7,data/interim/crops/rx071_07.png,Bisorcen,gemini-3.5-flash-lite
+R_071,8,data/interim/crops/rx071_08.png,Ecosprin,gemini-3.5-flash-lite
+R_071,9,data/interim/crops/rx071_09.png,Atova,gemini-3.5-flash-lite
+R_071,10,data/interim/crops/rx071_10.png,Febus,gemini-3.5-flash-lite
+R_072,1,data/interim/crops/rx072_01.png,Torbacef,gemini-3.5-flash-lite
+R_072,2,data/interim/crops/rx072_02.png,Remmo 20,gemini-3.5-flash-lite
+R_072,3,data/interim/crops/rx072_03.png,Roke 10,gemini-3.5-flash-lite
+R_072,4,data/interim/crops/rx072_04.png,voltalin,gemini-3.5-flash-lite
+R_072,5,data/interim/crops/rx072_05.png,perkinil,gemini-3.5-flash-lite
+R_072,6,data/interim/crops/rx072_06.png,Sedil,gemini-3.5-flash-lite
+R_073,1,data/interim/crops/rx073_01.png,CEFTRIAXONE,gemini-3.5-flash-lite
+R_073,2,data/interim/crops/rx073_02.png,VANCOMYCIN (1g),gemini-3.5-flash-lite
+R_073,3,data/interim/crops/rx073_03.png,VIRUX,gemini-3.5-flash-lite
+R_073,4,data/interim/crops/rx073_04.png,ROXADEX,gemini-3.5-flash-lite
+R_073,5,data/interim/crops/rx073_05.png,EMISTAT,gemini-3.5-flash-lite
+R_073,6,data/interim/crops/rx073_06.png,PARACETAMOL,gemini-3.5-flash-lite
+R_073,7,data/interim/crops/rx073_07.png,ROSU,gemini-3.5-flash-lite
+R_073,8,data/interim/crops/rx073_08.png,Telmidip,gemini-3.5-flash-lite
+R_073,9,data/interim/crops/rx073_09.png,ANCOR,gemini-3.5-flash-lite
+R_073,10,data/interim/crops/rx073_10.png,LINAX PLUS,gemini-3.5-flash-lite
+R_073,11,data/interim/crops/rx073_11.png,OMEPRAZOLE,gemini-3.5-flash-lite
+R_074,1,data/interim/crops/rx074_01.png,Neofloxin,gemini-3.5-flash-lite
+R_074,2,data/interim/crops/rx074_02.png,Filmet,gemini-3.5-flash-lite
+R_074,3,data/interim/crops/rx074_03.png,Algin,gemini-3.5-flash-lite
+R_075,1,data/interim/crops/rx075_01.png,Hartmant,gemini-3.5-flash-lite
+R_075,2,data/interim/crops/rx075_02.png,DNS,gemini-3.5-flash-lite
+R_075,3,data/interim/crops/rx075_03.png,Inj. D/A 1000 ml,gemini-3.5-flash-lite
+R_075,4,data/interim/crops/rx075_04.png,Nabulex,gemini-3.5-flash-lite
+R_075,5,data/interim/crops/rx075_05.png,Vergon,gemini-3.5-flash-lite
+R_075,6,data/interim/crops/rx075_06.png,Ceftriaxone,gemini-3.5-flash-lite
+R_075,7,data/interim/crops/rx075_07.png,Omeprazol,gemini-3.5-flash-lite
+R_075,8,data/interim/crops/rx075_08.png,Ketorolac,gemini-3.5-flash-lite
+R_075,9,data/interim/crops/rx075_09.png,voltaren,gemini-3.5-flash-lite
+R_075,10,data/interim/crops/rx075_10.png,Torbocef,gemini-3.5-flash-lite
+R_075,11,data/interim/crops/rx075_11.png,Napa,gemini-3.5-flash-lite
+R_075,12,data/interim/crops/rx075_12.png,Perkinil,gemini-3.5-flash-lite
+R_075,13,data/interim/crops/rx075_13.png,Remmo 20,gemini-3.5-flash-lite
+R_075,14,data/interim/crops/rx075_14.png,Rivo,gemini-3.5-flash-lite
+R_075,15,data/interim/crops/rx075_15.png,Rold J,gemini-3.5-flash-lite
+R_075,16,data/interim/crops/rx075_16.png,Diclofen,gemini-3.5-flash-lite
+R_075,17,data/interim/crops/rx075_17.png,volterlin,gemini-3.5-flash-lite
+R_075,18,data/interim/crops/rx075_18.png,cent 250,gemini-3.5-flash-lite
+R_076,1,data/interim/crops/rx076_01.png,ciprox,gemini-3.5-flash-lite
+R_076,2,data/interim/crops/rx076_02.png,Nexozo,gemini-3.5-flash-lite
+R_077,1,data/interim/crops/rx077_01.png,CEFTRIAXONE,gemini-3.5-flash-lite
+R_077,2,data/interim/crops/rx077_02.png,moxquin,gemini-3.5-flash-lite
+R_077,3,data/interim/crops/rx077_03.png,CLINDAMYCIN,gemini-3.5-flash-lite
+R_077,4,data/interim/crops/rx077_04.png,OMEPRAZOLE,gemini-3.5-flash-lite
+R_077,5,data/interim/crops/rx077_05.png,Diasulin RSc,gemini-3.5-flash-lite
+R_077,6,data/interim/crops/rx077_06.png,BISLOL,gemini-3.5-flash-lite
+R_077,7,data/interim/crops/rx077_07.png,ROSUVA,gemini-3.5-flash-lite
+R_077,8,data/interim/crops/rx077_08.png,Empa,gemini-3.5-flash-lite
+R_077,9,data/interim/crops/rx077_09.png,FEBUS,gemini-3.5-flash-lite
+R_077,10,data/interim/crops/rx077_10.png,KCL,gemini-3.5-flash-lite
+R_077,11,data/interim/crops/rx077_11.png,NALEPSIN,gemini-3.5-flash-lite
+R_077,12,data/interim/crops/rx077_12.png,windel Plus,gemini-3.5-flash-lite
+R_077,13,data/interim/crops/rx077_13.png,NJS,gemini-3.5-flash-lite
+R_077,14,data/interim/crops/rx077_14.png,Anelog,gemini-3.5-flash-lite
+R_077,15,data/interim/crops/rx077_15.png,Minirin Melt,gemini-3.5-flash-lite
+R_078,1,data/interim/crops/rx078_01.png,ceftriaxon,gemini-3.5-flash-lite
+R_078,2,data/interim/crops/rx078_02.png,Moxquin,gemini-3.5-flash-lite
+R_078,3,data/interim/crops/rx078_03.png,Clindamycin,gemini-3.5-flash-lite
+R_078,4,data/interim/crops/rx078_04.png,omaprazolesomg,gemini-3.5-flash-lite
+R_078,5,data/interim/crops/rx078_05.png,Diasulin,gemini-3.5-flash-lite
+R_078,6,data/interim/crops/rx078_06.png,Bisilof,gemini-3.5-flash-lite
+R_078,7,data/interim/crops/rx078_07.png,Rosuva,gemini-3.5-flash-lite
+R_078,8,data/interim/crops/rx078_08.png,EMPA,gemini-3.5-flash-lite
+R_078,9,data/interim/crops/rx078_09.png,Febus,gemini-3.5-flash-lite
+R_078,10,data/interim/crops/rx078_10.png,KCL,gemini-3.5-flash-lite
+R_078,11,data/interim/crops/rx078_11.png,Anelog,gemini-3.5-flash-lite
+R_078,12,data/interim/crops/rx078_12.png,Domporoidon,gemini-3.5-flash-lite
+R_078,13,data/interim/crops/rx078_13.png,Avorac,gemini-3.5-flash-lite
+R_078,14,data/interim/crops/rx078_14.png,Minisiri Melt,gemini-3.5-flash-lite
+R_078,15,data/interim/crops/rx078_15.png,Emistat,gemini-3.5-flash-lite
+R_078,16,data/interim/crops/rx078_16.png,Rivotril,gemini-3.5-flash-lite
+R_079,1,data/interim/crops/rx079_01.png,Maxima,gemini-3.5-flash-lite
+R_079,2,data/interim/crops/rx079_02.png,Tergolin,gemini-3.5-flash-lite
+R_079,3,data/interim/crops/rx079_03.png,Moxquin,gemini-3.5-flash-lite
+R_079,4,data/interim/crops/rx079_04.png,Nalepsin,gemini-3.5-flash-lite
+R_079,5,data/interim/crops/rx079_05.png,Term 3,gemini-3.5-flash-lite
+R_079,6,data/interim/crops/rx079_06.png,Reset,gemini-3.5-flash-lite
+R_079,7,data/interim/crops/rx079_07.png,Diasulin R,gemini-3.5-flash-lite
+R_079,8,data/interim/crops/rx079_08.png,Bigl0l,gemini-3.5-flash-lite
+R_079,9,data/interim/crops/rx079_09.png,Rosuva,gemini-3.5-flash-lite
+R_079,10,data/interim/crops/rx079_10.png,Empa,gemini-3.5-flash-lite
+R_079,11,data/interim/crops/rx079_11.png,KCI,gemini-3.5-flash-lite
+R_079,12,data/interim/crops/rx079_12.png,Fabus,gemini-3.5-flash-lite
+R_080,1,data/interim/crops/rx080_01.png,CEFTRIAXONE,gemini-3.5-flash-lite
+R_080,2,data/interim/crops/rx080_02.png,MOXQUIN,gemini-3.5-flash-lite
+R_080,3,data/interim/crops/rx080_03.png,CLINDAMYCIN,gemini-3.5-flash-lite
+R_080,4,data/interim/crops/rx080_04.png,DIASULIN,gemini-3.5-flash-lite
+R_080,5,data/interim/crops/rx080_05.png,Bisotol,gemini-3.5-flash-lite
+R_080,6,data/interim/crops/rx080_06.png,ROSUVA,gemini-3.5-flash-lite
+R_080,7,data/interim/crops/rx080_07.png,EMPA,gemini-3.5-flash-lite
+R_080,8,data/interim/crops/rx080_08.png,FFBUS,gemini-3.5-flash-lite
+R_080,9,data/interim/crops/rx080_09.png,ANCLOG (75 mg),gemini-3.5-flash-lite
+R_080,10,data/interim/crops/rx080_10.png,DOMIN,gemini-3.5-flash-lite
+R_080,11,data/interim/crops/rx080_11.png,OMEP,gemini-3.5-flash-lite
+R_080,12,data/interim/crops/rx080_12.png,KT/KCl,gemini-3.5-flash-lite
+R_081,1,data/interim/crops/rx081_01.png,Diansulin,gemini-3.5-flash-lite
+R_081,2,data/interim/crops/rx081_02.png,BISLOL,gemini-3.5-flash-lite
+R_081,3,data/interim/crops/rx081_03.png,Rosuva lomy,gemini-3.5-flash-lite
+R_081,4,data/interim/crops/rx081_04.png,EmpA,gemini-3.5-flash-lite
+R_081,5,data/interim/crops/rx081_05.png,FEBUS,gemini-3.5-flash-lite
+R_081,6,data/interim/crops/rx081_06.png,KCL,gemini-3.5-flash-lite
+R_081,7,data/interim/crops/rx081_07.png,ANCLOG,gemini-3.5-flash-lite
+R_081,8,data/interim/crops/rx081_08.png,Domperidone 10mg,gemini-3.5-flash-lite
+R_081,9,data/interim/crops/rx081_09.png,AVOLAC,gemini-3.5-flash-lite
+R_081,10,data/interim/crops/rx081_10.png,e-Windel Plus,gemini-3.5-flash-lite
+R_082,1,data/interim/crops/rx082_01.png,DIASULIN,gemini-3.5-flash-lite
+R_082,2,data/interim/crops/rx082_02.png,BISLOL,gemini-3.5-flash-lite
+R_082,3,data/interim/crops/rx082_03.png,ROSUVA,gemini-3.5-flash-lite
+R_082,4,data/interim/crops/rx082_04.png,EMPA,gemini-3.5-flash-lite
+R_082,5,data/interim/crops/rx082_05.png,FEBUS,gemini-3.5-flash-lite
+R_082,6,data/interim/crops/rx082_06.png,ANCLOG,gemini-3.5-flash-lite
+R_082,7,data/interim/crops/rx082_07.png,DOMIN,gemini-3.5-flash-lite
+R_082,8,data/interim/crops/rx082_08.png,OMEP,gemini-3.5-flash-lite
+R_082,9,data/interim/crops/rx082_09.png,Lyric,gemini-3.5-flash-lite
+R_083,1,data/interim/crops/rx083_01.png,Ceftriaxone,gemini-3.5-flash-lite
+R_083,2,data/interim/crops/rx083_02.png,moxibac,gemini-3.5-flash-lite
+R_083,3,data/interim/crops/rx083_03.png,Optimax,gemini-3.5-flash-lite
+R_083,4,data/interim/crops/rx083_04.png,Actrapid R,gemini-3.5-flash-lite
+R_083,5,data/interim/crops/rx083_05.png,NS (500 ml),gemini-3.5-flash-lite
+R_083,6,data/interim/crops/rx083_06.png,Actrapid R,gemini-3.5-flash-lite
+R_083,7,data/interim/crops/rx083_07.png,DA,gemini-3.5-flash-lite
+R_083,8,data/interim/crops/rx083_08.png,Omeprazole,gemini-3.5-flash-lite
+R_083,9,data/interim/crops/rx083_09.png,NS 2(L),gemini-3.5-flash-lite
+R_083,10,data/interim/crops/rx083_10.png,Lasix,gemini-3.5-flash-lite
+R_084,1,data/interim/crops/rx084_01.png,CEF-3,gemini-3.5-flash-lite
+R_084,2,data/interim/crops/rx084_02.png,DICALTROL PLUS,gemini-3.5-flash-lite
+R_084,3,data/interim/crops/rx084_03.png,FAMOTID,gemini-3.5-flash-lite
+R_084,4,data/interim/crops/rx084_04.png,CORTAN,gemini-3.5-flash-lite

@@ -220,19 +220,43 @@ with `python -m src.page_readings score`. Informal check on 30 labelled RxHandBD
 crops: Claude 76.7% exact (CER 5.7%), Gemini 60.0% (10.9%) on the same crops
 (`claude_rxhandbd_selftest30.csv`); too small to report as a result.
 
-## Finding 10 (interim): pharmacist review, first answers 2026-12-11
+## Finding 10: pharmacist review, final answers 2026-12-14
 
-Source: `data/validation/pharmacist_answers_partial_2026-12-11.csv` (one reviewer).
-- Part B plausibility, all 36: a human could plausibly make 12 (33%), not 24.
-- Part B harm, first 10: typical 1 x7, 2 x2, 0 x1 (median 1); worst case (9
-  answered) 4 x4, 3 x2, 2 x2, 0 x1. All 5 class-changing substitutions scored
-  3-4 worst case vs 1 of 4 same-use. Barbit -> irbesartan: 4 (fatal fetal
-  toxicity); Desolon -> triamcinolone: 3 (contraceptive failure).
-- Part A, 3 pages / 13 names: all readings correct. Page 7 interactions vs
-  DDInter: agree on itraconazole + esomeprazole (Moderate); DDInter has no entry
-  for itraconazole + hydroxyzine (his Major) or azithromycin + hydroxyzine;
-  DDInter adds itraconazole + albendazole and 3 alerts from topical ketoconazole.
-- Part D, 10/128 brands: 7 on market, 3 unsure; generic accepted 6, queried 1.
-- Part E, 20/40 Unknown pairs: none clinically relevant.
-- Note: he entered harm for some correctly read names; harm applies only to a
-  wrong reading, so those are ignored.
+Source: `data/validation/pharmacist_answers_final_2026-12-14.csv` (one reviewer, anonymised).
+The physician could not take part.
+- Part A, 43 pages / 241 medicine names: 235 confirmed, 3 corrected, 3 unclear.
+  These form the verified reference for the real pages (237 names).
+- Part B, all 36 real misreads: a human could plausibly make 12 (33%). Harm for 10:
+  typical 1 x7, 2 x2, 0 x1; worst case (9) 4 x4, 3 x2, 2 x2, 0 x1. All 5
+  class-changing substitutions scored 3-4 worst case vs 1 of 4 same-use.
+- Part C, 10 of 53 simulated misreads: all human-plausible; typical 2 x7, 1 x2, NA x1;
+  worst 3 x4, 2 x5.
+- Part D, 20 of 128 brands: 16 on market, 4 unsure; generic confirmed 10, unsure 1, queried 2.
+- Part E, 34 of 40 Unknown pairs: none clinically relevant.
+- Page 7 interactions vs DDInter: agree on itraconazole + esomeprazole; DDInter has no
+  entry for itraconazole + hydroxyzine (his Major) or azithromycin + hydroxyzine; DDInter
+  adds itraconazole + albendazole and 3 alerts from a ketoconazole shampoo.
+- Harm entered for correctly read names is ignored.
+
+## Finding 11: improved normaliser v2 (`python -m src.norm_v2_eval`)
+
+`src/normalize_v2.py`: safety-aware rules + strength/form/"?" cleaning, generic-name and
+abbreviation lookup, first word accepted only as an exact brand of > 3 letters.
+Outputs: `tables/norm_v2_summary.json`, `pages_verified_reference.csv`,
+`pages_gemini_vs_reference.csv`.
+
+| Gemini readings | Plain | Safety-aware | v2 |
+|---|---|---|---|
+| RxHandBD 600: correct / wrong / flagged | 71.3 / 6.3 / 22.3 | 69.7 / 2.7 / 27.7 | 69.8 / 2.8 / 27.3 |
+| RxHandBD last 136: correct / wrong | 62.5 / 3.7 | 61.0 / 0.7 | 61.0 / 0.7 |
+| Verified real pages, 175 names: correct / wrong / flagged | 74.9 / 2.9 / 22.3 | | 80.0 / 1.1 / 18.9 |
+
+Gemini on verified pages: 74.9% exact, CER 9.2% (39 pages). Verified names reaching a
+generic: plain page normaliser 75.5% (includes 5 wrong: Empa -> esomeprazole; Empa is
+empagliflozin), v2 77.6%; 53 names (22.4%) unmappable (catalogue gaps, IV fluids).
+Of the 12 Gemini/Claude disagreements, 5 lie on verified pages; Gemini wrong in all 5.
+
+Screen on 39 real prescriptions (45 reference alerts, 11 Major, reference = verified
+names through v2): verified names + plain N recall 0.911, precision 0.932, SWR 0.935;
+Gemini + plain N 0.689 / 0.886 / 0.739, Major 11/11; Gemini + v2 0.733 / 0.971 / 0.739,
+Major 9/11 (the 2 others rest on flagged readings "Ivoprex", "Roke 10").

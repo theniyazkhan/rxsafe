@@ -1,0 +1,238 @@
+rx_id,page,position,verdict,claude,reference,g_v1,g_v2,route_v2
+R_010,10,1,OK,Nabumet,Nabumet,,,
+R_010,10,2,OK,Olmeta?,Olmeta,,,
+R_010,10,3,OK,Somip TS?,Somip TS,,,
+R_011,11,1,OK,Trego ointment,Trego ointment,,,
+R_011,11,2,OK,Napa DS,Napa DS,acetaminophen,acetaminophen,brand
+R_011,11,3,OK,Amit-10,Amit-10,,amitriptyline,brand
+R_013,13,1,OK,Solivo,Solivo,,,
+R_013,13,3,OK,B-126?,B-126,vitamin,,
+R_013,13,4,OK,Calcirol,Calcirol,cholecalciferol,cholecalciferol,brand
+R_016,16,1,OK,Zimax,Zimax,azithromycin,azithromycin,brand
+R_016,16,2,OK,Informet?,Informet,metformin,metformin,brand
+R_016,16,3,OK,Pondo?,Pondo,cefpodoxime,,
+R_016,16,4,No,Olonix?,Olonex,,,
+R_019,19,1,OK,Xinc-B,Xinc-B,vitamin + zinc,vitamin + zinc,brand
+R_019,19,2,OK,Calcium,Calcium,calcium carbonate,,
+R_019,19,3,OK,Domin,Domin,domperidone,domperidone,brand
+R_022,22,1,OK,Xinc B,Xinc B,vitamin + zinc,vitamin + zinc,brand
+R_022,22,2,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_022,22,3,OK,Viset,Viset,tiemonium,tiemonium,brand
+R_022,22,4,OK,Imax?,Imax,esomeprazole,esomeprazole,brand
+R_022,22,5,OK,Orofresh OS/Meo Ral OS?,Orofresh OS/Meo Ral OS,,rhubarb + salicylic,brand
+R_022,22,6,OK,Mycon oral gel,Mycon oral gel,miconazole,miconazole,brand
+R_023,23,1,OK,Ace,Ace,acetaminophen,acetaminophen,brand
+R_023,23,2,OK,Napa suppository,Napa suppository,acetaminophen,acetaminophen,brand
+R_023,23,3,OK,Thunglate?,Thunglate,theophylline,theophylline,brand_fuzzy
+R_024,24,1,OK,Linzolid,Linzolid,linezolid,linezolid,brand
+R_024,24,2,OK,Pantid?,Pantid,pantoprazole,pantoprazole,brand
+R_025,25,1,OK,Levipil,Levipil,levetiracetam,levetiracetam,brand
+R_028,28,1,No,Amoxiall?,Amoxicillin,amoxicillin,amoxicillin,generic
+R_028,28,2,OK,Fexo,Fexo,fexofenadine,fexofenadine,brand
+R_030,30,1,OK,Tazid,Tazid,,,
+R_030,30,2,OK,ORS,ORS,glucose + potassium chloride + sodium bicarbonate + sodium chloride,glucose + potassium chloride + sodium bicarbonate + sodium chloride,brand
+R_030,30,3,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_030,30,4,OK,Histal?,Histal,chlorpheniramine,chlorpheniramine,brand
+R_033,33,3,OK,Electrodex-10?,Electrodex-10,,,
+R_033,33,4,OK,Ceftazidime,Ceftazidime,,ceftazidime,generic
+R_033,33,5,OK,Amikacin,Amikacin,amikacin,amikacin,generic
+R_033,33,6,OK,I-Prex?,I-Prex,ipratropium,,
+R_033,33,7,OK,Solo nasal drop,Solo nasal drop,sodium chloride,sodium chloride,brand
+R_039,39,1,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_039,39,2,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_041,41,1,OK,Cholera saline,Cholera saline,,,
+R_041,41,2,OK,Xinc,Xinc,zinc sulfate,zinc sulfate,brand
+R_041,41,3,OK,ORS,ORS,glucose + potassium chloride + sodium bicarbonate + sodium chloride,glucose + potassium chloride + sodium bicarbonate + sodium chloride,brand
+R_041,41,4,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_041,41,5,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_046,46,1,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_046,46,2,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_046,46,3,OK,Sedil,Sedil,diazepam,diazepam,brand
+R_048,48,3,OK,Meropenem,Meropenem,meropenem,meropenem,generic
+R_048,48,4,OK,Vancomycin,Vancomycin,vancomycin,vancomycin,generic
+R_048,48,5,OK,Omeprazole,Omeprazole,omeprazole,omeprazole,brand
+R_048,48,6,OK,P/C,P/C,acetaminophen + caffeine,acetaminophen + caffeine,brand
+R_048,48,7,OK,Windel plus,Windel plus,ipratropium + salbutamol,ipratropium + salbutamol,brand
+R_048,48,8,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_052,52,2,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_052,52,3,OK,Solo nasal drop,Solo nasal drop,sodium chloride,sodium chloride,brand
+R_052,52,4,OK,Drop Ace,Drop Ace,acetaminophen,acetaminophen,brand
+R_055,55,2,OK,Tazid,Tazid,,,
+R_055,55,3,OK,Kacin,Kacin,amikacin,amikacin,brand
+R_055,55,4,OK,Norsol nasal drop,Norsol nasal drop,,,
+R_055,55,6,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_056,56,3,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_056,56,4,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_057,57,1,OK,Ecosprin,Ecosprin,acetylsalicylic acid,acetylsalicylic acid,brand
+R_057,57,10,OK,Pethidine,Pethidine,meperidine,meperidine,generic
+R_057,57,11,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_057,57,2,OK,Lopirel,Lopirel,clopidogrel,clopidogrel,brand
+R_057,57,3,OK,Atova,Atova,atorvastatin,atorvastatin,brand
+R_057,57,4,OK,Cotson,Cotson,hydrocortisone,hydrocortisone,brand
+R_057,57,5,OK,Moxaclav,Moxaclav,,,
+R_057,57,6,OK,Ivaprex?,Ivaprex,ivabradine,ivabradine,brand
+R_057,57,7,OK,Osartil,Osartil,,,
+R_057,57,8,OK,Pantonix,Pantonix,,,
+R_057,57,9,OK,GTN SR,GTN SR,nitroglycerin,nitroglycerin,brand
+R_058,58,2,OK,Naproxen,Naproxen,naproxen,naproxen,brand
+R_058,58,3,OK,Omeprazole / Famotid,Omeprazole / Famotid,omeprazole,omeprazole,brand
+R_058,58,4,OK,P/C,P/C,acetaminophen + caffeine,acetaminophen + caffeine,brand
+R_058,58,5,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_058,58,6,OK,Omeprazole,Omeprazole,omeprazole,omeprazole,brand
+R_058,58,7,OK,Algin,Algin,tiemonium,tiemonium,brand
+R_059,59,1,OK,Xetril?,Xetril,clonazepam,clonazepam,brand
+R_060,60,10,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_060,60,11,OK,Pantobex,Pantobex,pantoprazole,pantoprazole,brand
+R_060,60,12,OK,Panderra?,Panderra,,,
+R_060,60,2,OK,Ecosprin,Ecosprin,acetylsalicylic acid,acetylsalicylic acid,brand
+R_060,60,3,OK,Clopid,Clopid,clopidogrel,clopidogrel,brand
+R_060,60,4,OK,Tiginor,Tiginor,,,
+R_060,60,5,OK,Bislol,Bislol,bisoprolol,bisoprolol,brand
+R_060,60,6,OK,Nidocard RTD,Nidocard RTD,nitroglycerin,nitroglycerin,brand
+R_060,60,7,OK,Ramace,Ramace,ramipril,ramipril,brand
+R_060,60,8,OK,Cardinex,Cardinex,enoxaparin,enoxaparin,brand
+R_060,60,9,OK,Pethidine,Pethidine,meperidine,meperidine,generic
+R_061,61,1,OK,Halopid,Halopid,haloperidol,haloperidol,brand
+R_061,61,2,OK,Perkinil,Perkinil,procyclidine,procyclidine,brand
+R_061,61,3,OK,Sedil,Sedil,diazepam,diazepam,brand
+R_061,61,4,OK,Epilim Chrono,Epilim Chrono,valproic acid,valproic acid,brand
+R_061,61,5,OK,Multivitamin,Multivitamin,,multivitamins,generic_fuzzy
+R_061,61,6,OK,Omeprazole,Omeprazole,omeprazole,omeprazole,brand
+R_063,63,1,OK,Sizonil?,Sizonil,trifluoperazine,trifluoperazine,brand
+R_063,63,2,OK,Tripon?,Tripon,,,
+R_066,66,1,OK,Ariprex,Ariprex,aripiprazole,aripiprazole,brand
+R_068,68,1,OK,Sperid / Frenid?,Sperid / Frenid,risperidone,risperidone,brand
+R_068,68,2,OK,Trihexy,Trihexy,trihexyphenidyl,trihexyphenidyl,brand_fuzzy
+R_068,68,3,OK,Convules ER,Convules ER,valproic acid,valproic acid,brand
+R_068,68,4,OK,Clonipres ER,Clonipres ER,,,
+R_071,71,1,OK,Meropenem,Meropenem,meropenem,meropenem,generic
+R_071,71,10,OK,Febus,Febus,febuxostat,febuxostat,brand
+R_071,71,2,OK,Peptid,Peptid,famotidine,famotidine,brand
+R_071,71,3,OK,Lasix,Lasix,furosemide,furosemide,brand
+R_071,71,4,OK,GTN,GTN,,nitroglycerin,generic
+R_071,71,5,OK,Sodibicarb,Sodibicarb,sodium bicarbonate,sodium bicarbonate,brand_fuzzy
+R_071,71,7,OK,Bisoren,Bisoren,bisoprolol,bisoprolol,brand
+R_071,71,8,OK,Ecosprin,Ecosprin,acetylsalicylic acid,acetylsalicylic acid,brand
+R_071,71,9,OK,Atova,Atova,atorvastatin,atorvastatin,brand
+R_072,72,1,OK,Turbocef,Turbocef,cefuroxime,cefuroxime,brand
+R_072,72,2,OK,Remmo,Remmo,,,
+R_072,72,3,OK,Rolac,Rolac,ketorolac,ketorolac,brand
+R_072,72,4,OK,Voltalin,Voltalin,diclofenac,diclofenac,brand
+R_072,72,5,OK,Perkinil,Perkinil,procyclidine,procyclidine,brand
+R_072,72,6,OK,Sedil,Sedil,diazepam,diazepam,brand
+R_075,75,1,OK,Hartmant,Hartmant,,,
+R_075,75,10,OK,Turbocef,Turbocef,cefuroxime,cefuroxime,brand
+R_075,75,11,OK,Napa,Napa,acetaminophen,acetaminophen,brand
+R_075,75,12,OK,Perkinil,Perkinil,procyclidine,procyclidine,brand
+R_075,75,13,OK,Remmo,Remmo,,,
+R_075,75,14,OK,Rivo,Rivo,clonazepam,clonazepam,brand
+R_075,75,15,OK,Rolac,Rolac,ketorolac,ketorolac,brand
+R_075,75,16,OK,Diclofen suppository,Diclofen suppository,diclofenac,diclofenac,brand
+R_075,75,17,OK,Voltalin,Voltalin,diclofenac,diclofenac,brand
+R_075,75,2,OK,DNS,DNS,,,
+R_075,75,3,OK,D/A,D/A,,,
+R_075,75,4,OK,Nabulex,Nabulex,nalbuphine,nalbuphine,brand
+R_075,75,5,OK,Vergon,Vergon,prochlorperazine,prochlorperazine,brand
+R_075,75,6,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_075,75,7,OK,Omeprazol,Omeprazol,omeprazole,omeprazole,brand_fuzzy
+R_075,75,8,OK,Ketorolac,Ketorolac,ketorolac,ketorolac,brand
+R_075,75,9,OK,Voltalin,Voltalin,diclofenac,diclofenac,brand
+R_076,76,1,OK,Ciprox,Ciprox,ciprofloxacin,ciprofloxacin,brand
+R_076,76,2,OK,Nexe?,Nexe,esomeprazole,esomeprazole,brand
+R_078,78,1,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_078,78,10,OK,KCL,KCL,potassium chloride,potassium chloride,generic
+R_078,78,11,OK,Anelog,Anelog,,,
+R_078,78,12,OK,Domperidone,Domperidone,,domperidone,generic
+R_078,78,13,OK,Avolac,Avolac,,,
+R_078,78,14,OK,Mininin Melt?,Mininin Melt,,,
+R_078,78,15,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_078,78,16,OK,Rivotril,Rivotril,clonazepam,clonazepam,brand
+R_078,78,2,OK,Moxquin,Moxquin,moxifloxacin,moxifloxacin,brand
+R_078,78,3,OK,Clindamycin,Clindamycin,clindamycin,clindamycin,generic
+R_078,78,4,OK,Omeprazole,Omeprazole,omeprazole,omeprazole,brand
+R_078,78,5,OK,Diasulin R3C?,Diasulin R3C,,,
+R_078,78,6,OK,Bislol,Bislol,bisoprolol,bisoprolol,brand
+R_078,78,7,OK,Rosuva,Rosuva,rosuvastatin,rosuvastatin,brand
+R_078,78,8,OK,Empa,Empa,esomeprazole,,
+R_078,78,9,OK,Febus,Febus,febuxostat,febuxostat,brand
+R_079,79,1,OK,Maxima,Maxima,esomeprazole,esomeprazole,brand
+R_079,79,10,OK,Empa,Empa,esomeprazole,,
+R_079,79,11,OK,KCl,KCl,potassium chloride,potassium chloride,generic
+R_079,79,12,OK,Febus,Febus,febuxostat,febuxostat,brand
+R_079,79,2,OK,Tergolin?,Tergolin,teicoplanin,teicoplanin,brand_fuzzy
+R_079,79,3,OK,Moxquin,Moxquin,moxifloxacin,moxifloxacin,brand
+R_079,79,4,OK,Nalepsin,Nalepsin,,,
+R_079,79,5,OK,Tom 3?,Tom 3,ketotifen,,
+R_079,79,6,OK,Reset,Reset,acetaminophen,acetaminophen,brand
+R_079,79,7,OK,Diasulin R,Diasulin R,,,
+R_079,79,8,OK,Bislol,Bislol,bisoprolol,bisoprolol,brand
+R_079,79,9,OK,Rosuva,Rosuva,rosuvastatin,rosuvastatin,brand
+R_007,7,1,OK,Zimax,Zimax,azithromycin,azithromycin,brand
+R_007,7,2,OK,Itra,Itra,itraconazole,itraconazole,brand
+R_007,7,3,OK,Progut MUPS,Progut MUPS,esomeprazole,esomeprazole,brand
+R_007,7,4,OK,Alben-DS,Alben-DS,albendazole,albendazole,brand
+R_007,7,5,OK,Dancel shampoo,Dancel shampoo,ketoconazole,ketoconazole,brand
+R_007,7,6,OK,Xyril,Xyril,hydroxyzine,hydroxyzine,brand
+R_080,80,1,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_080,80,10,OK,Domin,Domin,domperidone,domperidone,brand
+R_080,80,11,OK,Omep,Omep,omeprazole,omeprazole,brand
+R_080,80,12,OK,KT/KCL,KT/KCL,,ketorolac,brand
+R_080,80,2,OK,Moxquin,Moxquin,moxifloxacin,moxifloxacin,brand
+R_080,80,3,OK,Clindamycin,Clindamycin,clindamycin,clindamycin,generic
+R_080,80,4,OK,Diasulin,Diasulin,,,
+R_080,80,5,OK,Bislol,Bislol,bisoprolol,bisoprolol,brand
+R_080,80,6,OK,Rosuva,Rosuva,rosuvastatin,rosuvastatin,brand
+R_080,80,7,OK,Empa,Empa,esomeprazole,,
+R_080,80,8,OK,Febus,Febus,febuxostat,febuxostat,brand
+R_080,80,9,OK,Anclog,Anclog,clopidogrel,clopidogrel,brand
+R_081,81,1,OK,Dianulin?,Dianulin,,,
+R_081,81,10,OK,Windel plus,Windel plus,ipratropium + salbutamol,ipratropium + salbutamol,brand
+R_081,81,2,OK,Bislol,Bislol,bisoprolol,bisoprolol,brand
+R_081,81,3,OK,Rosuva,Rosuva,rosuvastatin,rosuvastatin,brand
+R_081,81,4,OK,Empa,Empa,esomeprazole,,
+R_081,81,5,OK,Febus,Febus,febuxostat,febuxostat,brand
+R_081,81,6,OK,KCL,KCL,potassium chloride,potassium chloride,generic
+R_081,81,7,OK,Anclog,Anclog,clopidogrel,clopidogrel,brand
+R_081,81,8,OK,Domperidone,Domperidone,,domperidone,generic
+R_081,81,9,OK,Avolac,Avolac,,,
+R_082,82,1,OK,Diasulin,Diasulin,,,
+R_082,82,2,OK,Bislol,Bislol,bisoprolol,bisoprolol,brand
+R_082,82,3,OK,Rosuva,Rosuva,rosuvastatin,rosuvastatin,brand
+R_082,82,4,OK,Empa,Empa,esomeprazole,,
+R_082,82,5,OK,Febus,Febus,febuxostat,febuxostat,brand
+R_082,82,6,OK,Anclog,Anclog,clopidogrel,clopidogrel,brand
+R_082,82,7,OK,Domin,Domin,domperidone,domperidone,brand
+R_082,82,8,OK,Omep,Omep,omeprazole,omeprazole,brand
+R_082,82,9,OK,Lyric,Lyric,pregabalin,pregabalin,brand
+R_083,83,1,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_083,83,10,OK,Lasix,Lasix,furosemide,furosemide,brand
+R_083,83,2,OK,Moxibac,Moxibac,moxifloxacin,moxifloxacin,brand
+R_083,83,3,OK,Optimox,Optimox,moxifloxacin,moxifloxacin,brand
+R_083,83,4,OK,Actrapid R,Actrapid R,insulin,insulin,brand_fuzzy
+R_083,83,5,OK,NS,NS,,,
+R_083,83,6,OK,Actrapid R,Actrapid R,insulin,insulin,brand_fuzzy
+R_083,83,8,OK,Omeprazole,Omeprazole,omeprazole,omeprazole,brand
+R_083,83,9,OK,NS,NS,,,
+R_084,84,1,OK,Cef-3,Cef-3,cefixime,cefixime,brand
+R_084,84,2,OK,Dicaltrol plus,Dicaltrol plus,calcitriol + calcium,calcitriol + calcium,brand
+R_084,84,3,OK,Famotid,Famotid,famotidine,famotidine,brand
+R_084,84,4,OK,Cortan,Cortan,prednisolone,prednisolone,brand
+R_084,84,5,OK,Cotson,Cotson,hydrocortisone,hydrocortisone,brand
+R_084,84,6,OK,Atova,Atova,atorvastatin,atorvastatin,brand
+R_086,86,1,OK,N/S,N/S,,,
+R_086,86,2,OK,N/S,N/S,,,
+R_086,86,3,OK,Actrapid,Actrapid,,,
+R_086,86,4,OK,Emistat,Emistat,ondansetron,ondansetron,brand
+R_086,86,5,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
+R_086,86,6,OK,Omep,Omep,omeprazole,omeprazole,brand
+R_087,87,1,OK,Protear eye drop,Protear eye drop,povidone,povidone,brand
+R_087,87,2,OK,Napa Extend,Napa Extend,acetaminophen,acetaminophen,brand
+R_089,89,1,OK,Coralcal D,Coralcal D,calcium + cholecalciferol,calcium + cholecalciferol,brand
+R_089,89,2,OK,Solvit B?,Solvit B,vitamin b,vitamin b,brand
+R_089,89,3,OK,Iteeplus?,Iteeplus,,,
+R_009,9,1,OK,Urodart,Urodart,dutasteride,dutasteride,brand
+R_009,9,2,OK,Floriz,Floriz,,,
+R_009,9,3,OK,D-Rise,D-Rise,,,
+R_009,9,4,OK,D-Rise,D-Rise,,,
+R_009,9,5,OK,Methicol,Methicol,mecobalamin,mecobalamin,brand
+R_009,9,6,OK,Velkin,Velkin,,,
