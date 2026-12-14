@@ -1,0 +1,53 @@
+\appendix
+\chapter{Recognition Prompt}
+\label{app:prompt}
+
+Gemini 3.5 Flash-Lite and Claude received each cropped medicine name with the following prompt (\texttt{prompts/vlm\_crop.txt}):
+
+\begin{quote}
+\small\itshape
+This image is a cropped word from a handwritten Bangladeshi medical prescription. It contains the name of ONE medicine (usually a local brand name, sometimes a generic name), possibly preceded by a dosage-form abbreviation such as "Tab.", "Cap.", "Syp." or "Inj." and possibly followed by a strength such as "500 mg".
+
+Transcribe ONLY the medicine name exactly as written, letter by letter. Do not correct spelling to a known drug. Do not add the form or the strength. If you cannot read it, answer with your best letter-level guess. Answer with the name only, no quotes, no explanation.
+\end{quote}
+
+\chapter{Expert Review Form}
+\label{app:form}
+
+The pharmacist answered the following questions on a mobile form that showed each prescription page or handwriting crop beside the machine reading.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Part & Questions \\
+\midrule
+A. Prescription pages & For each boxed name: does the machine reading name the right medicine (OK / No / unclear)? If not, what is the correct name? For each page: which drug pairs would you act on, and how severe is each? \\
+B. Real misreads & Could a person reading this handwriting plausibly make the same error (Yes / No)? Potential harm for a typical patient and in the worst case (0--4 or not assessable); type of harm (omission, wrong drug effect, new interaction, overdose, allergy risk, other); patient factors. \\
+C. Simulated misreads & The same questions as Part B, with an example prescription. \\
+D. Brand check & Is the brand on the Bangladeshi market? Is the listed generic right? \\
+E. Unknown pairs & Is this DDInter pair, graded Unknown, clinically relevant? If yes, how severe? \\
+\bottomrule
+\end{tabularx}
+\caption{Questions in the expert review form.}
+\label{tab:form}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Score & Potential harm \\
+\midrule
+0 & None \\
+1 & Minor \\
+2 & Needs monitoring or a change of treatment \\
+3 & Serious \\
+4 & Potentially life-threatening \\
+\bottomrule
+\end{tabular}
+\caption{Potential-harm scale, following the principle of Dean and Barber \cite{deanbarber1999}.}
+\label{tab:harmscale}
+\end{table}

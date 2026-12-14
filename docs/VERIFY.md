@@ -36,14 +36,20 @@ The raw readings are in `claude_pages_chat_raw.txt` (`page-position|reading`, `?
 unsure reading) and were matched with `python -m src.page_readings match`. Because it was not
 an API call it cannot be re-run exactly; use the `--engine claude` run above to reproduce it.
 
-There is no gold label for these pages. The reference standard is a human reading made blind
-in `tools/review_template.html` (AI readings hidden), checked by a pharmacist. Score any reader
-against it with:
+There is no transcription for these pages. The reference is the pharmacist's verification of
+43 pages (Part A of the review form, `data/validation/pharmacist_answers_final_2026-12-14.csv`):
+names he confirmed keep the reading shown to him, names he corrected take his correction, and
+unclear names are left out (237 names). Because he saw the reading while checking, the reference
+is used to score Gemini and the normalisers. Reproduce with:
 
 ```
-python -m src.page_readings score --human human_readings_200_pages.csv \
-    --reader results/recognition/gemini_pages.csv results/recognition/claude_pages.csv
+python -m src.norm_v2_eval
 ```
+
+Outputs: `results/tables/norm_v2_summary.json` (all numbers),
+`results/tables/pages_verified_reference.csv` (the reference with generics from both normalisers),
+`results/tables/pages_gemini_vs_reference.csv` (Gemini name by name, plain vs v2 outcome).
+`src/page_readings.py score` scores any reader against a human reading file in the same way.
 
 ## 3. Review materials
 

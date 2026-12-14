@@ -1,0 +1,33 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+This thesis built an end-to-end pipeline that carries a Bangladeshi handwritten medicine name through recognition, brand-to-generic normalisation and an automated drug-interaction screen, and used it to measure how reading errors propagate. Interaction recall falls steadily with medicine-name error, with no safe plateau. At the error rate of a current vision-language model, about half of the severity-weighted interactions are missed for catalogued brands, and on real prescriptions about a quarter are missed. For commonly prescribed brands, gaps in the catalogue and the interaction database cause as much loss as reading itself. Overall character accuracy predicts none of this.
+
+Safer normalisation reduces the harm. Flagging ambiguous matches for the pharmacist halved silent wrong-drug matches, and an improved normaliser that also accepts generic names and abbreviations raised both recall and precision on real prescriptions. A pharmacist's review confirmed that the remaining wrong-drug matches matter: most are new errors that a human reader would not make, and those that change the drug's class can be serious. A system for reading prescriptions should therefore be judged by its effect on the safety decision, not by how many characters it reads correctly.
+
+\section{Summary of Contributions}
+
+\begin{itemize}
+\item The first end-to-end pipeline, to our knowledge, from a Bangladeshi handwritten medicine name to a severity-graded interaction alert, released as open, tested code.
+\item A propagation curve linking medicine-name error to severity-weighted interaction recall, under three error models including one measured from a real reader.
+\item A decomposition showing that, for common Bangladeshi brands, catalogue and knowledge-base coverage lose about half of the interaction signal before reading error.
+\item A control experiment showing that overall character accuracy does not predict safety.
+\item Measurements of Gemini 3.5 Flash-Lite on 600 handwritten names and on real prescription pages, with concrete cases of misreadings becoming different real drugs.
+\item A safety-aware normaliser and an improved normaliser that reduce silent wrong-drug matches, tested on held-out readings and on pharmacist-verified real pages.
+\item A pharmacist's review of real and simulated substitutions, brands, interactions and DDInter's ungraded pairs.
+\end{itemize}
+
+\section{Limitations of the Study}
+
+\begin{itemize}
+\item \textbf{Simulated prescriptions.} The controlled experiments use drug lists sized like the audits; real prescriptions were tested on 39 pages only.
+\item \textbf{One expert.} The physician could not take part, so all expert results come from one pharmacist, who completed part of the review; no agreement between raters can be reported. He saw the machine reading while verifying the pages, which may bias the reference towards it.
+\item \textbf{Partial real-page run.} Gemini read 498 of the 1,086 page crops before its free-tier run stopped.
+\item \textbf{Catalogue age and coverage.} The catalogue is about four years old, and 22\% of verified real names could not be mapped.
+\item \textbf{Knowledge base.} DDInter is taken as given; the pharmacist's review shows it misses some interactions and ignores the route of administration.
+\item \textbf{Few readers.} Two general vision-language models were measured; no specialist model was fine-tuned on Bangladeshi prescriptions.
+\end{itemize}
+
+\section{Future Work}
+
+The most useful next steps are to refresh the catalogue with current brands, dosage forms and routes, and to extend interaction coverage to drugs common in South Asia but missing from DDInter. Specialist and stronger readers should be placed on the same propagation curve, and the real-page evaluation should be repeated on more prescriptions with at least two independent clinical raters. Finally, the remaining 1\% of wrong-drug readings, which spell another real brand exactly, could be caught by checking each reading against the rest of the prescription, such as whether the written strength exists for the matched drug, and sending any conflict to the pharmacist rather than resolving it automatically.

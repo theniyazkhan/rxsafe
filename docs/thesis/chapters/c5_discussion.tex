@@ -1,0 +1,44 @@
+\chapter{Discussion}
+\label{ch:discussion}
+
+This chapter interprets the results, relates them to earlier studies and summarises the key findings.
+
+\section{Interpretation of the Results}
+
+Three results stand out. First, the propagation curve has no safe region: every percentage point of character error in medicine names costs about 3.5 points of severity-weighted interaction recall, and the screen fails quietly, by missing interactions rather than raising false alarms. Second, for the brands Bangladeshi doctors actually prescribe, the largest loss happens in normalisation, because the catalogue and DDInter do not cover the local market well. Third, a real reader confirms the simulation: Gemini's misreadings became real, different drugs, and on real prescriptions the screen lost about a quarter of the interaction signal.
+
+\section{Accuracy Is the Wrong Target}
+
+The control experiment shows that two readers with the same overall character accuracy can differ completely in safety, depending only on where their errors fall. Because nearly all clinical risk sits in the medicine names, a reader for prescriptions should be judged on medicine-name error, or better, on the interaction recall that this thesis measures. Overall accuracy, the figure recognition papers report \cite{tabassum2022,mia2024}, cannot stand in for safety.
+
+\section{Normalisation and Knowledge Coverage}
+
+Normalisation plays two opposite roles. Its coverage gaps cause failure even with perfect reading: 38\% of the commonly prescribed gold brands were missing from the catalogue, 41\% of generic components were missing from DDInter, and on real pages 22\% of verified names could not be mapped at all. At the same time, fuzzy matching repaired a quarter of Gemini's misreadings. The safer normalisers show how to keep the repair while limiting the damage: flag a fuzzy match when it is short or close to a drug of another class, accept generic names and standard abbreviations directly, and never accept a first word that is too short to be distinctive. On real prescriptions, these changes raised both recall and precision. A floor of about 1\% remains: readings that spell another real brand exactly, which only information from the rest of the prescription can catch.
+
+\section{From Misreading to Harm}
+
+A misread name matched to another brand is not noise but a different real medicine, and in three cases out of four a medicine of a different class. The real examples, an antiepileptic becoming an antibiotic or an antihypertensive, follow the same mechanism as documented human dispensing errors \cite{charatan2000}. The pharmacist's ratings show the consequence: most substitutions were minor for a typical patient but serious or potentially life-threatening in the worst case, and the highest scores went to substitutions that change what the drug does. He also judged two thirds of Gemini's substitutions to be errors a human reader would not make. An automated reader therefore does not only repeat known human mistakes; it adds new ones that a pharmacist, expecting human-style errors, may be less ready to catch.
+
+The pharmacist's interaction judgement on a real page shows a further limit. Even with every name read correctly, DDInter missed the interaction he considered most serious and raised alerts for a shampoo as if it were a tablet. Severity-weighted recall in this thesis measures what reading and normalisation cost relative to a perfect reading, not how much clinically important risk the screen finds.
+
+\section{Comparison with Related Studies}
+
+\textbf{Audits.} The simulated prescriptions match the audited drug counts \cite{aziz2018,sultana2015}, and their interaction load is of the same order: pool~B carries 2.19 graded DDInter interactions per prescription, close to the 1.9 and 2.0 implied by the Bangladeshi audits (375 and 409 interactions in 200 prescriptions each); pool~A, limited to common brands, carries 0.95. At least one interaction appears on 44\% (pool~A) and 66\% (pool~B) of prescriptions, within the 19--83\% range reported in South Asia \cite{samadd2025,ismail2018,farooqui2018,patel2014,ahmad2015}. The audits used other checkers (Micromedex, Medscape), so these comparisons show realistic scale, not equal rates.
+
+\textbf{Recognition studies.} Bangladeshi recognition work reports word accuracy on a closed set of terms \cite{tabassum2022} or local datasets \cite{mia2024}, and medical recognition elsewhere stops at the extracted name \cite{ali2024,paul2023,mirage2024}. This thesis shows why that endpoint is not enough: a reader with good overall accuracy can still lose most of the interaction signal.
+
+\textbf{Automated checks.} Abdullah and Mamun built an offline app that reads Bangladeshi prescriptions and checks interactions \cite{abdullah2026}. On 89 real medicine lines their reader named a wrong ingredient for 2.2\%, close to the 1.1--2.9\% wrong-drug rates found here on real pages, and they observed spurious warnings caused by misreadings. This thesis complements that study by measuring detection directly: how recall and precision change with reading error, how much comes from normalisation, and how severity changes the picture.
+
+\textbf{Error propagation.} Studies outside medicine found that OCR errors degrade downstream tasks unevenly \cite{vanstrien2020,hamdi2020}. The same holds here with a clinical endpoint: errors in a small share of the text, the medicine names, determine most of the loss.
+
+\section{Key Findings}
+
+\begin{itemize}
+\item Interaction recall falls by about 3.5 severity-weighted points per percentage point of medicine-name error, with no safe plateau.
+\item The screen fails silently: precision stays high while interactions are missed.
+\item For common Bangladeshi brands, catalogue and DDInter gaps lose about half of the signal before any reading error.
+\item Overall character accuracy does not predict safety; errors on medicine names do.
+\item Gemini 3.5 Flash-Lite read 61.8\% of handwritten names exactly, and 6.3\% of its readings became a different real drug under plain matching.
+\item Safer normalisation halves silent wrong-drug matches, and the improved normaliser raises recall and precision on real prescriptions.
+\item A pharmacist judged two thirds of the machine's substitutions to be errors a human would not make, and rated class-changing substitutions as serious or worse in the worst case.
+\end{itemize}

@@ -1,129 +1,127 @@
-# RxSafe: Quantifying Recognition & Normalisation Error Propagation in Drug Safety Screening
+# RxSafe: from ink to alert
 
-**Thesis Project:** *From Ink to Alert: Quantifying Recognition and Normalisation Error Propagation in Automated Drug Safety Screening of Bangladeshi Handwritten Prescriptions*
+**Thesis:** *From Ink to Alert: Quantifying Recognition and Normalisation Error Propagation in
+Automated Drug Safety Screening of Bangladeshi Handwritten Prescriptions*
+Niyaz Ahmad Khan and Eshrath Jahan Esha, Department of CSE, Metropolitan University, Sylhet.
+Supervisor: Ruhul Amin.
 
-RxSafe is a modular, reproducible Python research pipeline for measuring how character-level medicine-name errors propagate through brand-to-generic normalization into automated clinical drug safety screening (drug-drug interactions, polypharmacy, and antimicrobial stewardship).
+RxSafe reads a handwritten medicine name, maps the Bangladeshi brand to its generic compounds,
+and screens the prescription for drug–drug interactions (DDInter), polypharmacy and
+antimicrobials. It is used as a measuring instrument: how do reading errors in medicine names
+propagate into missed or false interaction alerts?
 
----
+The full results, with the file behind every number, are in [`results/RESULTS.md`](results/RESULTS.md).
+The thesis (v10, LaTeX source and PDF) is in [`docs/thesis/`](docs/thesis/).
 
-## Research Objective
+## Main results
 
-Automated screening of handwritten prescriptions passes through three sequential stages:
+| Finding | Value |
+|---|---|
+| Interaction recall lost per 1% character error in medicine names | about 3.5 severity-weighted points, no safe plateau |
+| Gemini 3.5 Flash-Lite on 600 handwritten names (RxHandBD) | 61.8% exact, CER 14.3% |
+| Severity-weighted recall at Gemini's error rate | 0.484 (catalogue brands), 0.226 (common brands) |
+| Signal lost by catalogue/DDInter gaps alone, common brands | 49% |
+| Silent wrong-drug matches: plain -> safety-aware normaliser | 6.3% -> 2.7% |
+| Improved normaliser v2 on pharmacist-verified real pages (Gemini readings) | correct 74.9% -> 80.0%, wrong drug 2.9% -> 1.1% |
+| Screen on 39 real prescriptions, Gemini readings, plain -> v2 | recall 0.689 -> 0.733, precision 0.886 -> 0.971 |
+| Pharmacist: Gemini substitutions a human reader would not make | 24 of 36 |
 
-`Prescription Text / Recognition` → `Brand-to-Generic Normalisation` → `Clinical Safety Screening (DDI, Polypharmacy, Antimicrobial)`
+## Pipeline
 
-Small character errors in a brand name can either cause normalization abstention (omission of an active ingredient) or false-brand substitution (hallucinating a different drug), silently dropping high-severity clinical alerts or triggering false alarms. RxSafe quantifies this end-to-end error propagation across controlled Character Error Rates (CER 0–20%) using precision, recall, severity-weighted recall, and error decomposition.
-
----
-
-## Repository Structure & Pipeline Architecture
-
-```text
-rxsafe/
-├── config.yaml                  # Paths, thresholds, screening settings, fixed seed
-├── requirements.txt             # Python dependencies
-├── data/
-│   ├── README.md                # Data provenance and documentation
-│   ├── raw/                     # Raw/sample datasets (gitignored except .gitkeep)
-│   ├── interim/                 # Intermediate cleaned catalogue snapshots
-│   ├── processed/               # Cleaned DDInter (160,235 pairs) & gold_brands (128 brands)
-│   └── external/                # External DDInter download snapshot (2026-09-26)
-├── src/
-│   ├── catalogue.py             # Config loading, catalogue cleaning, combo splitting
-│   ├── normalize.py             # Deterministic RapidFuzz brand-to-generic normalizer
-│   ├── ddi.py                   # DDInter O(1) lookup with INN/BAN synonym mapping
-│   ├── screen.py                # DDI, polypharmacy, and antimicrobial detectors
-│   ├── metrics.py               # Precision, recall, severity-weighted recall
-│   ├── inject.py                # [Pending] Controlled character-level error injection
-│   ├── recognize.py             # [Pending] OCR/VLM wrappers
-│   └── experiment.py            # [Partial] CLI runner; CER propagation pending
-├── tests/
-│   ├── test_catalogue.py        # Catalogue & config unit tests
-│   ├── test_normalize.py        # Normalization determinism & gold-brand tests
-│   ├── test_screen.py           # DDI synonym & 3-detector screening tests
-│   └── test_pipeline.py         # [Pending] End-to-end propagation integration tests
-├── docs/
-│   ├── log/                     # Early research logs (Sept–Oct 2026)
-│   └── progress/DAILY_LOG.md    # Current verified progress log
-├── notebooks/                   # Exploration notebooks (data prep only)
-└── results/
-    ├── figures/                 # [Pending] Publication figures
-    ├── tables/                  # [Pending] Summary metric tables
-    └── runs/                    # Timestamped run outputs
+```
+handwritten crop --Stage R--> text --Stage N--> generic(s) --Stage S--> graded alerts --> score
+                  recognize.py      normalize.py / normalize_v2.py   screen.py, ddi.py   metrics.py
 ```
 
----
+In the controlled experiments Stage R is replaced by error injection (`inject.py`) at a set
+character error rate, on simulated prescriptions sized like Bangladeshi audits (`make_rx.py`).
 
-## Current Implementation Status
+## Repository
 
-| Component | Status | Verified Capabilities & Notes |
-| :--- | :--- | :--- |
-| `src/catalogue.py` | **Implemented & Tested** | Loads `brand`/`brand name` + `generic` schemas, splits combinations (`+`, `&`, ` and `, `/`, `,`), deduplicates & sorts deterministically, computes catalogue stats. |
-| `src/normalize.py` | **Implemented & Tested** | Deterministic RapidFuzz `fuzz.ratio` matching, `O(1)` `BrandNormalizer`, duplicate-generic fix, matched-brand & candidate tracking, abstention thresholding (`0.85`). |
-| `src/ddi.py` | **Implemented & Tested** | Bidirectional `O(1)` DDInter lookup (`160,235` pairs), INN/BAN→DDInter synonym canonicalization (`paracetamol`→`acetaminophen`, `aluminium hydroxide`→`aluminum hydroxide`, `glibenclamide`→`glyburide`, `cephradine`→`cefradine`, `vitamin d3`→`cholecalciferol`, etc.), self-interaction guard, configurable unknown-severity filtering. |
-| `src/screen.py` | **Implemented & Tested** | Pairwise DDI detection, polypharmacy detection (`>= 5` unique canonical generics), and curated antimicrobial class screening (same-class `major` vs. cross-class `moderate`, excluding `clavulanic acid`). |
-| `src/metrics.py` | **Partial (Needs Fix)** | Computes precision, recall, severity-weighted recall, and abstention rate for DDIs, but currently ignores `rx_id` across multi-prescription inputs and excludes polypharmacy/antimicrobial alerts. |
-| `src/inject.py` | **Implemented & Tested** | Seeded visual-confusion / uniform / measured (JSON) character error injection. |
-| `src/experiment.py` | **Implemented** | `--mode propagation|decomposition|control|drugs|all --pool A|B`. See `results/RESULTS.md`. Previously: | Supports basic `--mode normalize` and `--mode screen`; CER propagation loop, bootstrap CIs, error decomposition, and figure/table export are not yet implemented. |
-| `src/recognize.py` | **Implemented, needs a run** | YOLO-box cropping + Gemini VLM reader + CER/confusion scoring. Run on a machine with internet and `GEMINI_API_KEY`. |
+```text
+config.yaml              settings (threshold 0.85, seed 42, CER levels, repetitions)
+src/
+  build_catalogue.py     Bangladeshi brand catalogue (11,999 brands) mapped to DDInter names
+  catalogue.py, generic_names.py   cleaning, combination splitting, salt words, synonyms
+  recognize.py           Stage R: cropping, Gemini or Claude reader, scoring, confusion model
+  normalize.py           Stage N: plain fuzzy, exact ("gold N") and safety-aware normalisers
+  normalize_v2.py        Stage N v2: cleaning, generic names, abbreviations, safety rules
+  ddi.py, screen.py      Stage S: DDInter lookup; DDI, polypharmacy, antimicrobial detectors
+  inject.py              seeded error injection (visual, uniform, Gemini-measured)
+  metrics.py             precision, recall, severity-weighted recall, bootstrap
+  make_rx.py             simulated prescriptions (pools A and B)
+  propagation.py, experiment.py    propagation, decomposition, control, drug-level analysis
+  real_readings.py, real_rx.py, gemini_point.py   experiments on Gemini's real readings
+  safe_norm_eval.py, safe_norm_heldout.py         safety-aware normaliser evaluation
+  norm_v2_eval.py        normaliser v2 on RxHandBD and on pharmacist-verified real pages
+  page_readings.py       real pages: contact sheets, matching readings, scoring readers
+  harm.py, pharmacist_pack.py, gemini_harm_sheet.py, pharmacist_context.py   harm analysis, expert sheets
+  robustness.py          prescription bootstrap, Unknown-severity sensitivity
+  figures.py             figures and tables
+tests/                   37 tests (pytest)
+tools/                   blind review page, mobile pharmacist form, fillable PDF workbook
+prompts/vlm_crop.txt     the recognition prompt
+data/processed/          DDInter (160,235 pairs), catalogue, gold brands, simulated prescriptions
+data/validation/         pharmacist's answers (anonymised)
+results/                 RESULTS.md, tables/, figures/, recognition/ (all reader outputs), runs/
+docs/                    VERIFY.md, work logs (log/), reviewer task sheet (review/), thesis (thesis/)
+```
 
----
+Prescription images are not stored here; they belong to their datasets
+(RxHandBD, Zenodo 10.5281/zenodo.18478741; 200-page set, Mendeley 10.17632/k62rfd23kz.2).
 
-## Dataset Sources & Verified Counts
-
-1. **DDInter Drug-Drug Interaction Snapshot** ([ddinter_cleaned.csv](data/processed/ddinter_cleaned.csv), downloaded 2026-09-26 from `https://ddinter.scbdd.com/download/`):
-   - `160,235` unique unordered interaction pairs across `1,939` unique drugs (deduplicated from `222,383` rows across 8 ATC category files: A, B, D, H, L, P, R, V).
-   - Severity distribution: `Moderate: 96,675`, `Unknown: 29,813`, `Major: 26,914`, `Minor: 6,833`.
-2. **Gold Bangladeshi Brand List** ([gold_brands.csv](data/processed/gold_brands.csv)):
-   - `128` unique Bangladeshi brand names mapping to `68` unique active generics (including `10` combination products).
-3. **Sample Catalogue** ([medicine_sample_7rows.csv](data/raw/medicine_sample_7rows.csv), gitignored raw directory):
-   - `7` sample brands (`9` expanded rows in [catalogue.csv](data/interim/catalogue.csv)).
-4. **External Datasets Documented in [data/README.md](data/README.md) (Not Currently in Workspace):**
-   - Full Assorted Medicine Dataset (`data/external/catalogue_2026-09-25/medicine.csv`), DGDA list (`data/external/dgda_2026-09-25/`), `prescriptions_200/`, `rxhandbd/`, and `bd_prescription_78/` are not committed to the repository and are not present locally.
-
----
-
-## Installation & Execution
-
-### Prerequisites & Setup
-- Python 3.9+ (verified on Python 3.14.3)
+## Setup
 
 ```bash
 git clone https://github.com/theniyazkhan/rxsafe.git
 cd rxsafe
-python -m venv venv
-# Windows: venv\Scripts\activate
-# Linux/macOS: source venv/bin/activate
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+python -m pytest -q          # 37 passed
 ```
 
-### Verified Commands
+## Reproduce the results
 
-Run the full test suite:
+Each command writes to `results/tables/` and `results/figures/` and logs a row in
+`results/runs/index.csv`.
+
 ```bash
-python -m pytest -v
+python -m src.build_catalogue                     # catalogue_bd.csv, catalogue_stats.json
+python -m src.make_rx                             # 500 simulated prescriptions per pool
+python -m src.experiment --mode all --pool A      # propagation, decomposition, control, drugs
+python -m src.experiment --mode all --pool B
+python -m src.real_readings                       # Gemini's 600 readings through Stage N
+python -m src.gemini_point                        # screen at Gemini's error rate
+python -m src.real_rx                             # prescriptions built from real readings
+python -m src.safe_norm_eval                      # safety-aware normaliser
+python -m src.safe_norm_heldout                   # held-out and brand-split checks
+python -m src.norm_v2_eval                        # normaliser v2, real pages vs verified reference
+python -m src.robustness                          # bootstrap CIs, Unknown sensitivity
+python -m src.figures
 ```
 
-Run standalone module checks:
+Recognition needs an API key and the images (see [`docs/VERIFY.md`](docs/VERIFY.md)):
+
 ```bash
-python -m src.ddi
-python -m src.screen
-python -m src.experiment --mode normalize --input data/processed/gold_brands.csv
+python -m src.recognize rxhandbd --dir "<RxHand Original>" --limit 600     # Gemini
+python -m src.recognize rxhandbd --dir "<RxHand Original>" --limit 600 --engine claude
+python -m src.recognize crop --images <Dataset>/images --labels <Dataset>/labels
+python -m src.recognize run                                                # page crops, Gemini
 ```
 
----
+## Status (14 December 2026)
 
-## Tests & Reproducibility
+- All controlled experiments, the Gemini RxHandBD run (600/600) and the normaliser
+  evaluations are complete.
+- Gemini read 498 of the 1,086 real-page crops (84 pages) before its free-tier run stopped;
+  Claude read all 1,086.
+- Pharmacist review returned (43 pages verified, 36 real misreads, 10 simulated misreads,
+  20 brands, 34 Unknown pairs). The physician could not take part.
+- Thesis v10 revised for all reviewer comments (`docs/review/`), one reviewer cleared.
 
-- **Current Test Status:** `python -m pytest -v` passes **25 / 25** tests across [tests/test_catalogue.py](tests/test_catalogue.py) (11), [tests/test_normalize.py](tests/test_normalize.py) (6), and [tests/test_screen.py](tests/test_screen.py) (8).
-- **Reproducibility Controls:**
-  - Centralized parameters in [config.yaml](config.yaml) (`normalize.threshold: 0.85`, `screen.polypharmacy_threshold: 5`, `screen.count_unknown_severity_as_alert: true`, `experiment.seed: 42`).
-  - Deterministic sorting (`mergesort`, sorted brand indexes, sorted canonical generic pairs) across catalogue loading, normalization, and safety screening.
+## Limitations
 
----
-
-## Known Limitations
-
-- **Catalogue Scope:** Because the full `medicine.csv` (`21,714` rows) and DGDA registered drug list are not present on disk, current experiments operate on the `128`-brand curated list in `data/processed/gold_brands.csv` (while `config.yaml` and `src/catalogue.py` retain compatibility for `medicine.csv` if added).
-- **No Clinical Image Validation Yet:** `data/raw/prescriptions_200/` and `data/raw/rxhandbd/` are not present locally, and no pharmacist-annotated prescription dataset or OCR/VLM evaluation has been executed yet.
-- **Metrics & Experiment Pipeline Incomplete:** `src/metrics.py` still requires `rx_id`-keyed multi-prescription scoring, `src/inject.py` has not yet been implemented, and **no CER 0–20% propagation experiments have been run yet**.
+Simulated prescriptions for the controlled experiments; one expert; a catalogue about four
+years old (22% of verified real names cannot be mapped); DDInter taken as given; two general
+vision-language readers, no fine-tuned specialist model.

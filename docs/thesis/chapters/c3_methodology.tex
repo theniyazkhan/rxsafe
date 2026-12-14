@@ -1,0 +1,144 @@
+\chapter{Methodology}
+\label{ch:method}
+
+This chapter describes the data, the three-stage pipeline, the normalisers, the experiments, the real-page evaluation, the expert review and the implementation. The study is a measurement study: errors are introduced at a known point and their effect is measured at the end of the pipeline, against the output of the same pipeline on correct medicine names. Every run uses a fixed random seed and is logged, so each number in Chapter~\ref{ch:results} can be regenerated from the code.
+
+\section{Overview of the Proposed Workflow}
+
+Figure~\ref{fig:workflow} shows the workflow. A handwritten medicine name is read (Stage~R), mapped to its generic compounds (Stage~N) and checked for interactions with the other drugs on the prescription (Stage~S). In the controlled experiments, Stage~R is replaced by errors injected at a chosen rate. The results are checked on real readings, on real prescription pages and by a pharmacist.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  st/.style={rectangle, rounded corners=3pt, draw, thick, align=center, text width=3.3cm, minimum height=1.5cm, font=\small},
+  src/.style={rectangle, draw, align=center, text width=3.3cm, minimum height=0.8cm, font=\footnotesize, fill=gray!8},
+  ev/.style={rectangle, rounded corners=3pt, draw, dashed, align=center, text width=4.4cm, minimum height=0.9cm, font=\footnotesize},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[st] (r) at (0,0) {\textbf{Stage R}\\Recognition\\handwritten crop $\rightarrow$ text};
+\node[st] (n) at (4.2,0) {\textbf{Stage N}\\Normalisation\\brand $\rightarrow$ generic(s)};
+\node[st] (s) at (8.4,0) {\textbf{Stage S}\\Screening\\generics $\rightarrow$ graded alerts};
+\node[src] (d1) at (0,2.1) {RxHandBD crops; 200 prescription pages};
+\node[src] (d2) at (4.2,2.1) {Brand catalogue (11,999 brands)};
+\node[src] (d3) at (8.4,2.1) {DDInter interactions};
+\node[ev] (inj) at (0,-2.4) {Error injection at a set character error rate (controlled experiments)};
+\node[ev] (m) at (6.3,-2.4) {Scoring against alerts from correct names; real pages; pharmacist review};
+\draw[arr] (r) -- (n); \draw[arr] (n) -- (s);
+\draw[arr] (d1) -- (r); \draw[arr] (d2) -- (n); \draw[arr] (d3) -- (s);
+\draw[arr] (inj.east) -| (n.south);
+\draw[arr] (s.south) |- (m.east);
+\end{tikzpicture}
+\caption{Overview of the workflow. Solid boxes are the pipeline stages; shaded boxes are the data each stage uses; dashed boxes show how the pipeline is used as a measuring instrument.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Dataset Description}
+
+Table~\ref{tab:data} lists the data sources.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Source & Content & Use \\
+\midrule
+DDInter \cite{ddinter2022} & 160,235 interaction pairs in the downloaded categories, graded Major, Moderate, Minor or Unknown & Stage S knowledge base \\
+Brand catalogue \cite{medicinedb} & 17,540 product rows, 11,999 unique brands, with generics and therapeutic classes & Stage N lookup \\
+Gold brand list & 128 commonly prescribed brands with hand-checked generics & Prescription pool A \\
+RxHandBD \cite{rxhandbd} & 5,578 labelled handwritten word crops, of which 2,533 are catalogue medicine names & Measuring a real reader (600 names) \\
+Prescription pages \cite{prescriptions200} & 200 de-identified handwritten pages with 1,086 boxed lines (1--18 per page), of which 1,017 are medicine names & Real-page evaluation and expert review \\
+\bottomrule
+\end{tabularx}
+\caption{Data sources and their use in the study.}
+\label{tab:data}
+\end{table}
+
+The catalogue is an MIT-licensed export of the medex.com.bd listing \cite{medicinedb}. The 2024 Mendeley catalogue \cite{mendeleycatalogue} could not be obtained in time; the export used is about four years old, which affects coverage of newer brands (Section~\ref{sec:res-coverage}).
+
+\subsection{Simulated Prescriptions}
+
+No public Bangladeshi dataset lists the drugs on each prescription, so the controlled experiments use simulated prescriptions sized like the audits: the number of drugs is $1+\text{Poisson}(4.06)$, limited to 1--10, which gives a mean of about five \cite{aziz2018,sultana2015}. Two pools of 500 prescriptions are generated with seed 42:
+\begin{itemize}[nosep]
+\item \textbf{Pool A (common brands):} drawn from the 128-brand gold list and run against the real catalogue, so catalogue gaps count as errors, as they would in a pharmacy.
+\item \textbf{Pool B (catalogue brands):} drawn from 300 catalogue brands whose generics all exist in DDInter, so normalisation of a correct name is perfect and recognition error is isolated.
+\end{itemize}
+Each drug line also carries non-medicine words (form, strength, dose and duration, for example ``Tab. \dots\ 500 mg 1+0+1 7 days'') for the control experiment.
+
+\section{The Pipeline}
+
+\subsection{Stage R: Recognition}
+
+Stage~R turns an image of a handwritten medicine name into text. Gemini 3.5 Flash-Lite \cite{geminiflashlite} is used zero-shot: each crop is sent with a fixed prompt (Appendix~\ref{app:prompt}) that asks for the name exactly as written, letter by letter, without correcting it to a known drug. Claude is used as a second reader of the real pages.
+
+\subsection{Stage N: Normalisation}
+
+Stage~N maps the recognised text to generic compounds. Three normalisers are compared.
+
+\textbf{Plain normaliser.} The text is lower-cased and stripped of punctuation and looked up in the catalogue. If there is no exact match, the closest brand by RapidFuzz similarity (\texttt{fuzz.ratio}) is accepted when its score is at least 0.85; otherwise the name is dropped. Each catalogue generic is split into components and mapped to a DDInter name by removing salt words and applying British-to-American spellings (for example paracetamol to acetaminophen).
+
+\textbf{Safety-aware normaliser.} Exact matches are kept, but a fuzzy match is \emph{flagged for the pharmacist} instead of accepted when (i) the reading has five or fewer letters, (ii) a brand from a different therapeutic system scores within 0.04 of the best match, or (iii) the best score is below 0.86 and other candidates exist. The settings were chosen by grid search on the first 464 Gemini readings and then frozen.
+
+\textbf{Improved normaliser (v2).} Real prescription lines contain more than a brand name. The improved normaliser keeps the safety rules and adds four steps, applied in order: (1) it removes the reader's question marks, strengths (``500 mg''), dosage-form words (``Tab'', ``suppository'', ``nasal drop'') and release codes (``SR'', ``MUPS''); (2) it accepts names written as \emph{generics} (``Ceftriaxone'') by exact lookup in a list built from the catalogue's generics and DDInter's drug names; (3) it maps standard abbreviations and name pairs (KCl to potassium chloride, GTN to nitroglycerin, pethidine to meperidine); and (4) for a line of several words, it accepts the first word only if it is an exact brand of more than three letters. Fuzzy matching of generic names is allowed only at a similarity of 0.92 or more. No setting of v2 was tuned on the real pages.
+
+\subsection{Stage S: Screening}
+\label{sec:stage-s}
+
+Stage~S checks the generics of one prescription with three detectors:
+\begin{itemize}[nosep]
+\item \textbf{Drug--drug interaction:} every pair of generics is looked up in DDInter and an alert is raised with the pair's severity.
+\item \textbf{Polypharmacy:} an alert is raised for five or more distinct generics.
+\item \textbf{Antimicrobials:} the prescription is flagged if it contains any of 55 antimicrobial generics, with a separate alert for two or more.
+\end{itemize}
+DDInter labels 18.6\% of its pairs ``Unknown''. Among commonly prescribed generics most Unknown pairs are clinically empty (for example paracetamol with amoxicillin), so the main analysis uses graded pairs only; a sensitivity analysis counts Unknown pairs with weight 1.
+
+\section{Error Injection}
+
+Recognition error is simulated by editing medicine names at a target character error rate (CER). Each letter is edited with probability equal to the CER; the edit is a substitution, deletion or insertion with probabilities 0.65, 0.20 and 0.15. Three substitution models are compared: a visual model in which letters are replaced by similar-looking cursive letters (a/o/u, n/m/r/u, i/l/t, e/c), a uniform model, and a model measured from Gemini's real readings. CER levels from 0 to 20\% are run with 10 repetitions each, and every curve is plotted against the CER actually achieved.
+
+\section{Experiments}
+
+\begin{enumerate}
+\item \textbf{Propagation (RQ1).} Medicine names are corrupted at each CER level, passed through Stages N and S, and scored.
+\item \textbf{Decomposition (RQ2).} Four runs cross correct or corrupted names with an exact lookup that knows every brand's true generics (``gold N'') or the real normaliser. Failure is $1-\text{SWR}$; R-only failure uses corrupted names with gold N, N-only failure uses correct names with the real normaliser, and the interaction term is the combined failure minus the sum of the two.
+\item \textbf{Control.} Either only medicine names or only non-medicine words are corrupted, and the character accuracy of the whole line is compared with SWR.
+\item \textbf{Which names fail (RQ3).} At 5\% and 10\% CER, a logistic regression models each name's failure from its length, the number of catalogue brands within two edits, and CER.
+\item \textbf{Real reader.} Gemini read a seeded random sample of 600 RxHandBD crops whose label is a catalogue brand. The readings are passed through Stage N, used as an error model, and substituted into simulated prescriptions so that the screen runs on real errors.
+\item \textbf{Normalisers.} The three normalisers are compared on Gemini's 600 readings, on the 136 readings that played no part in tuning, and on the real pages.
+\end{enumerate}
+
+\section{Real Prescription Pages}
+\label{sec:method-pages}
+
+Every boxed line of the 200-page set was cropped (1,086 crops). Claude read all of them; Gemini read the first 498 crops, covering 84 pages, before its free-tier run stopped. Both readings pass through Stages N and S unchanged.
+
+The pages carry no transcription, so a reference was built from the pharmacist's review. For 43 pages he checked each machine reading against the page image (Part A of the review). Names he confirmed keep that reading, names he corrected take his correction, and unclear names are left out. The resulting 237 verified names on 43 pages are the reference for the real pages. Because the pharmacist saw Claude's reading while checking, the reference may lean towards it; it is therefore used to score Gemini and the normalisers, and Claude's agreement with it is reported only as a check.
+
+\section{Expert Review}
+\label{sec:method-expert}
+
+A pharmacist from the Department of Pharmaceutical Sciences, North South University, reviewed the results on a mobile form that shows each prescription page beside the machine readings. A physician was invited but could not take part in the study period. The form has five parts:
+\begin{enumerate}[nosep]
+\item \textbf{Prescription pages:} whether each machine reading names the right medicine, and the interactions he would act on.
+\item \textbf{Real misreads:} the 36 distinct wrong-drug matches from Gemini's readings, shown with the handwriting.
+\item \textbf{Simulated misreads:} the 53 most frequent wrong-drug matches from the error-injection runs.
+\item \textbf{Brand check:} whether each gold brand is on the market and its generic is right.
+\item \textbf{Unknown pairs:} whether 40 DDInter pairs graded Unknown matter clinically.
+\end{enumerate}
+For each misread, the pharmacist judged whether a human reader could plausibly make the same error and rated the \emph{potential} harm on a 0--4 scale (0 none, 1 minor, 2 needs monitoring or a change of treatment, 3 serious, 4 potentially life-threatening), following Dean and Barber's method of scoring how serious an error could be without patient outcome data \cite{deanbarber1999}. Each misread received a score for a typical patient and a worst-case score; a rater could answer ``not assessable''. Harm scores entered for correctly read names are not used. Appendix~\ref{app:form} lists the questions.
+
+\section{Evaluation Metrics}
+\label{sec:method-metrics}
+
+An alert is identified by its prescription, type and drug pair. Precision and recall are computed against the alerts produced by correct names. The main metric is severity-weighted recall (SWR):
+\begin{equation}
+\text{SWR} = \frac{\sum_{a \in R \cap P} w(a)}{\sum_{a \in R} w(a)}, \qquad w = 3 \text{ (Major)},\ 2 \text{ (Moderate)},\ 1 \text{ (Minor)},
+\end{equation}
+where $R$ is the set of reference alerts and $P$ the predicted alerts. Major-interaction recall is also reported. At the name level, each reading is classed as \emph{correct} (same generics as the reference), \emph{dropped or flagged} (no automatic match), or \emph{wrong drug} (a different generic). Uncertainty is shown as 95\% intervals over the 10 repetitions and, for the main figures, by a bootstrap over prescriptions (1,000 resamples).
+
+\section{Implementation Environment}
+
+The pipeline and experiments are written in Python and published at \url{https://github.com/theniyazkhan/rxsafe}. Pandas and NumPy handle data, RapidFuzz provides fuzzy matching and edit distances, statsmodels fits the regression, Matplotlib draws the figures, and the \texttt{google-genai} SDK calls Gemini. Every experiment reads its settings from one configuration file and writes a dated run folder; a run log records the command, code version, seed and result. All random draws are seeded from the run seed (42), the repetition and the CER level. Thirty-seven automated tests check the catalogue mapping, the normalisers, screening, error injection and metrics. All experiments except recognition run on an ordinary laptop in minutes.
+
+\section{Ethical Considerations}
+
+All data are public and de-identified, and no patient or prescriber is identified. Prescription images are shown to the reviewing pharmacist only through an unlisted link that is withdrawn after the review, and are otherwise cited by their published identifiers. Machine readings are research output and are never used for dispensing.

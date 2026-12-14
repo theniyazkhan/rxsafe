@@ -72,3 +72,11 @@
 - Blocked by: real Stage R numbers need Gemini runs on my laptop; 2024 catalogue.
 - Tomorrow: Gemini on RxHandBD test set -> measured CER + confusion model ->
   rerun propagation with `results/recognition/confusion_gemini.json`; start Ch. 4-5.
+
+## 2026-12-10 to 2026-12-14
+
+See `docs/log/2026-12-10-niyaz.md` and `docs/log/2026-12-14-niyaz.md`. In short: Gemini
+RxHandBD run completed (600); real pages read (Claude 1,086, Gemini 498); pharmacist review
+returned; improved normaliser v2 (`src/normalize_v2.py`, `src/norm_v2_eval.py`); real-page
+evaluation against the pharmacist-verified reference; references checked; thesis v10 revised
+for reviewer comments a–i (`docs/review/`); 37 tests pass.

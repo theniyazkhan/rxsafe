@@ -1,0 +1,43 @@
+\documentclass[a4paper,11pt]{report}
+\usepackage{myStyle}
+
+\begin{document}
+
+\input{frontPages}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{tex/abstract}
+\input{tex/acknowledgements}
+
+\addcontentsline{toc}{chapter}{Table of Contents}
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{chapters/c1_introduction}
+\input{chapters/c2_literature}
+\input{chapters/c3_methodology}
+\input{chapters/c4_results}
+\input{chapters/c5_discussion}
+\input{chapters/c6_conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{ieeetrurl}
+\bibliography{references}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Appendices}
+\input{chapters/appendix}
+
+\end{document}

@@ -1,0 +1,48 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+In Bangladesh, most outpatient prescriptions are still written by hand, and the dispenser at a retail pharmacy decides what the patient takes by reading that paper. Software that reads handwriting is improving quickly, and the free data needed to check a prescription for dangerous drug combinations now exists. Joining the two could bring an automatic safety check to every pharmacy counter. Before that is done, however, one question must be answered: when the software misreads a medicine name, what happens to the safety check? This thesis builds such a system and uses it to measure the answer.
+
+\section{Background of the Study}
+\label{sec:background}
+
+A survey of Bangladeshi doctors found that 97.1\% still write their prescriptions by hand, often illegibly and in a mixture of English, Latin abbreviations and Bangla \cite{tabassum2022}. Manual audits show the safety burden these prescriptions carry. A study of 200 prescriptions from seven hospitals in four districts counted 5.06 drugs per prescription and 375 drug--drug interactions (DDIs) \cite{aziz2018}. A study of 200 inpatient prescriptions at a tertiary hospital found 4.89 drugs per prescription, an antibiotic in 78\% of them, no drug prescribed by generic name, and 409 DDIs \cite{sultana2015}. In Dhaka, potential DDIs were found in 58--63\% of outpatient prescriptions from government and private hospitals \cite{samadd2025}, and a district-hospital audit reported similar prescribing errors \cite{rahman2022}. A survey of 900 handwritten outpatient prescriptions also found frequent omissions and illegible handwriting \cite{biswas2014}.
+
+Handwriting creates a direct risk of dispensing the wrong drug. In January 2017 the High Court of Bangladesh ordered that prescriptions be written in clear block letters or printed \cite{hcorder2017}; two years later, illegible prescriptions were still reported to be common \cite{dhakatribune2019}. Misread names have caused deaths elsewhere: in one documented case, Isordil (isosorbide dinitrate) was dispensed as Plendil (felodipine), and the patient died \cite{charatan2000}. The World Health Organization treats such look-alike, sound-alike (LASA) name confusion as a recognised cause of medication error \cite{who2023lasa}.
+
+The parts needed to automate a prescription check are now public: images of Bangladeshi handwritten prescriptions \cite{prescriptions200,rxhandbd}, catalogues linking Bangladeshi brand names to their generic compounds \cite{mendeleycatalogue,medicinedb}, and DDInter, a free database of graded drug interactions \cite{ddinter2022,ddinter2025}. Handwriting recognisers for these prescriptions already report high accuracy \cite{tabassum2022,mia2024}, and general vision-language models can read handwriting without training \cite{ocrbench2023}.
+
+\section{Problem Statement}
+\label{sec:problem}
+
+No study has measured what reading errors do to an automated drug-interaction check on Bangladeshi handwritten prescriptions. Recognition work reports accuracy over whole words or pages, but a safety check depends on one kind of word, the medicine name, and on a second step that maps each brand to its generic compounds. A single misread letter can turn one real drug into another, so the check can fail silently while the reported accuracy stays high. This thesis measures that failure and tests how to reduce it.
+
+\section{Motivation}
+
+A reader that is 95\% accurate sounds safe. If the 5\% of errors fall on medicine names, however, the interaction check may miss exactly the combinations it exists to catch, and nobody would notice. Bangladesh has the conditions in which this risk is greatest: brand-name prescribing, thousands of similar local brand names, and dispensing by staff who rely on the written name. Measuring the risk before such systems are deployed is the motivation for this work.
+
+\section{Research Questions}
+
+\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=3.2em]
+\item How does drug--drug interaction detection change as character errors in recognised medicine names increase, and is there an error rate below which the check is safe?
+\item How much of the failure comes from recognition, and how much from mapping brand names to generic compounds (normalisation)?
+\item Which medicine names fail most often, and what happens to a prescription when a misread name becomes a different real drug?
+\end{enumerate}
+
+\section{Research Objectives}
+
+\begin{itemize}[nosep]
+\item To build an end-to-end pipeline from a handwritten medicine name to a graded interaction alert, using public Bangladeshi data and DDInter.
+\item To measure how controlled character errors in medicine names propagate into interaction detection, and to separate recognition from normalisation error.
+\item To measure a real reader, Gemini 3.5 Flash-Lite, on handwritten Bangladeshi medicine names and on real prescription pages.
+\item To design and test normalisers that reduce silent wrong-drug matches.
+\item To check the results with a pharmacist on real prescriptions and real misreadings.
+\end{itemize}
+
+\section{Scope}
+
+The pipeline is a research instrument, not a clinical product, and it is never used for dispensing. All data are public and de-identified. DDInter is taken as given and is not itself validated, beyond the pharmacist's review of selected interactions.
+
+\section{Thesis Organization}
+
+Chapter~\ref{ch:lit} reviews prescription-safety audits, handwriting recognition, drug-name matching and error propagation, and states the research gap. Chapter~\ref{ch:method} describes the data, the pipeline, the experiments, the expert review and the implementation. Chapter~\ref{ch:results} reports the results. Chapter~\ref{ch:discussion} interprets them and compares them with related studies. Chapter~\ref{ch:conclusion} summarises the contributions, limitations and future work.
