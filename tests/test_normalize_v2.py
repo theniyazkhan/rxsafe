@@ -35,3 +35,8 @@ def test_short_first_word_is_not_trusted(norm):
 
 def test_unknown_short_brand_is_flagged_not_guessed(norm):
     assert norm.normalize("Empa")["matched_generic"] is None
+
+
+def test_slash_parts_naming_different_drugs_are_flagged(norm):
+    r = norm.normalize("KT/KCL")
+    assert r["abstained"] and r["flag"] == "slash_conflict"

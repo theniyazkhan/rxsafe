@@ -58,7 +58,7 @@ src/
   harm.py, pharmacist_pack.py, gemini_harm_sheet.py, pharmacist_context.py   harm analysis, expert sheets
   robustness.py          prescription bootstrap, Unknown-severity sensitivity
   figures.py             figures and tables
-tests/                   37 tests (pytest)
+tests/                   38 tests (pytest)
 tools/                   blind review page, mobile pharmacist form, fillable PDF workbook
 prompts/vlm_crop.txt     the recognition prompt
 data/processed/          DDInter (160,235 pairs), catalogue, gold brands, simulated prescriptions
@@ -78,7 +78,7 @@ cd rxsafe
 python -m venv .venv
 # Windows: .venv\Scripts\Activate.ps1   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q          # 37 passed
+python -m pytest -q          # 38 passed
 ```
 
 ## Reproduce the results

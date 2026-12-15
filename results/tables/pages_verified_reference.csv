@@ -75,7 +75,7 @@ R_057,57,7,OK,Osartil,Osartil,,,
 R_057,57,8,OK,Pantonix,Pantonix,,,
 R_057,57,9,OK,GTN SR,GTN SR,nitroglycerin,nitroglycerin,brand
 R_058,58,2,OK,Naproxen,Naproxen,naproxen,naproxen,brand
-R_058,58,3,OK,Omeprazole / Famotid,Omeprazole / Famotid,omeprazole,omeprazole,brand
+R_058,58,3,OK,Omeprazole / Famotid,Omeprazole / Famotid,omeprazole,,
 R_058,58,4,OK,P/C,P/C,acetaminophen + caffeine,acetaminophen + caffeine,brand
 R_058,58,5,OK,Emistat,Emistat,ondansetron,ondansetron,brand
 R_058,58,6,OK,Omeprazole,Omeprazole,omeprazole,omeprazole,brand
@@ -176,7 +176,7 @@ R_007,7,6,OK,Xyril,Xyril,hydroxyzine,hydroxyzine,brand
 R_080,80,1,OK,Ceftriaxone,Ceftriaxone,,ceftriaxone,generic
 R_080,80,10,OK,Domin,Domin,domperidone,domperidone,brand
 R_080,80,11,OK,Omep,Omep,omeprazole,omeprazole,brand
-R_080,80,12,OK,KT/KCL,KT/KCL,,ketorolac,brand
+R_080,80,12,OK,KT/KCL,KT/KCL,,,
 R_080,80,2,OK,Moxquin,Moxquin,moxifloxacin,moxifloxacin,brand
 R_080,80,3,OK,Clindamycin,Clindamycin,clindamycin,clindamycin,generic
 R_080,80,4,OK,Diasulin,Diasulin,,,

@@ -1,7 +1,13 @@
 \chapter{Literature Review}
 \label{ch:lit}
 
-This chapter reviews five bodies of work that meet in this thesis: audits of prescription safety, recognition of handwritten prescriptions, vision-language models used as readers, drug-name matching and error propagation, and drug-interaction knowledge. It ends with the research gap that the thesis addresses.
+This chapter reviews six bodies of work that meet in this thesis: medication errors and electronic prescribing, audits of prescription safety, recognition of handwritten prescriptions, vision-language models used as readers, drug-name matching and error propagation, and drug-interaction knowledge. Table~\ref{tab:litsummary} at the end of the review summarises the main studies, and the chapter closes with the research gap that the thesis addresses.
+
+\section{Medication Errors and Electronic Prescribing}
+
+The World Health Organization estimates that medication errors cost US\$42 billion a year worldwide and has made their reduction a global patient-safety priority \cite{who2017mwh}. A large part of this burden starts at the prescription. Comparing 199 handwritten and 199 electronic prescriptions at a teaching hospital in Riyadh, Albarrak et al.\ found errors in 35.7\% of the handwritten ones and 2.5\% of the electronic ones, with the largest differences in omitted doses and routes \cite{albarrak2014}. Electronic prescribing with built-in checks reduces harm further: in Bates et al.'s before-and-after trial at a Boston teaching hospital, physician computer order entry with dose, allergy and interaction checks cut non-intercepted serious medication errors by 55\% \cite{bates1998}.
+
+Automated checks have their own failure mode. In a review of 17 studies, van der Sijs et al.\ found that clinicians override 49--96\% of drug safety alerts, and that overriding is often justified \cite{vandersijs2006}. An interaction check is useful only if its alerts are both complete enough to catch serious interactions and precise enough to be believed. All of these studies, however, assume that the drug names entered into the system are correct. None considers a check that must first read the names from handwriting.
 
 \section{Prescription Safety in Bangladesh and South Asia}
 
@@ -13,7 +19,7 @@ All of these studies were done by hand at one or a few sites, and none proposes 
 
 \section{Recognition of Handwritten Prescriptions}
 
-Tabassum et al.\ surveyed Bangladeshi doctors, found that 97.1\% write prescriptions by hand, and built a recogniser for a Handwritten Medical Term Corpus of 17,431 samples covering 480 medical terms \cite{tabassum2022}. Mia et al.\ applied a deep convolutional network to a locally collected prescription dataset \cite{mia2024}. Public datasets now include 200 de-identified full prescription pages with boxes drawn round each medicine line \cite{prescriptions200} and RxHandBD, 5,578 cropped handwritten words from prescriptions \cite{rxhandbd}.
+Tabassum et al.\ surveyed Bangladeshi doctors, found that 97.1\% write prescriptions by hand, and built a recogniser for a Handwritten Medical Term Corpus of 17,431 samples covering 480 medical terms \cite{tabassum2022}. Mia et al.\ applied a deep convolutional network to a locally collected prescription dataset \cite{mia2024}. Larger Bangla handwriting resources exist for general text: BanglaLekha-Isolated, for example, holds 166,105 images of 84 handwritten Bangla characters collected in Dhaka and Comilla \cite{banglalekha2017}. Bangladeshi prescriptions, however, write medicine names mostly in English script, so these resources help with the Bangla instructions on a page more than with the drug names. Public datasets now include 200 de-identified full prescription pages with boxes drawn round each medicine line \cite{prescriptions200} and RxHandBD, 5,578 cropped handwritten words from prescriptions \cite{rxhandbd}.
 
 Outside Bangladesh, handwriting recognition moved from recurrent networks to transformer encoder--decoders such as TrOCR, which pairs pre-trained image and text transformers \cite{trocr2023}. Ali et al.\ segment the medicine section of Pakistani prescriptions with Mask R-CNN and transcribe it with an extended TrOCR model \cite{ali2024}. Paul et al.\ extract medicine names from Indian prescriptions using only weak labels and a medicine language model, and report more than a 2.5-fold gain over off-the-shelf systems \cite{paul2023}.
 
@@ -25,15 +31,51 @@ Large multimodal models can read text without training for it. OCRBench, an eval
 
 \section{Drug-Name Matching and Error Propagation}
 
-Turning a recognised word into a drug is a string-matching problem with a known safety risk. Lambert et al.\ found that name confusion accounts for about one in four reported medication errors in the United States, and that every similarity measure they tested predicted confusion \cite{lambert1999}. Kondrak and Dorr developed similarity measures to find confusable drug names, which became the basis of a screening tool used by the US Food and Drug Administration \cite{kondrak2006}. The WHO recommends system-level defences against look-alike, sound-alike names \cite{who2023lasa}. The similarity that confuses a person also misleads a fuzzy matcher, which can turn a misreading into a confident match to another drug.
+Turning a recognised word into a drug is a string-matching problem with a known safety risk. Lambert et al.\ found that name confusion accounts for about one in four reported medication errors in the United States, and that every similarity measure they tested predicted confusion \cite{lambert1999}. Kondrak and Dorr developed similarity measures to find confusable drug names, which became the basis of a screening tool used by the US Food and Drug Administration \cite{kondrak2006}. The WHO recommends system-level defences against look-alike, sound-alike names \cite{who2023lasa}. One such defence, ``Tall Man'' lettering that capitalises the differing part of similar names, reduced selection errors in an eye-tracking study by Filik et al.\ \cite{filik2004}, and Emmerton and Rizk, drawing on interviews with safety experts, psycholinguists and pharmacists, describe the environmental and human factors behind look-alike dispensing errors \cite{emmerton2012}. Automated detection is also possible after the fact: Lambert et al.\ built an algorithm that flags likely wrong-drug orders in electronic records from name similarity and the patient's diagnoses; of 506 flags reviewed by clinicians, 61 (12.1\%) were confirmed errors \cite{lambert2019}. These defences act on names typed or printed by people. None addresses names produced by a machine reader, whose errors need not resemble human ones.
 
-Outside medicine, the effect of reading errors on later processing has been measured directly. Van Strien et al.\ showed that OCR errors degrade several downstream language tasks by different amounts \cite{vanstrien2020}, and Hamdi et al.\ measured how falling OCR quality lowers named-entity recognition \cite{hamdi2020}. No comparable measurement exists for a clinical safety check.
+Mapping a written drug name to a standard concept is itself an established problem. In the United States, RxNorm provides normalised names for clinical drugs and links them to other drug vocabularies, so that decision support can act on ingredients rather than brand names \cite{nelson2011}. No comparable resource exists for Bangladeshi brands, so this thesis maps brands to ingredients through a local catalogue. The similarity that confuses a person also misleads a fuzzy matcher, which can turn a misreading into a confident match to another drug.
+
+Outside medicine, the effect of reading errors on later processing has been measured directly. Van Strien et al.\ showed that OCR errors degrade several downstream language tasks by different amounts \cite{vanstrien2020}, and Hamdi et al.\ measured how falling OCR quality lowers named-entity recognition \cite{hamdi2020}. Nguyen et al.\ survey the many methods proposed to correct OCR output after recognition, from error models to language models \cite{nguyen2021}. The fuzzy normaliser in this thesis is such a correction step, and the safety-aware normaliser instead flags doubtful matches rather than correcting them. No comparable measurement exists for a clinical safety check.
 
 \section{Drug-Interaction Knowledge and Automated Checks}
 
 Commercial interaction databases are costly. DDInter is free and links about 0.24 million interaction associations among 1,833 approved drugs, each with a risk level and mechanism \cite{ddinter2022}; its second release covers 302,516 interactions among 2,290 drugs \cite{ddinter2025}. Public catalogues map Bangladeshi brands to their generics \cite{mendeleycatalogue,medicinedb}.
 
 The closest work to this thesis is a 2026 feasibility study by Abdullah and Mamun, an offline smartphone app for rural Bangladeshi clinics \cite{abdullah2026}. It detects medicine lines in a photographed prescription, reads them with a CRNN fine-tuned on 660 prescription crops, maps brands to ingredients and checks them against an interaction table derived from DrugBank. On 89 real medicine lines, it named the correct ingredient for 36.0\% and a wrong one for 2.2\%. The authors report that wrong readings caused spurious warnings, but they do not measure interaction detection against a reference, and their table has no severity grades.
+
+Interaction databases also disagree with each other. Comparing four drug-interaction compendia, Abarca et al.\ found 406 interactions rated major by at least one, but only 9 (2.2\%) rated major by all four \cite{abarca2004}. Any automated screen therefore inherits the judgement of its knowledge base; this thesis measures what reading errors cost relative to that knowledge base, not the knowledge base itself.
+
+\section{Summary of Reviewed Studies}
+
+Table~\ref{tab:litsummary} summarises the main studies reviewed, what each found, and what it leaves open for an automated check of handwritten prescriptions.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}p{2.9cm}XX@{}}
+\toprule
+Study & Data and setting & Main finding & Open for this thesis \\
+\midrule
+Albarrak et al.\ 2014 \cite{albarrak2014} & 398 prescriptions, Saudi teaching hospital & Errors in 35.7\% of handwritten vs 2.5\% of electronic prescriptions & Handwriting remains the norm in Bangladesh \\
+Bates et al.\ 1998 \cite{bates1998} & CPOE trial, US teaching hospital & Serious medication errors fell 55\% with computer order entry & Assumes drug names are entered correctly \\
+van der Sijs et al.\ 2006 \cite{vandersijs2006} & Review of 17 studies & 49--96\% of drug safety alerts overridden & Effect of reading errors on alert quality \\
+Aziz et al.\ 2018 \cite{aziz2018} & 200 prescriptions, 7 Bangladeshi hospitals & 5.06 drugs per prescription; 375 interactions & Manual audit only \\
+Samadd et al.\ 2025 \cite{samadd2025} & Outpatient prescriptions, Dhaka & Potential interactions in 58--63\% & Manual check with Medscape \\
+Tabassum et al.\ 2022 \cite{tabassum2022} & 17,431 samples of 480 medical terms & 97.1\% of surveyed doctors write by hand; word-level recognition & No mapping to drugs or safety check \\
+Ali et al.\ 2024 \cite{ali2024} & Pakistani prescriptions & Mask R-CNN segmentation and TrOCR transcription & Output is text only \\
+MIRAGE 2024 \cite{mirage2024} & 743,118 simulated Indian prescriptions & 82\% accuracy on medicine names and doses & Accuracy, not safety \\
+OCRBench 2023 \cite{ocrbench2023} & 29 datasets & Multimodal models weak on handwriting, lean on word meaning & Clinical effect of such errors \\
+Lambert et al.\ 1999 \cite{lambert1999} & Reported confusion pairs & Similarity predicts name confusion; about 1 in 4 errors & Human errors, not machine readings \\
+Lambert et al.\ 2019 \cite{lambert2019} & 488,481 electronic orders & Similarity-based flags; 12.1\% confirmed wrong-drug errors & Typed orders, not handwriting \\
+van Strien et al.\ 2020 \cite{vanstrien2020} & OCR'd historical text & OCR errors degrade downstream language tasks & No clinical task \\
+Abarca et al.\ 2004 \cite{abarca2004} & Four interaction compendia & Only 2.2\% of major interactions agreed by all four & Knowledge-base choice \\
+Abdullah and Mamun 2026 \cite{abdullah2026} & Offline app, 89 real lines & Correct ingredient for 36.0\%, wrong for 2.2\% & No detection rate, no severity \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of the main studies reviewed.}
+\label{tab:litsummary}
+\end{table}
 
 \section{Research Gap}
 \label{sec:gap}
@@ -62,10 +104,10 @@ Abdullah and Mamun \cite{abdullah2026} & yes & yes & yes & -- & examples only & 
 
 From this comparison, five gaps follow.
 
-\begin{enumerate}[label=\textbf{G\arabic*.}, leftmargin=2.6em, itemsep=1pt, topsep=3pt]
-\item \textbf{No link between reading accuracy and safety.} Recognition studies report word or character accuracy, and audits report interaction counts, but no study measures how interaction detection changes as reading error rises. It is therefore unknown whether a reader that is 90\% or 95\% accurate is safe enough. This thesis measures that relationship directly (RQ1).
-\item \textbf{Normalisation is ignored.} Bangladeshi prescribing is brand-based, so every name must be mapped to its generic compounds against a catalogue of about 12,000 local brands before any check is possible. No study separates the error added by this step from the error added by reading. This thesis separates the two (RQ2).
-\item \textbf{Silent wrong drugs are not counted.} A misread name that matches another real brand produces a different medicine, not a visible error. No study measures how often this happens or what it does to a prescription. This thesis measures it with a real reader and rates the harm with a pharmacist (RQ3).
-\item \textbf{No severity weighting.} Missing a major interaction matters more than missing a minor one, but existing automated checks either have no severity grades or report raw counts. This thesis scores every result by severity-weighted recall.
-\item \textbf{Little real-page validation.} The only automated check on real Bangladeshi pages reports examples of false warnings, not detection rates. This thesis tests the pipeline on pharmacist-verified real pages.
+\begin{enumerate}[label=G\arabic*., leftmargin=2.6em, itemsep=1pt, topsep=3pt]
+\item \emph{No link between reading accuracy and safety.} Recognition studies report word or character accuracy, and audits report interaction counts, but no study measures how interaction detection changes as reading error rises. It is therefore unknown whether a reader that is 90\% or 95\% accurate is safe enough. This thesis measures that relationship directly (RQ1).
+\item \emph{Normalisation is ignored.} Bangladeshi prescribing is brand-based, so every name must be mapped to its generic compounds against a catalogue of about 12,000 local brands before any check is possible. No study separates the error added by this step from the error added by reading. This thesis separates the two (RQ2).
+\item \emph{Silent wrong drugs are not counted.} A misread name that matches another real brand produces a different medicine, not a visible error. No study measures how often this happens or what it does to a prescription. This thesis measures it with a real reader and rates the harm with a pharmacist (RQ3).
+\item \emph{No severity weighting.} Missing a major interaction matters more than missing a minor one, but existing automated checks either have no severity grades or report raw counts. This thesis scores every result by severity-weighted recall.
+\item \emph{Little real-page validation.} The only automated check on real Bangladeshi pages reports examples of false warnings, not detection rates. This thesis tests the pipeline on pharmacist-verified real pages.
 \end{enumerate}

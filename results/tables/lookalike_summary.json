@@ -1,0 +1,11 @@
+{
+  "brands": 11999,
+  "threshold": 0.85,
+  "pairs_at_threshold": 3215,
+  "pairs_different_drug": 1453,
+  "pairs_different_system": 810,
+  "brands_with_different_drug_lookalike": 2206,
+  "share_brands_with_different_drug_lookalike": 0.1838,
+  "brands_with_different_system_lookalike": 1298,
+  "share_brands_with_different_system_lookalike": 0.1082
+}

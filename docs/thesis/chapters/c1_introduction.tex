@@ -6,7 +6,11 @@ In Bangladesh, most outpatient prescriptions are still written by hand, and the 
 \section{Background of the Study}
 \label{sec:background}
 
-A survey of Bangladeshi doctors found that 97.1\% still write their prescriptions by hand, often illegibly and in a mixture of English, Latin abbreviations and Bangla \cite{tabassum2022}. Manual audits show the safety burden these prescriptions carry. A study of 200 prescriptions from seven hospitals in four districts counted 5.06 drugs per prescription and 375 drug--drug interactions (DDIs) \cite{aziz2018}. A study of 200 inpatient prescriptions at a tertiary hospital found 4.89 drugs per prescription, an antibiotic in 78\% of them, no drug prescribed by generic name, and 409 DDIs \cite{sultana2015}. In Dhaka, potential DDIs were found in 58--63\% of outpatient prescriptions from government and private hospitals \cite{samadd2025}, and a district-hospital audit reported similar prescribing errors \cite{rahman2022}. A survey of 900 handwritten outpatient prescriptions also found frequent omissions and illegible handwriting \cite{biswas2014}.
+Medication errors are among the most common preventable causes of harm in health care. The World Health Organization estimates their global cost at US\$42 billion a year and in 2017 made ``Medication Without Harm'' its third Global Patient Safety Challenge, with the aim of halving severe avoidable medication-related harm \cite{who2017mwh}. Errors can enter at every step from prescribing to administration, but the written prescription is the first step and the one on which all later steps depend: a pharmacist can only dispense, and a safety check can only test, what was written and what was read.
+
+Handwriting makes that step fragile. In a hospital study in Saudi Arabia, 35.7\% of handwritten prescriptions contained errors against 2.5\% of electronic ones \cite{albarrak2014}. Where prescriptions are entered electronically, computerised checks help: in a classic trial, computerised physician order entry with decision support cut non-intercepted serious medication errors by 55\% \cite{bates1998}. Such systems assume that the drug names they check are correct. In countries where prescriptions are still written on paper, that assumption fails at the first step, because the names must first be read.
+
+Bangladesh is such a country. A survey of Bangladeshi doctors found that 97.1\% still write their prescriptions by hand, often illegibly and in a mixture of English, Latin abbreviations and Bangla \cite{tabassum2022}. Manual audits show the safety burden these prescriptions carry. A study of 200 prescriptions from seven hospitals in four districts counted 5.06 drugs per prescription and 375 drug--drug interactions (DDIs) \cite{aziz2018}. A study of 200 inpatient prescriptions at a tertiary hospital found 4.89 drugs per prescription, an antibiotic in 78\% of them, no drug prescribed by generic name, and 409 DDIs \cite{sultana2015}. In Dhaka, potential DDIs were found in 58--63\% of outpatient prescriptions from government and private hospitals \cite{samadd2025}, and a district-hospital audit reported similar prescribing errors \cite{rahman2022}. A survey of 900 handwritten outpatient prescriptions also found frequent omissions and illegible handwriting \cite{biswas2014}.
 
 Handwriting creates a direct risk of dispensing the wrong drug. In January 2017 the High Court of Bangladesh ordered that prescriptions be written in clear block letters or printed \cite{hcorder2017}; two years later, illegible prescriptions were still reported to be common \cite{dhakatribune2019}. Misread names have caused deaths elsewhere: in one documented case, Isordil (isosorbide dinitrate) was dispensed as Plendil (felodipine), and the patient died \cite{charatan2000}. The World Health Organization treats such look-alike, sound-alike (LASA) name confusion as a recognised cause of medication error \cite{who2023lasa}.
 
@@ -19,11 +23,19 @@ No study has measured what reading errors do to an automated drug-interaction ch
 
 \section{Motivation}
 
-A reader that is 95\% accurate sounds safe. If the 5\% of errors fall on medicine names, however, the interaction check may miss exactly the combinations it exists to catch, and nobody would notice. Bangladesh has the conditions in which this risk is greatest: brand-name prescribing, thousands of similar local brand names, and dispensing by staff who rely on the written name. Measuring the risk before such systems are deployed is the motivation for this work.
+A reader that is 95\% accurate sounds safe. Accuracy, however, is averaged over every character on the page, while an interaction check depends on a handful of them. If the 5\% of errors fall on dose instructions, the check is unaffected; if they fall on medicine names, it may miss exactly the combinations it exists to catch. An example from this study's data is typical: a vision-language model read the handwritten brand Ecosprin (aspirin) as ``Esopirin'', a fuzzy matcher turned that into Esopin (esomeprazole), and the screen went on to check a stomach-acid drug in place of a blood thinner. Nothing failed visibly; the aspirin simply disappeared from the check. A system can therefore report high accuracy and still be unsafe, and nobody would notice from the accuracy figure alone.
+
+Bangladesh has the conditions in which this risk is greatest. Doctors prescribe by brand rather than generic name \cite{sultana2015}, the local market has about 12,000 brands \cite{medicinedb}, and many of them differ by one or two letters: in the catalogue used here, almost one brand in five has a look-alike that is a different drug (Section~\ref{sec:res-lookalike}). Medicines are mostly dispensed at retail pharmacies by staff who rely on the written name, and patients commonly take five drugs at once \cite{aziz2018}, so each prescription carries several interactions that a correct reading would reveal.
+
+At the same time, the tools to automate the check are suddenly within reach. General vision-language models can read handwriting without training \cite{ocrbench2023}, public datasets of Bangladeshi prescriptions have appeared \cite{prescriptions200,rxhandbd}, and a free graded interaction database exists \cite{ddinter2022}. A first offline app that joins these parts has already been built for Bangladeshi clinics \cite{abdullah2026}. Systems of this kind are likely to reach pharmacy counters before anyone has measured how reading errors change what they report.
+
+That measurement matters for trust as well as safety. Clinicians already override 49--96\% of drug safety alerts in electronic systems \cite{vandersijs2006}; a check that silently misses serious interactions, or raises alerts for drugs that are not on the prescription, will lose what trust it has. A system that knows when it is unsure, and says so, can instead direct the pharmacist's attention to the few names that need a second look.
+
+This thesis is therefore motivated by a practical question asked before deployment rather than after harm: how accurate must a prescription reader be, and where must its errors not fall, for an automated interaction check to be safe? Answering it gives developers a target, gives pharmacists a sense of what such a check can and cannot be trusted to do, and gives regulators a way to judge such systems by their effect on safety rather than by reading accuracy.
 
 \section{Research Questions}
 
-\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=3.2em]
+\begin{enumerate}[label=RQ\arabic*., leftmargin=3.2em]
 \item How does drug--drug interaction detection change as character errors in recognised medicine names increase, and is there an error rate below which the check is safe?
 \item How much of the failure comes from recognition, and how much from mapping brand names to generic compounds (normalisation)?
 \item Which medicine names fail most often, and what happens to a prescription when a misread name becomes a different real drug?
@@ -39,10 +51,20 @@ A reader that is 95\% accurate sounds safe. If the 5\% of errors fall on medicin
 \item To check the results with a pharmacist on real prescriptions and real misreadings.
 \end{itemize}
 
+\section{Contributions}
+
+\begin{itemize}[nosep]
+\item An end-to-end, open-source pipeline from a handwritten Bangladeshi medicine name to a severity-graded interaction alert, used as a measuring instrument.
+\item The first measured relationship between medicine-name reading error and severity-weighted interaction recall, with a decomposition into recognition and normalisation error.
+\item A measurement of a real vision-language reader on 600 handwritten names and 39 pharmacist-verified prescriptions, including the silent wrong-drug matches it produces.
+\item A catalogue-wide analysis of look-alike brand names, and a safety-aware normaliser that turns many silent wrong-drug matches into visible flags.
+\item An expert review by a pharmacist of the machine's readings, substitutions and their potential harm.
+\end{itemize}
+
 \section{Scope}
 
 The pipeline is a research instrument, not a clinical product, and it is never used for dispensing. All data are public and de-identified. DDInter is taken as given and is not itself validated, beyond the pharmacist's review of selected interactions.
 
 \section{Thesis Organization}
 
-Chapter~\ref{ch:lit} reviews prescription-safety audits, handwriting recognition, drug-name matching and error propagation, and states the research gap. Chapter~\ref{ch:method} describes the data, the pipeline, the experiments, the expert review and the implementation. Chapter~\ref{ch:results} reports the results. Chapter~\ref{ch:discussion} interprets them and compares them with related studies. Chapter~\ref{ch:conclusion} summarises the contributions, limitations and future work.
+Chapter~\ref{ch:lit} reviews medication errors and electronic prescribing, prescription-safety audits, handwriting recognition, vision-language readers, drug-name matching and error propagation, and interaction knowledge, and states the research gap. Chapter~\ref{ch:method} describes the data, the pipeline, the experiments, the expert review and the implementation. Chapter~\ref{ch:results} reports the results. Chapter~\ref{ch:discussion} interprets them and compares them with related studies. Chapter~\ref{ch:conclusion} summarises the contributions, limitations and future work.

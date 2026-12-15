@@ -105,6 +105,14 @@ class NormaliserV2(SafeNormalizer):
         res = None
         # whole text, cleaned text, then parts written as alternatives ("KT/KCL")
         parts = [clean_reading(x) for x in str(raw).split("/")] if isinstance(raw, str) and "/" in raw else []
+        # parts that name DIFFERENT drugs ("KT/KCL": ketorolac or potassium chloride) are
+        # ambiguous: flag the line for the pharmacist instead of picking one
+        hits = [e for e in (self._exact(q) for q in parts) if e]
+        if len({tuple(sorted(e["matched_generic"])) for e in hits}) > 1:
+            res = {"query_clean": cleaned, "matched_brand": None, "matched_generic": None,
+                   "score": 0.0, "abstained": True, "flag": "slash_conflict", "route": None}
+            self._cache[key] = res
+            return res
         for q in dict.fromkeys([full, cleaned, *parts]):
             e = self._exact(q)
             if e:

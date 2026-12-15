@@ -33,7 +33,7 @@ clean names is perfect by construction, so recognition error is isolated).
 
 Pool B, severity-weighted DDI recall (SWR) vs medicine-name CER:
 1% -> 0.974, 2% -> 0.949, 5% -> 0.843, 10% -> 0.656, 20% -> 0.316.
-Roughly linear, about 3.5 SWR points lost per 1% CER, with **no safe plateau**
+Roughly linear, about 3.9 SWR points lost per 1% of achieved name CER (pool B; 3.4 per point of target CER), with **no safe plateau**
 (no knee). Precision stays high (0.97 at 10% CER): failure is overwhelmingly
 *silent omission*, not false alarms. Visual-confusion and uniform-noise injection
 give the same curve (difference < 0.01 at every level).
@@ -260,3 +260,40 @@ Screen on 39 real prescriptions (45 reference alerts, 11 Major, reference = veri
 names through v2): verified names + plain N recall 0.911, precision 0.932, SWR 0.935;
 Gemini + plain N 0.689 / 0.886 / 0.739, Major 11/11; Gemini + v2 0.733 / 0.971 / 0.739,
 Major 9/11 (the 2 others rest on flagged readings "Ivoprex", "Roke 10").
+
+## Finding 12 (2026-12-15): KT/KCl fix, updated real-page numbers
+
+`src/normalize_v2.py` now flags a line written as alternatives ("KT/KCl") when its parts
+name different drugs (here ketorolac and potassium chloride) instead of resolving it to
+the first part's brand. New test: `tests/test_normalize_v2.py::test_slash_parts_naming_different_drugs_are_flagged`
+(38 tests pass). Rerun: `python -m src.norm_v2_eval`. These numbers replace Finding 11's
+real-page rows; the RxHandBD rows are unchanged.
+
+| Real pages | Plain N | v2 |
+|---|---|---|
+| Gemini on verified names (173): correct / wrong / flagged | 75.1 / 2.9 / 22.0 | 79.8 / 1.2 / 19.1 |
+
+Gemini on verified pages: 74.6% exact, CER 9.3% (mappable names only). Verified names
+reaching a generic: plain 75.5%, v2 76.8%; 55 unmappable (incl. the two KT/KCl lines).
+
+Screen on 39 real prescriptions (44 reference alerts, 11 Major):
+
+| Names | Precision | Recall | F1 | SWR | Major |
+|---|---|---|---|---|---|
+| Verified names, plain N | 0.932 | 0.932 | 0.932 | 0.956 | 11/11 |
+| Gemini, plain N | 0.886 | 0.705 | 0.785 | 0.756 | 11/11 |
+| Gemini, v2 | 0.970 | 0.727 | 0.831 | 0.733 | 9/11 |
+
+Caveat: the reference generics are mapped with v2 and v2's rules were written after
+inspecting real-page readings, so the v2 row is exploratory.
+
+## Finding 13 (2026-12-15): look-alike brands in the catalogue (`python -m src.lookalike_catalogue`)
+
+All pairs of the 11,999 catalogue brands compared with `fuzz.ratio` (the plain
+normaliser's similarity). 3,215 pairs score >= 0.85; 1,453 are different drugs (generic
+text with salt words removed differs) and 810 are different therapeutic systems.
+2,206 brands (18.4%) have a different-drug look-alike; 1,298 (10.8%) one from a
+different system. Examples: Anzitor (atorvastatin) / Azitor (azithromycin) 0.92;
+Daomin (metformin) / Domin (domperidone) 0.91; Comet (metformin) / Omet (omeprazole) 0.89;
+Zimax (azithromycin) / Imax (esomeprazole) 0.89. Outputs: `tables/lookalike_pairs.csv`,
+`tables/lookalike_summary.json`.

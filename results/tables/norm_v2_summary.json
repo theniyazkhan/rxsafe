@@ -48,10 +48,10 @@
   "coverage_on_verified_names": {
     "names": 237,
     "v1_reaches_generic": 0.7553,
-    "v2_reaches_generic": 0.7764,
+    "v2_reaches_generic": 0.7679,
     "v2_routes": {
-      "brand": 153,
-      "none": 53,
+      "brand": 151,
+      "none": 55,
       "generic": 23,
       "brand_fuzzy": 7,
       "generic_fuzzy": 1
@@ -60,48 +60,48 @@
   },
   "gemini_on_verified_pages": {
     "pages": 39,
-    "names": 175,
-    "exact": 0.7486,
-    "cer": 0.0921,
+    "names": 173,
+    "exact": 0.7457,
+    "cer": 0.0932,
     "v1": {
-      "correct": 0.7486,
-      "wrong": 0.0286,
-      "flag": 0.2229
+      "correct": 0.7514,
+      "wrong": 0.0289,
+      "flag": 0.2197
     },
     "v2": {
-      "correct": 0.8,
-      "wrong": 0.0114,
-      "flag": 0.1886
+      "correct": 0.7977,
+      "wrong": 0.0116,
+      "flag": 0.1908
     }
   },
   "screen_on_real_pages": {
     "prescriptions": 39,
-    "reference_ddi_alerts": 45,
+    "reference_ddi_alerts": 44,
     "correct_reading_v1": {
       "tp": 41.0,
       "fp": 3.0,
-      "fn": 4.0,
+      "fn": 3.0,
       "precision": 0.9318,
-      "recall": 0.9111,
-      "swr": 0.9348,
+      "recall": 0.9318,
+      "swr": 0.9556,
       "major_recall": 1.0
     },
     "gemini_v1": {
       "tp": 31.0,
       "fp": 4.0,
-      "fn": 14.0,
+      "fn": 13.0,
       "precision": 0.8857,
-      "recall": 0.6889,
-      "swr": 0.7391,
+      "recall": 0.7045,
+      "swr": 0.7556,
       "major_recall": 1.0
     },
     "gemini_v2": {
-      "tp": 33.0,
+      "tp": 32.0,
       "fp": 1.0,
       "fn": 12.0,
-      "precision": 0.9706,
-      "recall": 0.7333,
-      "swr": 0.7391,
+      "precision": 0.9697,
+      "recall": 0.7273,
+      "swr": 0.7333,
       "major_recall": 0.8182
     }
   }

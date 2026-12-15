@@ -80,3 +80,21 @@ RxHandBD run completed (600); real pages read (Claude 1,086, Gemini 498); pharma
 returned; improved normaliser v2 (`src/normalize_v2.py`, `src/norm_v2_eval.py`); real-page
 evaluation against the pharmacist-verified reference; references checked; thesis v10 revised
 for reviewer comments a–i (`docs/review/`); 37 tests pass.
+
+### 2026-12-15
+Supervisor and reviewer comments addressed in thesis v10.1: prescription pages and word
+crops shown in the dataset section; precision, recall, F1, SWR and CER defined as
+equations; new Figure 3.1; "choice of recogniser" paragraph (why a pre-trained reader);
+look-alike subsection with real crops and a catalogue-wide count (Finding 13); longer
+introduction (background, motivation, contributions) and literature review (new section on
+medication errors and electronic prescribing, 11 new verified references, summary table).
+KT/KCl normaliser fix and updated real-page numbers (Finding 12). 38 tests pass.
+Pre-defence slides rebuilt on the 8-section outline; script split between Esha (slides
+1-11) and Niyaz (slides 12-21).
+Later on 2026-12-15 (v10.2): Figure 3.1 redrawn as a five-step work-procedure tree (the
+pipeline figure moved to Section 3.3); bold removed from running text; Appendix B kept on
+the same page as Appendix A; every table checked against `results/tables/`. Correction:
+the propagation slope is about 3.9 SWR points per point of achieved medicine-name CER
+(pool B), not 3.5 (3.5 matched the target CER, not the achieved CER the figure plots);
+Table 4.2 now labels its column "Target CER" and gives the achieved values. Reference
+numbering fixed (a citation in a table caption had been numbered first).

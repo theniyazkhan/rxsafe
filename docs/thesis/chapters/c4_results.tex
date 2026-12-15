@@ -42,7 +42,7 @@ Coverage limits the screen before any reading takes place (Table~\ref{tab:covera
 \toprule
 & \multicolumn{3}{c}{Pool A (common brands)} && \multicolumn{3}{c}{Pool B (catalogue brands)} \\
 \cmidrule{2-4}\cmidrule{6-8}
-CER & SWR & Precision & Major rec. && SWR & Precision & Major rec. \\
+Target CER & SWR & Precision & Major rec. && SWR & Precision & Major rec. \\
 \midrule
 0\%  & 0.506 & 0.707 & 0.500 && 1.000 & 1.000 & 1.000 \\
 2\%  & 0.472 & 0.705 & 0.475 && 0.949 & 0.994 & 0.942 \\
@@ -52,11 +52,11 @@ CER & SWR & Precision & Major rec. && SWR & Precision & Major rec. \\
 20\% & 0.138 & 0.582 & 0.200 && 0.316 & 0.925 & 0.293 \\
 \bottomrule
 \end{tabular}
-\caption[Severity-weighted recall (SWR), precision and Major-interaction recall at selected error rates]{Severity-weighted recall (SWR), precision and Major-interaction recall at selected error rates (\path{propagation_summary.csv}, visual model).}
+\caption[Severity-weighted recall (SWR), precision and Major-interaction recall at selected error rates]{Severity-weighted recall (SWR), precision and Major-interaction recall at selected error rates (\path{propagation_summary.csv}, visual model). The CER achieved is slightly below the target; in pool B it is 1.8, 4.6, 9.1, 13.7 and 18.0\% for the targets 2--20\%.}
 \label{tab:propagation}
 \end{table}
 
-When recognition error is isolated (pool B), interaction recall falls steadily, by about 3.5 SWR points for each percentage point of CER (Figure~\ref{fig:propagation}, Table~\ref{tab:propagation}). There is no safe plateau: even 2\% CER loses about 5\% of the severity-weighted signal. Precision stays high (0.970 at 10\% CER), so the screen fails mainly by \emph{silently missing} interactions, not by raising false alarms. For common brands (pool A), SWR is only 0.506 with no reading error at all.
+When recognition error is isolated (pool B), interaction recall falls steadily, by about 3.9 SWR points for each percentage point of the CER actually achieved (Figure~\ref{fig:propagation}, Table~\ref{tab:propagation}). There is no safe plateau: even a 2\% target CER (1.8\% achieved) loses about 5\% of the severity-weighted signal. Precision stays high (0.970 at 10\% CER), so the screen fails mainly by \emph{silently missing} interactions, not by raising false alarms. For common brands (pool A), SWR is only 0.506 with no reading error at all.
 
 A bootstrap over prescriptions gives wider but clearly separated intervals: in pool B, SWR is 0.832 (95\% CI 0.797--0.868) at 5\% CER and 0.608 (0.564--0.653) at 10\%; in pool A it is 0.506 (0.446--0.572) with no reading error (\texttt{bootstrap\_ci.csv}). Counting DDInter's Unknown pairs changes SWR by at most 0.03 in pool A and 0.008 in pool B (\texttt{unknown\_sensitivity.csv}).
 
@@ -96,7 +96,7 @@ B & 10\% & 0.76 & 0.00 & 0.34 & $-0.41$ \\
 \label{tab:decomp}
 \end{table}
 
-For common brands, normalisation alone loses 49\% of the severity-weighted signal (Table~\ref{tab:decomp}), as much as recognition error causes at 5\% CER. Its cause is coverage: brands missing from the catalogue and generics missing from DDInter. The interaction term is strongly negative: without fuzzy repair, 5\% CER would lose 51\% of the signal in pool B, but with fuzzy normalisation it loses only 16\%. Normalisation therefore both causes failure and repairs it, so the two error sources do not simply add.
+For common brands, normalisation alone loses 49\% of the severity-weighted signal (Table~\ref{tab:decomp}), as much as recognition error causes at 5\% CER. Its cause is coverage and mapping: common brands missing from the four-year-old catalogue, and catalogue generics recorded or mapped differently from the hand-checked ones, so their interactions are not found. DDInter's own gaps do not count here, because the reference alerts come from the same DDInter. The interaction term is strongly negative: without fuzzy repair, 5\% CER would lose 51\% of the signal in pool B, but with fuzzy normalisation it loses only 16\%. Normalisation therefore both causes failure and repairs it, so the two error sources do not simply add.
 
 \section{Aggregate Accuracy Is Not Safety}
 
@@ -110,6 +110,7 @@ For common brands, normalisation alone loses 49\% of the severity-weighted signa
 Corrupting only the dose, form and duration words, down to a line accuracy of 93.7\% (pool A) or 93.9\% (pool B), leaves SWR unchanged. Corrupting only the medicine names to a \emph{higher} line accuracy of 98.1\% (A) or 97.9\% (B) cuts SWR from 0.506 to 0.299 in pool A and from 1.000 to 0.656 in pool B (Figure~\ref{fig:control}; \texttt{control.csv}). Two readers with the same reported accuracy can therefore differ greatly in safety.
 
 \section{Which Names Fail (RQ3)}
+\label{sec:res-rq3}
 
 \begin{table}[H]
 \centering
@@ -129,7 +130,52 @@ CER & 19.627 & 0.533 & $<10^{-100}$ \\
 
 Short names and names with many look-alikes fail most (Table~\ref{tab:logit}). At 10\% CER, the rate at which a name turns into a different real drug rises from 0.1\% for names with no catalogue neighbour within two edits to 5.5\% for names with more than twenty. Failure rates by therapeutic system lie between 15.5\% and 32.1\%; antimicrobials (20.8\%) and cardiovascular drugs (18.5\%) are not more vulnerable than average. In pool A, whether the brand is in the catalogue dominates every other factor (coefficient $-2.96$).
 
+\subsection{Look-alike Names}
+\label{sec:res-lookalike}
+
+The regression points to look-alike names, and the catalogue is full of them. Comparing every pair of the 11,999 catalogue brands with the same similarity the plain normaliser uses, 3,215 pairs score 0.85 or more; in 1,453 of them the two brands are different drugs, and in 810 they belong to different therapeutic systems. As a result, 18.4\% of brands (2,206) have at least one look-alike that is a different drug, and 10.8\% (1,298) have one from a different therapeutic system (\path{lookalike_summary.json}). A reading that drifts from one of these brands towards its neighbour is accepted as the neighbour. Table~\ref{tab:lookalike-pairs} gives examples.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Brand & Generic & Look-alike & Generic & Similarity \\
+\midrule
+Anzitor & atorvastatin (lipid-lowering) & Azitor & azithromycin (antibiotic) & 0.92 \\
+Daomin & metformin (antidiabetic) & Domin & domperidone (antiemetic) & 0.91 \\
+Comet & metformin (antidiabetic) & Omet & omeprazole (acid-reducing) & 0.89 \\
+Zimax & azithromycin (antibiotic) & Imax & esomeprazole (acid-reducing) & 0.89 \\
+Seclo & omeprazole (acid-reducing) & Eclo & clobetasol (topical steroid) & 0.89 \\
+\bottomrule
+\end{tabular}
+\caption[Look-alike brand pairs in the catalogue]{Look-alike brand pairs in the catalogue that are different drugs (\path{lookalike_pairs.csv}).}
+\label{tab:lookalike-pairs}
+\end{table}
+
+Figure~\ref{fig:lookalike-crops} shows real cases from Gemini's readings of RxHandBD (Section~\ref{sec:res-gemini}). Algin, an antispasmodic, was read as ``Alvin'' and matched to Alin, which is ranitidine; Iracet, an antiepileptic, was read as ``Iracef'' and matched to Intracef, an antibiotic. Each misreading is one or two letters, and each turned into a real but different drug. The safety-aware normaliser (Section~\ref{sec:res-safe}) flags three of these five readings, because the name is short or a rival brand of another class scores almost as high; Esopirin and darbit are still matched, because their wrong match has no close rival.
+
+\begin{figure}[H]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccc}
+\includegraphics[width=2.4cm]{figures/crop_P2074.jpg} &
+\includegraphics[width=2.4cm]{figures/crop_P3107.jpg} &
+\includegraphics[width=2.4cm]{figures/crop_P3737.jpg} &
+\includegraphics[width=2.4cm]{figures/crop_P2320.jpg} &
+\includegraphics[width=2.4cm]{figures/crop_P3177.jpg} \\[2pt]
+\small Algin & \small Ecosprin & \small Iracet & \small Barbit & \small Alcet \\
+\footnotesize tiemonium & \footnotesize aspirin & \footnotesize levetiracetam & \footnotesize phenobarbitone & \footnotesize levocetirizine \\[3pt]
+\small ``Alvin'' & \small ``Esopirin'' & \small ``Iracef'' & \small ``darbit'' & \small ``Alcef'' \\
+\footnotesize $\rightarrow$ ranitidine & \footnotesize $\rightarrow$ esomeprazole & \footnotesize $\rightarrow$ cefradine & \footnotesize $\rightarrow$ irbesartan & \footnotesize $\rightarrow$ cefdinir \\
+\footnotesize flagged & \footnotesize still wrong & \footnotesize flagged & \footnotesize still wrong & \footnotesize flagged
+\end{tabular}
+\caption[Real look-alike misreads]{Real look-alike misreads. Top: the handwritten crop, its label and generic. Below: Gemini's reading, the drug the plain normaliser matched it to, and what the safety-aware normaliser does with it.}
+\label{fig:lookalike-crops}
+\end{figure}
+
 \section{A Real Reader: Gemini 3.5 Flash-Lite}
+\label{sec:res-gemini}
 
 \begin{table}[H]
 \centering
@@ -218,51 +264,51 @@ The 200 pages hold 1,086 boxed lines; 69 (6.4\%) are orders such as diet, fluid 
 
 \subsection{Verified Reference}
 
-The pharmacist checked the machine readings on 43 pages. Of 241 medicine names, he confirmed 235, corrected 3 and marked 3 as unclear. With his corrections, 237 names form the verified reference. The reference may lean towards Claude's readings, which he saw while checking (Section~\ref{sec:method-pages}).
+The pharmacist checked the machine readings on 43 pages. Of 241 medicine names, he confirmed 235, judged 3 to be misread (giving the correct name for 2 of them) and marked 3 as unclear. With his corrections, 237 names form the verified reference. The reference may lean towards Claude's readings, which he saw while checking (Section~\ref{sec:method-pages}).
 
 \subsection{Gemini on Real Pages}
 
-Gemini's run covered 39 of the 43 verified pages, with 175 verified names that the normaliser can map. Gemini read 74.9\% of these names exactly (after removing strengths and form words), with a CER of 9.2\%. Table~\ref{tab:pages} shows what the normalisers do with its readings.
+Gemini's run covered 39 of the 43 verified pages, with 173 verified names that the normaliser can map. Gemini read 74.6\% of these names exactly (after removing strengths and form words), with a CER of 9.3\%. These names are the ones that can be scored; names that no normaliser can map are left out, so this CER describes the mappable names only. Table~\ref{tab:pages} shows what the normalisers do with its readings.
 
 \begin{table}[H]
 \centering
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Outcome for Gemini's readings (175 names) & Plain normaliser & Improved (v2) \\
+Outcome for Gemini's readings (173 names) & Plain normaliser & Improved (v2) \\
 \midrule
-Correct generic, automatic & 74.9\% & 80.0\% \\
-Wrong drug (silent) & 2.9\% & 1.1\% \\
-Flagged for the pharmacist & 22.3\% & 18.9\% \\
+Correct generic, automatic & 75.1\% & 79.8\% \\
+Wrong drug (silent) & 2.9\% & 1.2\% \\
+Flagged for the pharmacist & 22.0\% & 19.1\% \\
 \bottomrule
 \end{tabular}
 \caption[Gemini's readings on the pharmacist-verified pages]{Gemini's readings on the pharmacist-verified pages (\path{norm_v2_summary.json}, \path{pages_gemini_vs_reference.csv}).}
 \label{tab:pages}
 \end{table}
 
-The improved normaliser raised correct automatic matches by 5.1 points and cut silent wrong-drug matches from 5 names to 2. On the verified names themselves, it reached a generic for 77.6\% against 75.5\% for the plain page normaliser, and it removed five confident wrong matches: Empa, an empagliflozin brand missing from the catalogue, had been matched by the plain normaliser to an esomeprazole brand. The 53 verified names (22.4\%) that no normaliser can map are brands missing from the catalogue or intravenous fluids.
+The improved normaliser raised correct automatic matches by 4.6 points and cut silent wrong-drug matches from 5 names to 2. On the verified names themselves, it reached a generic for 76.8\% against 75.5\% for the plain page normaliser, and it removed five confident wrong matches: Empa, an empagliflozin brand missing from the catalogue, had been matched by the plain normaliser to an esomeprazole brand. The 55 verified names (23.2\%) that no normaliser maps are brands missing from the catalogue, intravenous fluids, and two lines written as ``KT/KCl'', which the improved normaliser flags because the two parts name different drugs (ketorolac and potassium chloride).
 
 Where Gemini and Claude both reached a generic on the same name (289 names on 84 pages), they agreed on 95.8\% and named different real drugs for 12. Five of these 12 lie on verified pages, and in all five Gemini's reading was the wrong one: Zimax (azithromycin) read as Timax (esomeprazole), Kacin (amikacin) as Kaein (ketamine), Rolac (ketorolac) as Rold J (roxithromycin), Bislol (bisoprolol) as Bisotol (misoprostol), and Napa DS (paracetamol) as Naprox (naproxen).
 
 \subsection{Interaction Screening on Real Prescriptions}
 
-On the 39 real prescriptions, the verified names produce 45 graded interaction alerts, 11 of them Major. Table~\ref{tab:realscreen} compares the screen run on Gemini's readings with this reference.
+On the 39 real prescriptions, the verified names produce 44 graded interaction alerts, 11 of them Major. Table~\ref{tab:realscreen} compares the screen run on Gemini's readings with this reference.
 
 \begin{table}[H]
 \centering
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-& Recall & Precision & SWR \\
+& Precision & Recall & F1 & SWR & Major \\
 \midrule
-Verified names, plain normaliser & 0.911 & 0.932 & 0.935 \\
-Gemini readings, plain normaliser & 0.689 & 0.886 & 0.739 \\
-Gemini readings, improved normaliser (v2) & 0.733 & 0.971 & 0.739 \\
+Verified names, plain normaliser & 0.932 & 0.932 & 0.932 & 0.956 & 11/11 \\
+Gemini readings, plain normaliser & 0.886 & 0.705 & 0.785 & 0.756 & 11/11 \\
+Gemini readings, improved normaliser (v2) & 0.970 & 0.727 & 0.831 & 0.733 & 9/11 \\
 \bottomrule
 \end{tabular}
-\caption{Interaction screening on 39 real prescriptions against the alerts from the verified names through the improved normaliser (45 alerts).}
+\caption[Interaction screening on 39 real prescriptions]{Interaction screening on 39 real prescriptions against the alerts from the verified names through the improved normaliser (44 alerts, 11 Major; \path{norm_v2_summary.json}).}
 \label{tab:realscreen}
 \end{table}
 
-Even with every name read correctly, the plain normaliser misses 4 of the 45 alerts, because it cannot map generic names and abbreviations. With Gemini's readings, the screen keeps 74\% of the severity-weighted signal on real prescriptions. This is higher than the simulated values at Gemini's error rate on RxHandBD, because Gemini's error rate on these pages is lower (9.2\% against 14.3\%), and Figure~\ref{fig:propagation} predicts an SWR of about 0.7 at that rate for catalogued brands. The improved normaliser raises recall from 0.689 to 0.733 and precision from 0.886 to 0.971, cutting false alerts from 4 to 1. It keeps 9 of the 11 Major alerts automatically; the other two depend on readings it flags (``Ivoprex'' and ``Roke 10''), so they are sent to the pharmacist rather than lost silently.
+Even with every name read correctly, the plain normaliser misses 3 of the 44 alerts, because it cannot map generic names and abbreviations. With Gemini's readings, the screen keeps about three quarters of the severity-weighted signal on real prescriptions (SWR 0.756 with the plain normaliser, 0.733 with v2). This is higher than the simulated values at Gemini's error rate on RxHandBD, because Gemini's error rate on these pages is lower (9.3\% against 14.3\%), and Figure~\ref{fig:propagation} predicts an SWR of about 0.7 at that rate for catalogued brands. The improved normaliser raises recall from 0.705 to 0.727, precision from 0.886 to 0.970 and F1 from 0.785 to 0.831, cutting false alerts from 4 to 1. Its SWR is slightly lower (0.733 against 0.756) because it keeps 9 of the 11 Major alerts automatically; the other two depend on readings it flags (``Ivoprex'' and ``Roke 10''), so they are sent to the pharmacist rather than checked automatically. Because the reference generics were mapped with v2 and v2's rules were written after inspecting these pages, the v2 row is exploratory and may favour v2; the plain-normaliser rows are not affected by this.
 
 \section{Expert Review}
 \label{sec:res-expert}
@@ -287,7 +333,7 @@ E: Unknown pairs & 34 & 40 \\
 \label{tab:expert}
 \end{table}
 
-\textbf{Real misreads.} The pharmacist judged that a person reading the handwriting could plausibly make 12 of Gemini's 36 substitutions (33\%); he judged the other 24 to be errors a human reader would not make. Table~\ref{tab:harm10} gives his harm scores for the first ten. For a typical patient, seven were scored 1 (minor), two scored 2 and one scored 0. In the worst case (nine answered), four were scored 4 (potentially life-threatening), two 3, two 2 and one 0. Barbit (phenobarbitone) matched to irbesartan was scored 4, with the note that irbesartan can cause fatal toxicity in pregnancy; Desolon (an oral contraceptive) matched to triamcinolone was scored 3 for contraceptive failure. All five substitutions that change the drug's therapeutic use were scored 3 or 4 in the worst case, against one of the four that keep the same use.
+\emph{Real misreads.} The pharmacist judged that a person reading the handwriting could plausibly make 12 of Gemini's 36 substitutions (33\%); he judged the other 24 to be errors a human reader would not make. Table~\ref{tab:harm10} gives his harm scores for the first ten. For a typical patient, seven were scored 1 (minor), two scored 2 and one scored 0. In the worst case (nine answered), four were scored 4 (potentially life-threatening), two 3, two 2 and one 0. Barbit (phenobarbitone) matched to irbesartan was scored 4, with the note that irbesartan can cause fatal toxicity in pregnancy; Desolon (an oral contraceptive) matched to triamcinolone was scored 3 for contraceptive failure. All five substitutions that change the drug's therapeutic use were scored 3 or 4 in the worst case, against one of the four that keep the same use.
 
 \begin{table}[H]
 \centering
@@ -312,9 +358,9 @@ Domin & domperidone & palonosetron & Yes & 1 & 4 \\
 \label{tab:harm10}
 \end{table}
 
-\textbf{Simulated misreads.} All ten rated simulated substitutions were judged errors a human could make, as expected for errors simulated from similar-looking letters. Typical-patient harm was 2 for seven, 1 for two and not assessable for one; worst-case harm was 3 for four and 2 for five.
+\emph{Simulated misreads.} All ten rated simulated substitutions were judged errors a human could make, as expected for errors simulated from similar-looking letters. Typical-patient harm was 2 for seven, 1 for two and not assessable for one; worst-case harm was 3 for four and 2 for five.
 
-\textbf{Interactions on a real page.} For one page, the pharmacist listed the interactions he would act on (Table~\ref{tab:page7}). He and Stage~S agree on itraconazole with esomeprazole. His most serious concern, itraconazole with hydroxyzine, which he rated Major and advised against using together, has no entry in DDInter, nor does azithromycin with hydroxyzine. In the other direction, Stage~S raises itraconazole with albendazole and three alerts from ketoconazole, which comes from a brand that is most likely a medicated shampoo: the catalogue records the generic but not the route.
+\emph{Interactions on a real page.} For one page, the pharmacist listed the interactions he would act on (Table~\ref{tab:page7}). He and Stage~S agree on itraconazole with esomeprazole. His most serious concern, itraconazole with hydroxyzine, which he rated Major and advised against using together, has no entry in DDInter, nor does azithromycin with hydroxyzine. In the other direction, Stage~S raises itraconazole with albendazole and three alerts from ketoconazole, which comes from a brand that is most likely a medicated shampoo: the catalogue records the generic but not the route.
 
 \begin{table}[H]
 \centering
@@ -334,12 +380,12 @@ ketoconazole (shampoo) + three other drugs & not flagged & Moderate (3 alerts) \
 \label{tab:page7}
 \end{table}
 
-\textbf{Brands and Unknown pairs.} Of 20 gold brands checked, the pharmacist confirmed 16 as on the market and was unsure of 4; he confirmed the generic for 10, was unsure of 1 and queried 2. He judged none of the 34 Unknown-graded DDInter pairs he reviewed to be clinically relevant, which supports leaving Unknown pairs out of the screen.
+\emph{Brands and Unknown pairs.} Of 20 gold brands checked, the pharmacist confirmed 16 as on the market and was unsure of 4; he confirmed the generic for 10, was unsure of 1 and queried 2. He judged none of the 34 Unknown-graded DDInter pairs he reviewed to be clinically relevant, which supports leaving Unknown pairs out of the screen.
 
 \section{Answers to the Research Questions}
 
 \begin{description}[style=nextline]
-\item[RQ1.] Interaction recall falls steadily with medicine-name CER, by about 3.5 SWR points per percentage point, with no safe plateau. At Gemini's error rate, about half of the severity-weighted interactions are missed even for catalogued brands; on 39 real prescriptions, about a quarter are missed.
-\item[RQ2.] For common brands, normalisation (catalogue and DDInter coverage) causes as much failure as recognition at 5\% CER. Fuzzy normalisation also repairs many small reading errors, so the two sources interact. Safer normalisers halve silent wrong-drug matches, and the improved normaliser raises both recall and precision on real prescriptions.
-\item[RQ3.] Failures concentrate in short names and names with many look-alikes, not in drug classes. A misread name that becomes another drug usually changes the drug's class, and these substitutions received the highest harm scores from the pharmacist.
+\item[RQ1.] Interaction recall falls steadily with medicine-name CER, by about 3.9 SWR points per percentage point, with no safe plateau. At Gemini's error rate, about half of the severity-weighted interactions are missed even for catalogued brands; on 39 real prescriptions, about a quarter are missed.
+\item[RQ2.] For common brands, normalisation (catalogue coverage and mapping) causes as much failure as recognition at 5\% CER. Fuzzy normalisation also repairs many small reading errors, so the two sources interact. Safer normalisers halve silent wrong-drug matches, and the improved normaliser raises precision, recall and F1 on real prescriptions.
+\item[RQ3.] Failures concentrate in short names and names with many look-alikes, not in drug classes; 18.4\% of catalogue brands have a look-alike that is a different drug. A misread name that becomes another drug usually changes the drug's class, and these substitutions received the highest harm scores from the pharmacist.
 \end{description}
