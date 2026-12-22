@@ -1,0 +1,17 @@
+{
+  "title": "RxSafe: code and data for \"From ink to alert\" (handwritten prescription reading errors and drug-interaction screening)",
+  "upload_type": "software",
+  "description": "Code, configuration, AI readings, pharmacist review answers (anonymised) and result tables for the study \"From ink to alert: How recognition and normalisation errors in handwritten Bangladeshi prescriptions propagate into missed drug-interaction alerts\". The pipeline reads a cropped handwritten medicine name, maps the brand to its generic compounds and screens each prescription against DDInter; the experiments measure how reading and normalisation errors change severity-weighted interaction recall.",
+  "creators": [
+    {"name": "Khan, Niyaz Ahmad", "affiliation": "Department of Computer Science and Engineering, Metropolitan University, Sylhet, Bangladesh", "orcid": "0009-0006-9791-9735"},
+    {"name": "Esha, Eshrath Jahan", "affiliation": "Department of Computer Science and Engineering, Metropolitan University, Sylhet, Bangladesh"},
+    {"name": "Rabby, Md. Tanvir Haider", "affiliation": "Department of Pharmaceutical Sciences, North South University, Dhaka, Bangladesh"},
+    {"name": "Amin, Ruhul", "affiliation": "Department of Computer Science and Engineering, Metropolitan University, Sylhet, Bangladesh"}
+  ],
+  "license": "MIT",
+  "keywords": ["handwriting recognition", "drug-drug interactions", "medication safety", "vision-language models", "Bangladesh", "prescriptions", "error propagation"],
+  "related_identifiers": [
+    {"identifier": "10.17632/k62rfd23kz.2", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.18478741", "relation": "references", "scheme": "doi"}
+  ]
+}

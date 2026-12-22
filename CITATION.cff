@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "RxSafe: code and data for \"From ink to alert\""
+type: software
+authors:
+  - family-names: Khan
+    given-names: Niyaz Ahmad
+    affiliation: "Metropolitan University, Sylhet, Bangladesh"
+    orcid: "https://orcid.org/0009-0006-9791-9735"
+  - family-names: Esha
+    given-names: Eshrath Jahan
+    affiliation: "Metropolitan University, Sylhet, Bangladesh"
+  - family-names: Rabby
+    given-names: Md. Tanvir Haider
+    affiliation: "North South University, Dhaka, Bangladesh"
+  - family-names: Amin
+    given-names: Ruhul
+    affiliation: "Metropolitan University, Sylhet, Bangladesh"
+repository-code: "https://github.com/theniyazkhan/rxsafe"
+license: MIT
+version: "1.0-thesis"
+date-released: "2026-12-22"

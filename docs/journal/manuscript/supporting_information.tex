@@ -1,0 +1,106 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{plain}
+
+\begin{document}
+
+\section*{S1 Table. The two reader models and how they were used.}
+\begin{tabular}{|p{1.35in}|p{2.35in}|p{2.2in}|}
+\hline
+ & \textbf{Gemini 3.5 Flash-Lite} & \textbf{Claude Opus 5.5}\\ \hline
+Provider & Google DeepMind & Anthropic\\ \hline
+Role in this study & Reader under study (Stage R) & Second reader of the real pages\\ \hline
+Model type & Natively multimodal reasoning model & Multimodal reasoning model\\ \hline
+Architecture & Not stated for Flash-Lite; by descent from Gemini 3 Pro, a sparse mixture-of-experts transformer & Not published\\ \hline
+Parameters & Not published & Not published\\ \hline
+Context and output & Up to 1M input tokens; up to 64K output tokens & Up to 1M input tokens; up to 128K output tokens\\ \hline
+Knowledge cutoff & March 2026 & June 2026\\ \hline
+Training on this study's data & None (zero-shot) & None (zero-shot)\\ \hline
+Access & Gemini API, google-genai Python SDK, model gemini-3.5-flash-lite, free tier & Claude app\\ \hline
+Input & One crop per request, unchanged, with the prompt in S1 Appendix & The crops of one page, with the same instruction\\ \hline
+Generation settings & Provider defaults & App defaults\\ \hline
+Output handling & First line kept, quotation marks removed; rate-limit failures retried, never to obtain a different answer & One reading per line; ``?'' kept as an uncertainty flag\\ \hline
+Items read & 600 RxHandBD crops (seed 42); 498 page crops (84 pages) & 1,086 page crops (200 pages); 30 RxHandBD crops\\ \hline
+Dates & 10--14 December 2026 & 10--14 December 2026\\ \hline
+\end{tabular}
+
+\newpage
+\section*{S2 Table. Baseline name matchers on Gemini's readings.}
+Every matcher accepts exact brand matches first. Thresholds were chosen on the first 464 readings as the one with the fewest wrong drugs among those at least as correct there as the safety-aware normaliser (72.2\%); the last 136 readings were held out. The plain normaliser is the Indel row at 0.85.
+
+{\small\begin{tabular}{|p{1.45in}|*{6}{>{\centering\arraybackslash}p{0.62in}|}}
+\hline
+\textbf{Matcher} & \textbf{Threshold} & \textbf{Correct} & \textbf{Wrong drug} & \textbf{Flagged} & \textbf{Wrong at 69.7\% correct} & \textbf{Held-out correct / wrong}\\ \hline
+Indel (plain normaliser) & 0.85 & 71.3\% & 6.3\% & 22.3\% & 5.2\% & 85 / 5\\ \hline
+Levenshtein & 0.83 & 73.2\% & 3.8\% & 23.0\% & 2.2\% & 91 / 3\\ \hline
+Jaro--Winkler & 0.94 & 70.2\% & 5.2\% & 24.7\% & 4.6\% & 84 / 4\\ \hline
+Phonetic (Metaphone) & 0.85 & 72.2\% & 24.0\% & 3.8\% & 14.4\% & 93 / 36\\ \hline
+Safety-aware rules, Indel & see Methods & 69.7\% & 2.7\% & 27.7\% & -- & 83 / 1\\ \hline
+Safety-aware rules, Levenshtein & see note & 71.8\% & 1.8\% & 26.3\% & -- & 88 / 1\\ \hline
+\end{tabular}}
+
+Note: the Levenshtein version uses threshold 0.82, acceptance score 0.84, rival margin 0.06 and short-name limit 4, chosen on the tuning readings by the same rule. Percentages are of all 600 readings; ``Wrong at 69.7\% correct'' is interpolated along each matcher's threshold curve.
+
+\newpage
+\section*{S3 Table. Interactions on one real page.}
+The pharmacist's judgement of the interactions on one prescription page, compared with the alerts raised by Stage S from DDInter.
+
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Pair} & \textbf{Pharmacist} & \textbf{Stage S (DDInter)}\\ \hline
+itraconazole + hydroxyzine & Major, avoid together & no entry\\ \hline
+azithromycin + hydroxyzine & flagged & no entry\\ \hline
+itraconazole + esomeprazole & flagged & Moderate\\ \hline
+itraconazole + albendazole & not flagged & Moderate\\ \hline
+ketoconazole (likely a shampoo) + three other drugs & not flagged & Moderate (3 alerts)\\ \hline
+\end{tabular}
+
+The ketoconazole alerts come from a brand that is most likely a medicated shampoo: the catalogue records the generic but not the route of administration.
+
+\newpage
+\section*{S1 Appendix. Recognition prompt and expert review form.}
+
+\subsection*{Recognition prompt}
+Gemini 3.5 Flash-Lite and Claude received each cropped medicine name with the following prompt:
+
+\begin{quote}\itshape
+This image is a cropped word from a handwritten Bangladeshi medical prescription. It contains the name of ONE medicine (usually a local brand name, sometimes a generic name), possibly preceded by a dosage-form abbreviation such as "Tab.", "Cap.", "Syp." or "Inj." and possibly followed by a strength such as "500 mg".
+
+Transcribe ONLY the medicine name exactly as written, letter by letter. Do not correct spelling to a known drug. Do not add the form or the strength. If you cannot read it, answer with your best letter-level guess. Answer with the name only, no quotes, no explanation.
+\end{quote}
+
+\subsection*{Expert review form}
+The pharmacist answered the following questions on a mobile form that showed each prescription page or handwriting crop beside the machine reading.
+
+\begin{tabular}{|p{1.4in}|p{4.6in}|}
+\hline
+\textbf{Part} & \textbf{Questions}\\ \hline
+A. Prescription pages & For each boxed name: does the machine reading name the right medicine (OK / No / unclear)? If not, what is the correct name? For each page: which drug pairs would you act on, and how severe is each?\\ \hline
+B. Real misreads & Could a person reading this handwriting plausibly make the same error (Yes / No)? Potential harm for a typical patient and in the worst case (0--4 or not assessable); type of harm (omission, wrong drug effect, new interaction, overdose, allergy risk, other); patient factors.\\ \hline
+C. Simulated misreads & The same questions as Part B, with an example prescription.\\ \hline
+D. Brand check & Is the brand on the Bangladeshi market? Is the listed generic right?\\ \hline
+E. Unknown pairs & Is this DDInter pair, graded Unknown, clinically relevant? If yes, how severe?\\ \hline
+\end{tabular}
+
+\subsection*{Potential-harm scale}
+Adapted from the principle of Dean and Barber's method for scoring the potential severity of medication errors without patient outcome data.
+
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Score} & \textbf{Potential harm}\\ \hline
+0 & None\\ \hline
+1 & Minor\\ \hline
+2 & Needs monitoring or a change of treatment\\ \hline
+3 & Serious\\ \hline
+4 & Potentially life-threatening\\ \hline
+\end{tabular}
+
+\end{document}

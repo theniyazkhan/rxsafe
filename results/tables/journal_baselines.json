@@ -1,0 +1,95 @@
+{
+ "safety_aware": {
+  "all_600": {
+   "correct": 0.6967,
+   "wrong": 0.0267,
+   "flag": 0.2767
+  },
+  "heldout_136": {
+   "correct_n": 83,
+   "wrong_n": 1
+  },
+  "tuning_464_correct": 0.722
+ },
+ "indel": {
+  "wrong_at_safe_correct_all600": 0.0519,
+  "chosen_on_tuning": {
+   "threshold": 0.85,
+   "tune_correct": 0.7392,
+   "tune_wrong": 0.0711,
+   "heldout_correct_n": 85,
+   "heldout_wrong_n": 5
+  }
+ },
+ "levenshtein": {
+  "wrong_at_safe_correct_all600": 0.0221,
+  "chosen_on_tuning": {
+   "threshold": 0.83,
+   "tune_correct": 0.75,
+   "tune_wrong": 0.0431,
+   "heldout_correct_n": 91,
+   "heldout_wrong_n": 3
+  }
+ },
+ "jaro_winkler": {
+  "wrong_at_safe_correct_all600": 0.0459,
+  "chosen_on_tuning": {
+   "threshold": 0.94,
+   "tune_correct": 0.7263,
+   "tune_wrong": 0.0582,
+   "heldout_correct_n": 84,
+   "heldout_wrong_n": 4
+  }
+ },
+ "phonetic": {
+  "wrong_at_safe_correct_all600": 0.1441,
+  "chosen_on_tuning": {
+   "threshold": 0.85,
+   "tune_correct": 0.7328,
+   "tune_wrong": 0.2328,
+   "heldout_correct_n": 93,
+   "heldout_wrong_n": 36
+  }
+ },
+ "safety_aware_levenshtein": {
+  "setting": {
+   "tau": 0.82,
+   "accept": 0.84,
+   "margin": 0.06,
+   "short_len": 4
+  },
+  "all_600": {
+   "correct": 0.7183,
+   "wrong": 0.0183,
+   "flag": 0.2633
+  },
+  "heldout_136": {
+   "correct_n": 88,
+   "wrong_n": 1
+  },
+  "mcnemar_vs_plain_heldout_136": {
+   "wrong_other_only": 4,
+   "wrong_this_only": 0,
+   "wrong_both": 1,
+   "exact_p": 0.125
+  },
+  "mcnemar_vs_safety_aware_indel_heldout_136": {
+   "wrong_other_only": 0,
+   "wrong_this_only": 0,
+   "wrong_both": 1,
+   "exact_p": null
+  },
+  "mcnemar_vs_plain_all_600": {
+   "wrong_other_only": 29,
+   "wrong_this_only": 2,
+   "wrong_both": 9,
+   "exact_p": 4.628673195838928e-07
+  },
+  "mcnemar_vs_safety_aware_indel_all_600": {
+   "wrong_other_only": 7,
+   "wrong_this_only": 2,
+   "wrong_both": 9,
+   "exact_p": 0.1796875
+  }
+ }
+}

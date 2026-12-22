@@ -60,13 +60,16 @@ src/
   figures.py             figures and tables
   thesis_stats.py        thesis statistics: slopes with CI, exact McNemar, real-page reference check
   thesis_figures.py      thesis Figures 4.6 (Gemini confusion matrix) and 4.8 (reference sensitivity)
+  journal_analyses.py    journal version: severity-weight sensitivity, baseline name matchers
+  journal_figures.py     journal S3 Fig (baseline matchers)
 tests/                   38 tests (pytest)
 tools/                   blind review page, mobile pharmacist form, fillable PDF workbook
 prompts/vlm_crop.txt     the recognition prompt
 data/processed/          DDInter (160,235 pairs), catalogue, gold brands, simulated prescriptions
 data/validation/         pharmacist's answers (anonymised)
 results/                 RESULTS.md, tables/, figures/, recognition/ (all reader outputs), runs/
-docs/                    VERIFY.md, work logs (log/), reviewer task sheet (review/), thesis (thesis/)
+docs/                    VERIFY.md, work logs (log/), reviewer task sheet (review/), thesis (thesis/),
+                         journal version (journal/: manuscript, work log)
 ```
 
 Prescription images are not stored here; they belong to their datasets
@@ -101,6 +104,8 @@ python -m src.safe_norm_heldout                   # held-out and brand-split che
 python -m src.norm_v2_eval                        # normaliser v2, real pages vs verified reference
 python -m src.robustness                          # bootstrap CIs, Unknown sensitivity
 python -m src.figures
+python -m src.journal_analyses                    # journal: weight sensitivity, baseline matchers
+python -m src.journal_figures
 ```
 
 Recognition needs an API key and the images (see [`docs/VERIFY.md`](docs/VERIFY.md)):
@@ -123,6 +128,8 @@ python -m src.recognize run                                                # pag
 - Thesis v10 revised for all reviewer comments (`docs/review/`), one reviewer cleared.
 - Final copy v10.6 (18 December 2026): statistics (`src/thesis_stats.py`), method formulas,
   reference-sensitivity check and two added charts (`src/thesis_figures.py`); 59 pages.
+- Journal version for PLOS Digital Health in progress (`docs/journal/`): manuscript draft v3
+  with two new analyses (`src/journal_analyses.py`). Work log: `docs/journal/JOURNAL_LOG.md`.
 
 ## Limitations
 
