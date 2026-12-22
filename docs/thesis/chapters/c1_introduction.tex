@@ -14,12 +14,12 @@ Bangladesh is such a country. A survey of Bangladeshi doctors found that 97.1\% 
 
 Handwriting creates a direct risk of dispensing the wrong drug. In January 2017 the High Court of Bangladesh ordered that prescriptions be written in clear block letters or printed \cite{hcorder2017}; two years later, illegible prescriptions were still reported to be common \cite{dhakatribune2019}. Misread names have caused deaths elsewhere: in one documented case, Isordil (isosorbide dinitrate) was dispensed as Plendil (felodipine), and the patient died \cite{charatan2000}. The World Health Organization treats such look-alike, sound-alike (LASA) name confusion as a recognised cause of medication error \cite{who2023lasa}.
 
-The parts needed to automate a prescription check are now public: images of Bangladeshi handwritten prescriptions \cite{prescriptions200,rxhandbd}, catalogues linking Bangladeshi brand names to their generic compounds \cite{mendeleycatalogue,medicinedb}, and DDInter, a free database of graded drug interactions \cite{ddinter2022,ddinter2025}. Handwriting recognisers for these prescriptions already report high accuracy \cite{tabassum2022,mia2024}, and general vision-language models can read handwriting without training \cite{ocrbench2023}.
+The parts needed to automate a prescription check are now public: images of Bangladeshi prescriptions, most of them handwritten \cite{prescriptions200,rxhandbd}, catalogues linking Bangladeshi brand names to their generic compounds \cite{mendeleycatalogue,medicinedb}, and DDInter, a free database of graded drug interactions \cite{ddinter2022,ddinter2025}. Handwriting recognisers for these prescriptions already report high accuracy \cite{tabassum2022,mia2024}, and general vision-language models can read handwriting without training \cite{ocrbench2023}.
 
 \section{Problem Statement}
 \label{sec:problem}
 
-No study has measured what reading errors do to an automated drug-interaction check on Bangladeshi handwritten prescriptions. Recognition work reports accuracy over whole words or pages, but a safety check depends on one kind of word, the medicine name, and on a second step that maps each brand to its generic compounds. A single misread letter can turn one real drug into another, so the check can fail silently while the reported accuracy stays high. This thesis measures that failure and tests how to reduce it.
+No study has measured how an automated drug-interaction check on Bangladeshi handwritten prescriptions loses interactions as reading errors rise, or weighted that loss by severity. One earlier study counted wrong ingredients produced by its reader \cite{abdullah2026}, but not what they do to interaction detection. Recognition work reports accuracy over whole words or pages, but a safety check depends on one kind of word, the medicine name, and on a second step that maps each brand to its generic compounds. A single misread letter can turn one real drug into another, so the check can fail silently while the reported accuracy stays high. This thesis measures that failure and tests how to reduce it.
 
 \section{Motivation}
 
@@ -44,7 +44,7 @@ This thesis is therefore motivated by a practical question asked before deployme
 \section{Research Objectives}
 
 \begin{itemize}[nosep]
-\item To build an end-to-end pipeline from a handwritten medicine name to a graded interaction alert, using public Bangladeshi data and DDInter.
+\item To build a pipeline from a cropped handwritten medicine name to a graded interaction alert, using public Bangladeshi data and DDInter.
 \item To measure how controlled character errors in medicine names propagate into interaction detection, and to separate recognition from normalisation error.
 \item To measure a real reader, Gemini 3.5 Flash-Lite, on handwritten Bangladeshi medicine names and on real prescription pages.
 \item To design and test normalisers that reduce silent wrong-drug matches.
@@ -54,8 +54,8 @@ This thesis is therefore motivated by a practical question asked before deployme
 \section{Contributions}
 
 \begin{itemize}[nosep]
-\item An end-to-end, open-source pipeline from a handwritten Bangladeshi medicine name to a severity-graded interaction alert, used as a measuring instrument.
-\item The first measured relationship between medicine-name reading error and severity-weighted interaction recall, with a decomposition into recognition and normalisation error.
+\item An open-source pipeline from a cropped handwritten Bangladeshi medicine name to a severity-graded interaction alert, used as a measuring instrument.
+\item To our knowledge, the first measured relationship between medicine-name reading error and severity-weighted interaction recall, with a decomposition into recognition and normalisation error.
 \item A measurement of a real vision-language reader on 600 handwritten names and 39 pharmacist-verified prescriptions, including the silent wrong-drug matches it produces.
 \item A catalogue-wide analysis of look-alike brand names, and a safety-aware normaliser that turns many silent wrong-drug matches into visible flags.
 \item An expert review by a pharmacist of the machine's readings, substitutions and their potential harm.
@@ -63,7 +63,7 @@ This thesis is therefore motivated by a practical question asked before deployme
 
 \section{Scope}
 
-The pipeline is a research instrument, not a clinical product, and it is never used for dispensing. All data are public and de-identified. DDInter is taken as given and is not itself validated, beyond the pharmacist's review of selected interactions.
+The pipeline is a research instrument, not a clinical product, and it is never used for dispensing. It starts from medicine lines that are already cropped (the boxes supplied with the datasets); it does not find the medicine lines on a raw photograph. It reads English-script medicine names, maps brands to generics, and looks up drug pairs in one database; it does not check doses, allergies or patient conditions. The study is offline and retrospective: it measures the performance of a computational screen, not any effect on patient outcomes. All data are public and de-identified. DDInter is taken as given and is not itself validated, beyond the pharmacist's review of selected interactions.
 
 \section{Thesis Organization}
 

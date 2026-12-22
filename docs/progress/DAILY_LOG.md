@@ -98,3 +98,31 @@ the propagation slope is about 3.9 SWR points per point of achieved medicine-nam
 (pool B), not 3.5 (3.5 matched the target CER, not the achieved CER the figure plots);
 Table 4.2 now labels its column "Target CER" and gives the achieved values. Reference
 numbering fixed (a citation in a table caption had been numbered first).
+
+### 2026-12-18
+Thesis v10.4 after a full read-through and an external audit. Wording corrected where the
+thesis claimed more than the data show: "no safe plateau" is now "no plateau between 0 and
+20% error"; the curve is described as approximate for other readers; the research gap
+cites Abdullah and Mamun's 2.2% wrong-ingredient rate; the scope says the pipeline starts
+from cropped lines and measures a computational screen, not patient outcomes. New in the
+thesis: slope with SE, CI and R^2; exact McNemar test for the held-out normaliser result
+(p = 0.125); Gemini's accuracy on all verified page names; a sample-flow figure; a
+reference-sensitivity table showing the v2-vs-plain comparison reverses when the reference
+is mapped with the plain normaliser; the dataset's printed pages; expanded ethics
+statement and limitations; journal-oriented future work. New script `src/thesis_stats.py`
+(Finding 14). 38 tests pass. Not pushed.
+
+## 2026-12-18 (afternoon): thesis v10.5
+
+- Added method formulas to Chapter 3: drug count per simulated prescription, fuzzy similarity, plain and safety-aware normaliser rules, alert set, error injection and the measured substitution model, failure decomposition, look-alike definition, Major recall, pooled CER and exact match, name-level rates, and a new Statistical Analysis section (repetition intervals, bootstrap, least-squares slope with SE and R2, logistic regression, exact McNemar test, Wilson interval).
+- Added eight result charts (src/thesis_figures.py): name-failure factors, Gemini character confusion matrix, Gemini reading and screening results, paired McNemar matrices, Gemini versus Claude, real-page screening, reference sensitivity, pharmacist harm scores. Summary values in results/tables/thesis_figures_v105.json.
+- Every figure caption now starts with a short name; the List of Figures shows 19 named figures.
+- Build: 63 pages, 0 errors, 0 overfull boxes. Not committed or pushed.
+
+## 2026-12-18 (evening): thesis v10.6, final copy
+
+- Removed six of the eight v10.5 charts that repeated a table or were hard to explain (name-failure odds ratios, Gemini results bars, McNemar matrices, Gemini versus Claude, real-page screening bars, harm-score bars). Kept the Gemini letter confusion matrix (Figure 4.6, one panel) and the reference-sensitivity chart (Figure 4.8). src/thesis_figures.py now draws only these two.
+- Limitations cut from 11 items to 5 and future work from 7 sentences to 4, without dropping any caveat the results depend on.
+- Abstract sentence on the improved normaliser shortened; RQ3 paragraph rewritten without the removed chart; harm-type counts moved into the real-misreads paragraph.
+- Build: 59 pages, 13 figures, 0 errors, 0 overfull boxes. Key numbers rechecked against results files. Not committed or pushed.
+

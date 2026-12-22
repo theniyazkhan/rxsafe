@@ -168,7 +168,7 @@ and interactions they identify. They record which reference they
 checked against. We sit with them throughout. Co-authorship offered
 on any resulting paper.
 
-- Contact name: Md. Tanvir Haider Rabby 
+- Contact: pharmacist_1 (named only in the thesis acknowledgements)
 - Institute: North South University
 - Confirmed on: 29/09/2026
 

@@ -297,3 +297,33 @@ different system. Examples: Anzitor (atorvastatin) / Azitor (azithromycin) 0.92;
 Daomin (metformin) / Domin (domperidone) 0.91; Comet (metformin) / Omet (omeprazole) 0.89;
 Zimax (azithromycin) / Imax (esomeprazole) 0.89. Outputs: `tables/lookalike_pairs.csv`,
 `tables/lookalike_summary.json`.
+
+## Finding 14 (2026-12-18): statistics for thesis v10.4 (`python -m src.thesis_stats`)
+
+No new reader runs; everything is computed from existing results. Output:
+`tables/thesis_stats.json`.
+
+- Propagation slope (least squares over the 12 error levels, SWR in points against achieved
+  CER in %): pool B visual -3.92 (SE 0.05, 95% CI -4.03 to -3.80, R^2 0.998; a quadratic
+  does not fit better); uniform -3.91; Gemini-measured -3.95. Pool A visual -1.94
+  (CI -2.04 to -1.83), slightly curved.
+- Safety-aware vs plain (0.85) normaliser, paired wrong-drug outcomes on the same Gemini
+  readings: held-out 136: wrong under plain only 4, safe only 0, both 1, exact McNemar
+  p = 0.125 (not significant); all 600 (includes tuning readings): 22 / 0 / 16, p < 0.001.
+  The percentile bootstrap interval excludes zero only because the four discordant
+  readings all point one way; the exact test is the one to report.
+- Gemini on all verified page names it read (224 names, 40 pages): 73.7% exact, CER 9.4%;
+  on the 51 names v2 cannot map: 70.6% exact, CER 9.6%. Screening pages: 39 pages, 223
+  verified names, 221 read by Gemini, 173 mapped by v2. One of the 39 pages (R_075) is
+  printed; without it, 160 names, 75.0% exact, CER 9.3%.
+- Reference sensitivity on the 39 real prescriptions. Main reference (verified names
+  mapped with v2, 44 alerts, 11 Major): Gemini + plain SWR 0.756 (P 0.886, R 0.705, 11/11
+  Major); Gemini + v2 SWR 0.733 (P 0.970, R 0.727, 9/11). Reference mapped with the plain
+  normaliser (44 alerts, 14 Major): Gemini + plain SWR 0.811 (P 0.971, R 0.773, 14/14);
+  Gemini + v2 SWR 0.653 (P 0.879, R 0.659, 9/14). Each normaliser looks better against the
+  reference it built, so the v2-vs-plain comparison on real pages is not settled; it needs
+  generics assigned by a pharmacist independently of any normaliser.
+- Page dataset composition (inspecting the crops of every page): at least 15 pages fully
+  printed (R_020, R_075, R_087, R_119, R_134-R_138, R_140, R_141, R_153, R_154, R_156,
+  R_182) and 4 mixed (R_105, R_169, R_198, R_199). Verified pages include two printed
+  pages (R_075, R_087).

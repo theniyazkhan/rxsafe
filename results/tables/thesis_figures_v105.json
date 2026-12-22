@@ -1,0 +1,91 @@
+{
+ "gemini_confusion": {
+  "edits": {
+   "sub": 346,
+   "ins": 72,
+   "del": 110
+  },
+  "letter_subs": 312,
+  "shown": 199,
+  "letters": [
+   "a",
+   "c",
+   "d",
+   "e",
+   "i",
+   "l",
+   "m",
+   "n",
+   "o",
+   "p",
+   "r",
+   "s",
+   "t",
+   "x"
+  ],
+  "top_pairs": [
+   [
+    "c->e",
+    10
+   ],
+   [
+    "r->n",
+    8
+   ],
+   [
+    "e->a",
+    7
+   ],
+   [
+    "c->l",
+    7
+   ],
+   [
+    "t->f",
+    6
+   ],
+   [
+    "a->u",
+    6
+   ],
+   [
+    "t->l",
+    5
+   ],
+   [
+    "l->r",
+    5
+   ]
+  ]
+ },
+ "reference_sensitivity": {
+  "reference_g_v2/gemini_plain": {
+   "precision": 0.886,
+   "recall": 0.705,
+   "f1": 0.785,
+   "swr": 0.756,
+   "major_recall": 1.0
+  },
+  "reference_g_v2/gemini_v2": {
+   "precision": 0.97,
+   "recall": 0.727,
+   "f1": 0.831,
+   "swr": 0.733,
+   "major_recall": 0.818
+  },
+  "reference_g_v1/gemini_plain": {
+   "precision": 0.971,
+   "recall": 0.773,
+   "f1": 0.861,
+   "swr": 0.81,
+   "major_recall": 1.0
+  },
+  "reference_g_v1/gemini_v2": {
+   "precision": 0.879,
+   "recall": 0.659,
+   "f1": 0.753,
+   "swr": 0.653,
+   "major_recall": 0.643
+  }
+ }
+}

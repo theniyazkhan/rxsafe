@@ -11,19 +11,19 @@ antimicrobials. It is used as a measuring instrument: how do reading errors in m
 propagate into missed or false interaction alerts?
 
 The full results, with the file behind every number, are in [`results/RESULTS.md`](results/RESULTS.md).
-The thesis (v10, LaTeX source and PDF) is in [`docs/thesis/`](docs/thesis/).
+The thesis (final copy v10.6, LaTeX source and PDF) is in [`docs/thesis/`](docs/thesis/).
 
 ## Main results
 
 | Finding | Value |
 |---|---|
-| Interaction recall lost per 1% character error in medicine names | about 3.5 severity-weighted points, no safe plateau |
+| Interaction signal lost per 1% character error in medicine names | 3.9 severity-weighted points (95% CI 3.8 to 4.0); no plateau between 0 and 20% |
 | Gemini 3.5 Flash-Lite on 600 handwritten names (RxHandBD) | 61.8% exact, CER 14.3% |
 | Severity-weighted recall at Gemini's error rate | 0.484 (catalogue brands), 0.226 (common brands) |
-| Signal lost by catalogue/DDInter gaps alone, common brands | 49% |
-| Silent wrong-drug matches: plain -> safety-aware normaliser | 6.3% -> 2.7% |
-| Improved normaliser v2 on pharmacist-verified real pages (Gemini readings) | correct 74.9% -> 80.0%, wrong drug 2.9% -> 1.1% |
-| Screen on 39 real prescriptions, Gemini readings, plain -> v2 | recall 0.689 -> 0.733, precision 0.886 -> 0.971 |
+| Signal lost by normalisation alone (catalogue and DDInter gaps), common brands | 49% |
+| Silent wrong-drug matches: plain -> safety-aware normaliser | 6.3% -> 2.7% (held-out 5 -> 1 of 136, exact McNemar p = 0.125) |
+| Screen on 39 pharmacist-verified real prescriptions, Gemini + plain normaliser | SWR 0.756 to 0.811 (depends on the reference); all Major alerts found |
+| Improved normaliser v2 on the same pages (Gemini readings) | correct 75.1% -> 79.8%, wrong drug 2.9% -> 1.2%, precision 0.886 -> 0.970; ranking against plain reverses with the reference, so exploratory |
 | Pharmacist: Gemini substitutions a human reader would not make | 24 of 36 |
 
 ## Pipeline
@@ -58,6 +58,8 @@ src/
   harm.py, pharmacist_pack.py, gemini_harm_sheet.py, pharmacist_context.py   harm analysis, expert sheets
   robustness.py          prescription bootstrap, Unknown-severity sensitivity
   figures.py             figures and tables
+  thesis_stats.py        thesis statistics: slopes with CI, exact McNemar, real-page reference check
+  thesis_figures.py      thesis Figures 4.6 (Gemini confusion matrix) and 4.8 (reference sensitivity)
 tests/                   38 tests (pytest)
 tools/                   blind review page, mobile pharmacist form, fillable PDF workbook
 prompts/vlm_crop.txt     the recognition prompt
@@ -110,7 +112,7 @@ python -m src.recognize crop --images <Dataset>/images --labels <Dataset>/labels
 python -m src.recognize run                                                # page crops, Gemini
 ```
 
-## Status (14 December 2026)
+## Status (22 December 2026)
 
 - All controlled experiments, the Gemini RxHandBD run (600/600) and the normaliser
   evaluations are complete.
@@ -119,9 +121,11 @@ python -m src.recognize run                                                # pag
 - Pharmacist review returned (43 pages verified, 36 real misreads, 10 simulated misreads,
   20 brands, 34 Unknown pairs). The physician could not take part.
 - Thesis v10 revised for all reviewer comments (`docs/review/`), one reviewer cleared.
+- Final copy v10.6 (18 December 2026): statistics (`src/thesis_stats.py`), method formulas,
+  reference-sensitivity check and two added charts (`src/thesis_figures.py`); 59 pages.
 
 ## Limitations
 
 Simulated prescriptions for the controlled experiments; one expert; a catalogue about four
-years old (22% of verified real names cannot be mapped); DDInter taken as given; two general
+years old (23% of verified real names cannot be mapped); DDInter taken as given; two general
 vision-language readers, no fine-tuned specialist model.

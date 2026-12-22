@@ -44,7 +44,7 @@ The study was carried out in five steps, shown in Figure~\ref{fig:workflow}: gat
 \draw[arr] (a3.south) |- (f.west);
 \draw[arr] (b3.south) -- ++(0,-0.4) -| ([xshift=-0.9cm]f.north);
 \end{tikzpicture}
-\caption[Overview of the work procedure]{Overview of the work procedure. Steps 1 and 2 build the instrument; Steps 3 and 4 use it, first on simulated errors and then on real readings and an expert review; Step 5 turns the findings into safer normalisers and this report.}
+\caption[Work procedure]{Work procedure. Overview of the steps of the study. Steps 1 and 2 build the instrument; Steps 3 and 4 use it, first on simulated errors and then on real readings and an expert review; Step 5 turns the findings into safer normalisers and this report.}
 \label{fig:workflow}
 \end{figure}
 
@@ -73,7 +73,7 @@ DDInter \cite{ddinter2022} & 160,235 interaction pairs in the downloaded categor
 Brand catalogue \cite{medicinedb} & 17,540 product rows, 11,999 unique brands, with generics and therapeutic classes & Stage N lookup \\
 Gold brand list & 128 commonly prescribed brands with hand-checked generics & Prescription pool A \\
 RxHandBD \cite{rxhandbd} & 5,578 labelled handwritten word crops, of which 2,533 are catalogue medicine names & Measuring a real reader (600 names) \\
-Prescription pages \cite{prescriptions200} & 200 de-identified handwritten pages with 1,086 boxed lines (1--18 per page), of which 1,017 are medicine names & Real-page evaluation and expert review \\
+Prescription pages \cite{prescriptions200} & 200 de-identified pages, mostly handwritten, with 1,086 boxed lines (1--18 per page), of which 1,017 are medicine names & Real-page evaluation and expert review \\
 \bottomrule
 \end{tabularx}
 \caption{Data sources and their use in the study.}
@@ -82,7 +82,7 @@ Prescription pages \cite{prescriptions200} & 200 de-identified handwritten pages
 
 The catalogue is an MIT-licensed export of the medex.com.bd listing \cite{medicinedb}. The 2024 Mendeley catalogue \cite{mendeleycatalogue} could not be obtained in time; the export used is about four years old, which affects coverage of newer brands (Section~\ref{sec:res-coverage}).
 
-Figure~\ref{fig:pages} shows two of the 200 prescription pages with the dataset's boxes around each medicine line, and Figure~\ref{fig:crops} shows single handwritten words from RxHandBD. The pages are photographs taken under ordinary light, often at an angle; they mix English and Bangla, cursive and print, and brand names, strengths and dosing codes on the same line. Patient and prescriber details are blurred or cropped out in the published set.
+Figure~\ref{fig:pages} shows two of the 200 prescription pages with the dataset's boxes around each medicine line, and Figure~\ref{fig:crops} shows single handwritten words from RxHandBD. The pages are photographs taken under ordinary light, often at an angle; they mix English and Bangla, cursive and print, and brand names, strengths and dosing codes on the same line. Patient and prescriber details are blurred or cropped out in the published set. The dataset's description states that it holds both printed and handwritten prescriptions. Inspecting every page's crops, at least 15 pages are fully printed and 4 mix print with handwriting; the rest are handwritten. Of the pages used in the real-page evaluation, only one is printed (Section~\ref{sec:res-pages}).
 
 \begin{figure}[H]
 \centering
@@ -94,7 +94,7 @@ Figure~\ref{fig:pages} shows two of the 200 prescription pages with the dataset'
 \includegraphics[width=\linewidth]{figures/page_3_boxes.jpg}\\[2pt]
 {\small (b) Page 3: header blurred in the source}
 \end{minipage}
-\caption[Two pages from the 200-page prescription dataset]{Two pages from the 200-page prescription dataset \cite{prescriptions200}, with the dataset's box around each medicine line drawn in red.}
+\caption[Prescription pages with marked medicine lines]{Prescription pages with marked medicine lines. Two pages from the 200-page prescription dataset \cite{prescriptions200}, with the dataset's box around each medicine line drawn in red.}
 \label{fig:pages}
 \end{figure}
 
@@ -110,13 +110,18 @@ Figure~\ref{fig:pages} shows two of the 200 prescription pages with the dataset'
 \includegraphics[width=2.2cm]{figures/crop_P3107.jpg} \\
 \small Brezofil & \small Myolax & \small Bislol & \small Rosuva & \small Iracet & \small Ecosprin
 \end{tabular}
-\caption[Handwritten medicine names from RxHandBD]{Handwritten medicine names from RxHandBD \cite{rxhandbd} (128 $\times$ 128 pixel crops) with their labels.}
+\caption[Handwritten name crops]{Handwritten name crops. Medicine names from RxHandBD \cite{rxhandbd} (128 $\times$ 128 pixel crops) with their labels.}
 \label{fig:crops}
 \end{figure}
 
 \subsection{Simulated Prescriptions}
 
-No public Bangladeshi dataset lists the drugs on each prescription, so the controlled experiments use simulated prescriptions sized like the audits: the number of drugs is $1+\text{Poisson}(4.06)$, limited to 1--10, which gives a mean of about five \cite{aziz2018,sultana2015}. Two pools of 500 prescriptions are generated with seed 42:
+No public Bangladeshi dataset lists the drugs on each prescription, so the controlled experiments use simulated prescriptions sized like the audits: the number of drugs $k_r$ on prescription $r$ is drawn as
+\begin{equation}
+k_r = \min\{10,\ 1 + X_r\}, \qquad X_r \sim \text{Poisson}(\lambda = 4.06),
+\label{eq:ndrugs}
+\end{equation}
+which gives a mean of about five \cite{aziz2018,sultana2015}. Two pools of 500 prescriptions are generated with seed 42:
 \begin{itemize}[nosep]
 \item \emph{Pool A (common brands):} drawn from the 128-brand gold list and run against the real catalogue, so catalogue gaps count as errors, as they would in a pharmacy.
 \item \emph{Pool B (catalogue brands):} drawn from 300 catalogue brands whose generics all exist in DDInter, so normalisation of a correct name is perfect and recognition error is isolated.
@@ -152,7 +157,7 @@ Each drug line also carries non-medicine words (form, strength, dose and duratio
 \node[scorebox] (m) at (6.2,-4.6) {\textbf{Scoring.} Alerts are compared with those from the correct names: precision, recall, F1, severity-weighted recall (SWR) and Major recall; each name ends \emph{correct}, \emph{wrong drug} or \emph{flagged}.};
 \draw[arr] (o.east) -- ++(0.35,0) |- (m.east);
 \end{tikzpicture}
-\caption[The pipeline and the three experiments]{The pipeline, with one name followed through it. Solid boxes are the three stages; shaded boxes are the data each stage uses; dashed boxes are the three ways the pipeline is used as a measuring instrument; the bottom box is how every run is scored.}
+\caption[Pipeline and experiments]{Pipeline and experiments. The pipeline, with one name followed through it. Solid boxes are the three stages; shaded boxes are the data each stage uses; dashed boxes are the three ways the pipeline is used as a measuring instrument; the bottom box is how every run is scored.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -160,9 +165,9 @@ Figure~\ref{fig:pipeline} follows one name through the pipeline. Experiment~1 sk
 
 \subsection{Stage R: Recognition}
 
-Stage~R turns an image of a handwritten medicine name into text. Gemini 3.5 Flash-Lite \cite{geminiflashlite} is used zero-shot: each crop is sent with a fixed prompt (Appendix~\ref{app:prompt}) that asks for the name exactly as written, letter by letter, without correcting it to a known drug. Claude is used as a second reader of the real pages.
+Stage~R turns an image of a handwritten medicine name into text. Gemini 3.5 Flash-Lite \cite{geminiflashlite} is used zero-shot: each crop is sent with a fixed prompt (Appendix~\ref{app:prompt}) that asks for the name exactly as written, letter by letter, without correcting it to a known drug. Claude is used as a second reader of the real pages. Both reader models, what their providers publish about them and the exact settings used are described in Section~\ref{sec:readers}.
 
-\emph{Choice of recogniser.} Stage~R uses a pre-trained vision-language model rather than a recogniser trained for this study, for three reasons. First, the research questions concern what reading errors do downstream, not how to read best; Experiment~1 (Figure~\ref{fig:pipeline}) injects every error rate from 0 to 20\%, so any recogniser, such as a CRNN or a fine-tuned TrOCR \cite{trocr2023}, corresponds to one point on the resulting curve once its error rate is measured. Second, a zero-shot model is never tuned on the test crops, so its measured error rate is not inflated by overlap between training and test words; a recogniser trained on RxHandBD would need a split that keeps every test brand out of training. Third, no GPU was available. Machine learning enters the study in two places: the reader itself, and the logistic regression that explains which names fail (Section~\ref{sec:res-rq3}). A trained recogniser placed on the error curve is left to future work.
+\emph{Choice of recogniser.} Stage~R uses a pre-trained vision-language model rather than a recogniser trained for this study, for three reasons. First, the research questions concern what reading errors do downstream, not how to read best; Experiment~1 (Figure~\ref{fig:pipeline}) injects every error rate from 0 to 20\%, so the curve shows roughly where any recogniser, such as a CRNN or a fine-tuned TrOCR \cite{trocr2023}, would fall once its error rate on medicine names is measured. This is an approximation: the control experiment (Section~\ref{sec:res-control}) shows that readers with the same error rate can differ in safety if their errors fall on different names. Second, a zero-shot model is never tuned on the test crops in this study; a recogniser trained on RxHandBD would need a split that keeps every test brand out of training. Because both datasets are public, the model may still have seen them during its pre-training; this cannot be checked, and if it happened, its error rate on new handwriting would be higher than measured here. Third, no GPU was available. Machine learning enters the study in two places: the reader itself, and the logistic regression that explains which names fail (Section~\ref{sec:res-rq3}). A trained recogniser placed on the error curve is left to future work.
 
 \subsection{Stage N: Normalisation}
 
@@ -170,7 +175,39 @@ Stage~N maps the recognised text to generic compounds. Three normalisers are com
 
 \emph{Plain normaliser.} The text is lower-cased and stripped of punctuation and looked up in the catalogue. If there is no exact match, the closest brand by RapidFuzz similarity (\texttt{fuzz.ratio}) is accepted when its score is at least 0.85; otherwise the name is dropped. Each catalogue generic is split into components and mapped to a DDInter name by removing salt words and applying British-to-American spellings (for example paracetamol to acetaminophen).
 
-\emph{Safety-aware normaliser.} Exact matches are kept, but a fuzzy match is \emph{flagged for the pharmacist} instead of accepted when (i) the reading has five or fewer letters, (ii) a brand from a different therapeutic system scores within 0.04 of the best match, or (iii) the best score is below 0.86 and other candidates exist. The settings were chosen by grid search on the first 464 Gemini readings and then frozen.
+\emph{Similarity and the plain rule.} Let $x$ be the cleaned reading, $\mathcal{B}$ the set of catalogue brands and $g(b)$ the generics of brand $b$. The similarity used throughout the study is the normalised Indel similarity computed by RapidFuzz,
+\begin{equation}
+s(x, b) = 1 - \frac{\operatorname{Indel}(x, b)}{|x| + |b|},
+\label{eq:sim}
+\end{equation}
+where $\operatorname{Indel}(x, b)$ is the smallest number of single-character insertions and deletions that turn $x$ into $b$, and $|x|$ is the length of $x$ (\texttt{fuzz.ratio} reports $100\,s$). With the best-scoring brand $b^{*} = \arg\max_{b \in \mathcal{B}} s(x, b)$ and threshold $\tau = 0.85$, the plain normaliser returns
+\begin{equation}
+N_{\text{plain}}(x) =
+\begin{cases}
+g(x) & \text{if } x \in \mathcal{B} \text{ (exact match)},\\
+g(b^{*}) & \text{if } s(x, b^{*}) \ge \tau,\\
+\emptyset & \text{otherwise (dropped)}.
+\end{cases}
+\label{eq:plain}
+\end{equation}
+
+\emph{Safety-aware normaliser.} Exact matches are kept, but a fuzzy match is \emph{flagged for the pharmacist} instead of accepted when (i) the reading has five or fewer characters, (ii) a brand from a different therapeutic system scores within 0.04 of the best match, or (iii) the best score is below 0.86 and other candidates exist. The settings were chosen by grid search on the first 464 Gemini readings and then frozen.
+
+\emph{Safety-aware rule.} With $s_1 = s(x, b^{*})$, the \emph{rivals} of a reading are the other brands from a different therapeutic system that score almost as well,
+\begin{equation}
+\mathcal{R}(x) = \bigl\{\, b \in \mathcal{B} \setminus \{b^{*}\} : s(x, b) \ge s_1 - \delta,\ c(b) \neq c(b^{*}) \,\bigr\},
+\label{eq:rivals}
+\end{equation}
+where $c(b)$ is the therapeutic system of brand $b$ and $\delta = 0.04$ is the margin. Exact matches are accepted and readings with $s_1 < \tau$ are dropped, as in Equation~\eqref{eq:plain}. A fuzzy match with $s_1 \ge \tau$ is accepted only if it passes all three checks:
+\begin{equation}
+N_{\text{safe}}(x) =
+\begin{cases}
+g(b^{*}) & \text{if } \ell(x) > L,\ \ \mathcal{R}(x) = \emptyset \ \text{ and } \ \bigl(s_1 \ge \alpha \ \text{or}\ |\mathcal{C}(x)| = 1\bigr),\\
+\text{flag} & \text{otherwise},
+\end{cases}
+\label{eq:safe}
+\end{equation}
+where $\ell(x)$ is the number of characters in the reading without spaces, $L = 5$ is the short-name limit, $\alpha = 0.86$ is the acceptance score, and $\mathcal{C}(x)$ is the set of brands with $s(x, b) \ge \tau - \delta$. A flagged name is shown to the pharmacist instead of being matched silently.
 
 \emph{Improved normaliser (v2).} Real prescription lines contain more than a brand name. The improved normaliser keeps the safety rules and adds four steps, applied in order: (1) it removes the reader's question marks, strengths (``500 mg''), dosage-form words (``Tab'', ``suppository'', ``nasal drop'') and release codes (``SR'', ``MUPS''); (2) it accepts names written as \emph{generics} (``Ceftriaxone'') by exact lookup in a list built from the catalogue's generics and DDInter's drug names; (3) it maps standard abbreviations and name pairs (KCl to potassium chloride, GTN to nitroglycerin, pethidine to meperidine); and (4) for a line of several words, it accepts the first word only if it is an exact brand of more than three letters. A line written as alternatives (``KT/KCl'') is split at the slash; if its parts name different drugs (here ketorolac and potassium chloride), the line is flagged rather than resolved to either. Fuzzy matching of generic names is allowed only at a similarity of 0.92 or more. No threshold of v2 was tuned on the real pages, but its rules were written after inspecting real-page readings, so its real-page results are exploratory (Section~\ref{sec:res-pages}).
 
@@ -183,21 +220,105 @@ Stage~S checks the generics of one prescription with three detectors:
 \item \emph{Polypharmacy:} an alert is raised for five or more distinct generics.
 \item \emph{Antimicrobials:} the prescription is flagged if it contains any of 55 antimicrobial generics, with a separate alert for two or more.
 \end{itemize}
-DDInter labels 18.6\% of its pairs ``Unknown''. Among commonly prescribed generics most Unknown pairs are clinically empty (for example paracetamol with amoxicillin), so the main analysis uses graded pairs only; a sensitivity analysis counts Unknown pairs with weight 1.
+For a prescription $r$ whose names map to the set of generics $G(r)$, the drug--drug interaction alerts are
+\begin{equation}
+A(r) = \bigl\{ \bigl(r, \{u, v\}, \sigma(u, v)\bigr) : u, v \in G(r),\ u \neq v,\ \sigma(u, v) \in \{\text{Major}, \text{Moderate}, \text{Minor}\} \bigr\},
+\label{eq:alerts}
+\end{equation}
+where $\sigma(u, v)$ is the severity DDInter gives the pair, and a polypharmacy alert is raised when $|G(r)| \ge 5$.
+
+DDInter labels 18.6\% of its pairs ``Unknown''. Many Unknown pairs among commonly prescribed generics have no recognised clinical effect (for example paracetamol with amoxicillin), and in the sample the pharmacist reviewed he judged none of 34 to be clinically relevant (Section~\ref{sec:res-expert}). The main analysis therefore uses graded pairs only; a sensitivity analysis counts Unknown pairs with weight 1.
+
+\section{Reader Models}
+\label{sec:readers}
+
+Two pre-trained vision-language models read handwriting in this study. Gemini 3.5 Flash-Lite is the reader under study: it fills Stage~R in the experiment on single handwritten names and on the real pages. Claude Opus 5.5, from Anthropic, is a second reader: it read every boxed line of the 200 real pages, and its readings are the ones the pharmacist checked. Neither model was trained, fine-tuned or adapted in any way for this study; both are used as released by their providers. This section reports what the providers publish about each model and exactly how each was used, so that the readings can be repeated. Table~\ref{tab:readers} summarises both.
+
+\subsection{How a Vision-Language Model Reads a Handwritten Name}
+
+A vision-language model takes an image and a text instruction together and writes text in reply. In general, the image is divided into small patches, each patch is converted into a vector (an embedding), and these image tokens are processed together with the tokens of the instruction by a transformer, a network of stacked self-attention layers in which every token can draw on every other token. The reply is then generated one token at a time, each new token chosen from a probability distribution that depends on the image, the instruction and the tokens already written. For a handwritten crop, the model therefore does not look the word up in a fixed list of drugs: it writes out the letters it judges most likely, using both the shapes in the image and the knowledge of language and spelling it gained in pre-training. This is what allows a general model to read handwriting it was never trained on. It is also why it can produce a fluent but wrong word, such as ``Esopirin'' for Ecosprin, which is exactly the kind of error this thesis follows into the safety screen.
+
+\subsection{Gemini 3.5 Flash-Lite}
+
+Google DeepMind describes Gemini 3.5 Flash-Lite as part of the Gemini~3 series of natively multimodal reasoning models, built to be cost-efficient and fast for high-volume, latency-sensitive tasks \cite{geminiflashlite}. Its model card states that it is based on Gemini 3.1 Flash-Lite \cite{gemini31flashlite}, which is in turn based on Gemini~3 Pro, and refers to those cards for the architecture. The Gemini~3 Pro model card describes a sparse mixture-of-experts (MoE) transformer \cite{gemini3pro}. The architecture of Flash-Lite itself is therefore not stated directly; it is described here by descent from Gemini~3 Pro. In a sparse MoE model, each layer holds many expert sub-networks, and a learned router sends each token to only a few of them. The model can therefore hold a very large number of parameters while using only a small part of them for any one token, which keeps each call fast and cheap. Google positions the Flash-Lite models for exactly this kind of high-volume use \cite{geminiflashlite}.
+
+The model accepts text, images, audio and video in a context window of up to one million tokens and writes text of up to 64,000 tokens; its knowledge cutoff is March 2026 \cite{geminiflashlite}. The Gemini 3.1 Flash-Lite model card states that the model was trained on Google's Tensor Processing Units using JAX and ML Pathways \cite{gemini31flashlite}. Google does not publish the number of parameters, the number of experts, the layer sizes or the details of the vision encoder, so these cannot be reported.
+
+In this study Gemini was called through the Gemini API with the \texttt{google-genai} Python SDK, model name \texttt{gemini-3.5-flash-lite}, on the free tier. Each request contained one cropped image, sent unchanged (no resizing, binarisation or other preprocessing), followed by the fixed prompt in Appendix~\ref{app:prompt}. The provider's default generation settings were used; no temperature, sampling or thinking setting was changed. Only the first line of the reply was kept, with surrounding quotation marks removed. Requests that failed because of rate limits were retried with a growing delay; a request was never retried to obtain a different answer. Gemini read a seeded random sample of 600 RxHandBD crops (seed 42) and the first 498 crops of the real pages, covering 84 pages, before the free tier's daily quota ended the run. All readings were collected between 10 and 14 December 2026.
+
+\subsection{Claude Opus 5.5}
+
+Claude Opus 5.5 is a proprietary multimodal reasoning model from Anthropic, released in September 2026 as the first model of the Claude 5.5 family; Anthropic describes it as its strongest Opus model for vision, including the reading of dense documents \cite{claudeopus55}. Its documentation gives a context window of one million tokens, a maximum output of 128,000 tokens and a knowledge cutoff of June 2026 \cite{claudemodels}. As with Gemini, Anthropic does not publish the architecture details or the parameter count, so only the model's role and the way it was used can be reported.
+
+Claude read the real pages in the Claude app, page by page: the cropped lines of each page were given with the same instruction as Gemini (Appendix~\ref{app:prompt}), and Claude returned one reading per line, numbered by page and line. Readings it was unsure of were marked with a question mark, and the mark was kept as an uncertainty flag. Claude read all 1,086 crops of the 200 pages, and, as a check on reading quality against known answers, 30 RxHandBD crops that Gemini had also read.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+& Gemini 3.5 Flash-Lite & Claude Opus 5.5 \\
+\midrule
+Provider & Google DeepMind & Anthropic \\
+Role in this study & Reader under study (Stage~R) & Second reader of the real pages \\
+Model type & Natively multimodal reasoning model & Multimodal reasoning model \\
+Architecture & Not stated for Flash-Lite; by descent from Gemini~3 Pro, a sparse mixture-of-experts transformer \cite{gemini3pro} & Not published \\
+Parameters & Not published & Not published \\
+Context and output & Up to 1M input tokens; up to 64K output tokens & Up to 1M input tokens; up to 128K output tokens \\
+Knowledge cutoff & March 2026 & June 2026 \\
+Training on this study's data & None (zero-shot) & None (zero-shot) \\
+Access & Gemini API, \texttt{google-genai} SDK, free tier & Claude app \\
+Input & One crop per request, unchanged, with the prompt in Appendix~\ref{app:prompt} & The crops of one page, with the same instruction \\
+Generation settings & Provider defaults & App defaults \\
+Output handling & First line kept, quotes removed & One reading per line; ``?'' kept as an uncertainty flag \\
+Items read & 600 RxHandBD crops; 498 page crops (84 pages) & 1,086 page crops (200 pages); 30 RxHandBD crops \\
+Dates & 10--14 December 2026 & 10--14 December 2026 \\
+\bottomrule
+\end{tabularx}
+\caption{The two reader models and how they were used.}
+\label{tab:readers}
+\end{table}
+
+\subsection{Why These Two Readers}
+
+Gemini 3.5 Flash-Lite was chosen as the reader under study because it is the kind of model a pharmacy or clinic application could afford to call for every prescription: it is built for speed and low cost, and its free tier made the 600-name experiment possible without funding. Claude Opus 5.5 was used as a second, independent reader for three purposes: to read every page in full, which the Gemini free tier could not do; to give the pharmacist a careful first transcription to check; and to test whether the findings depend on one particular model. The two readers are compared on labelled crops in Section~\ref{sec:res-claude}.
 
 \section{Error Injection}
 \label{sec:injection}
 
-Recognition error is simulated by editing medicine names at a target character error rate (CER). Each letter is edited with probability equal to the CER; the edit is a substitution, deletion or insertion with probabilities 0.65, 0.20 and 0.15. Three substitution models are compared: a visual model in which letters are replaced by similar-looking cursive letters (a/o/u, n/m/r/u, i/l/t, e/c), a uniform model, and a model measured from Gemini's real readings. CER levels from 0 to 20\% are run with 10 repetitions each, and every curve is plotted against the CER actually achieved.
+Recognition error is simulated by editing medicine names at a target character error rate (CER). Each letter is edited with probability equal to the target CER, $c$, and an edited letter is substituted, deleted or followed by an inserted letter:
+\begin{equation}
+P(\text{edit}) = c, \qquad P(\text{sub}, \text{del}, \text{ins} \mid \text{edit}) = (0.65,\ 0.20,\ 0.15), \qquad P(a \to b \mid \text{sub}) = q(b \mid a).
+\label{eq:inject}
+\end{equation}
+Spaces and digits are never edited. Three substitution models $q$ are compared: a visual model in which letters are replaced by similar-looking cursive letters (a/o/u, n/m/r/u, i/l/t, e/c), a uniform model, and a model measured from Gemini's real readings. The measured model counts how often Gemini wrote letter $b$ for true letter $a$, $n_{ab}$, and smooths the counts so that every substitution stays possible:
+\begin{equation}
+q(b \mid a) = \frac{n_{ab} + 0.05}{\sum_{b' \neq a} (n_{ab'} + 0.05)},
+\label{eq:qmeasured}
+\end{equation}
+with the edit-type shares also taken from Gemini (0.66, 0.21 and 0.14). CER levels from 0 to 20\% are run with 10 repetitions each, and every curve is plotted against the CER actually achieved.
 
 \section{Experiments}
 \label{sec:experiments}
 
 \begin{enumerate}
 \item \emph{Propagation (RQ1).} Medicine names are corrupted at each CER level, passed through Stages N and S, and scored.
-\item \emph{Decomposition (RQ2).} Four runs cross correct or corrupted names with an exact lookup that knows every brand's true generics (``gold N'') or the real normaliser. Failure is $1-\text{SWR}$; R-only failure uses corrupted names with gold N, N-only failure uses correct names with the real normaliser, and the interaction term is the combined failure minus the sum of the two.
+\item \emph{Decomposition (RQ2).} Four runs cross correct or corrupted names with an exact lookup that knows every brand's true generics (``gold N'') or the real normaliser. Failure is $1-\text{SWR}$; R-only failure uses corrupted names with gold N, N-only failure uses correct names with the real normaliser, and the interaction term is the combined failure minus the sum of the two. With correct names $y$, corrupted names $\tilde{y}$, gold N written $N^{*}$ and the real normaliser $N$:
+\begin{equation}
+\begin{aligned}
+F_R &= 1 - \text{SWR}(\tilde{y}, N^{*}), & F_N &= 1 - \text{SWR}(y, N),\\
+F_{RN} &= 1 - \text{SWR}(\tilde{y}, N), & I &= F_{RN} - F_R - F_N.
+\end{aligned}
+\label{eq:decomp}
+\end{equation}
 \item \emph{Control.} Either only medicine names or only non-medicine words are corrupted, and the character accuracy of the whole line is compared with SWR.
-\item \emph{Which names fail (RQ3).} At 5\% and 10\% CER, a logistic regression models each name's failure from its length, the number of catalogue brands within two edits, and CER.
+\item \emph{Which names fail (RQ3).} At 5\% and 10\% CER, a logistic regression models each name's failure from its length, the number of catalogue brands within two edits, and CER (Equation~\eqref{eq:logit}).
+\item \emph{Look-alike names.} Every pair of the catalogue's brands is compared with the similarity of Equation~\eqref{eq:sim}. A brand $b$ has a look-alike that is a different drug when
+\begin{equation}
+\exists\, b' \in \mathcal{B} \setminus \{b\} :\ s(b, b') \ge 0.85 \ \text{ and } \ k(b') \neq k(b),
+\label{eq:lookalike}
+\end{equation}
+where $k(b)$ is the set of words in the brand's generic after salt words are removed. The share of such brands is reported, and likewise for look-alikes from a different therapeutic system.
 \item \emph{Real reader.} Gemini read a seeded random sample of 600 RxHandBD crops whose label is a catalogue brand. The readings are passed through Stage N, used as an error model, and substituted into simulated prescriptions so that the screen runs on real errors.
 \item \emph{Normalisers.} The three normalisers are compared on Gemini's 600 readings, on the 136 readings that played no part in tuning, and on the real pages.
 \end{enumerate}
@@ -207,7 +328,33 @@ Recognition error is simulated by editing medicine names at a target character e
 
 Every boxed line of the 200-page set was cropped (1,086 crops). Claude read all of them; Gemini read the first 498 crops, covering 84 pages, before its free-tier run stopped. Both readings pass through Stages N and S unchanged.
 
-The pages carry no transcription, so a reference was built from the pharmacist's review. For 43 pages he checked each machine reading against the page image (Part A of the review). Names he confirmed keep that reading, names he corrected take his correction, and unclear names are left out. The resulting 237 verified names on 43 pages are the reference for the real pages. Because the pharmacist saw Claude's reading while checking, the reference may lean towards it; it is therefore used to score Gemini and the normalisers, and Claude's agreement with it is reported only as a check.
+The pages carry no transcription, so a reference was built from the pharmacist's review. For 43 pages he checked each machine reading against the page image (Part A of the review). Names he confirmed keep that reading, names he corrected take his correction, and unclear names are left out. The resulting 237 verified names on 43 pages are the reference for the real pages. Because the pharmacist checked Claude's readings rather than transcribing the pages from scratch, Claude's agreement with this reference is not used as a measure of Claude's accuracy; the two readers are compared instead on crops with known labels (Section~\ref{sec:res-claude}). The reference is used to score Gemini and the normalisers.
+
+The pharmacist verified \emph{names}, not generics. To produce reference interaction alerts, the verified names must still be mapped to generics, and no independent mapping was available, so the main analysis maps them with the improved normaliser (v2), which covers the most names. Because one of the compared normalisers then also defines the reference, the comparison between normalisers on real pages is circular. As a sensitivity check, the reference is rebuilt with the plain normaliser and every result is reported under both references (Section~\ref{sec:res-pages}). A reference whose generics are assigned by a pharmacist, independently of any normaliser, is left to future work. Figure~\ref{fig:flow} shows how the real-page sample was formed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  bx/.style={rectangle, rounded corners=3pt, draw, align=center, text width=5.6cm, minimum height=0.85cm, font=\footnotesize, fill=gray!8},
+  ex/.style={rectangle, rounded corners=3pt, draw, dashed, align=center, text width=4.6cm, minimum height=0.85cm, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[bx] (a) at (0,0) {200 prescription pages\\1,086 boxed lines};
+\node[bx] (b) at (0,-1.5) {1,017 medicine lines};
+\node[ex] (bx) at (6.6,-1.5) {69 non-medicine orders (diet, fluids, suction)};
+\node[bx] (c) at (0,-3.0) {43 pages reviewed by the pharmacist\\241 names checked};
+\node[ex] (cx) at (6.6,-3.0) {157 pages not reviewed};
+\node[bx] (d) at (0,-4.5) {237 verified names on 43 pages};
+\node[ex] (dx) at (6.6,-4.5) {3 marked unclear; 1 misread without a correction};
+\node[bx] (e) at (0,-6.0) {39 pages also read by Gemini\\223 verified names, 221 read by Gemini};
+\node[ex] (ex1) at (6.6,-6.0) {3 pages not reached by Gemini (run stopped after 84 pages); 1 page with no mappable name};
+\node[bx] (f) at (0,-7.6) {173 names the reference normaliser maps\\44 graded interaction alerts, 11 Major};
+\node[ex] (fx) at (6.6,-7.6) {48 names with no generic (missing brands, fluids)};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+\draw[arr,gray] (b) -- (bx); \draw[arr,gray] (c) -- (cx); \draw[arr,gray] (d) -- (dx); \draw[arr,gray] (e) -- (ex1); \draw[arr,gray] (f) -- (fx);
+\end{tikzpicture}
+\caption[Real-page sample flow]{Real-page sample flow. Steps from the 200 pages to the 39 prescriptions screened. Dashed boxes are what each step leaves out. Counts of alerts use the main (v2-mapped) reference.}
+\label{fig:flow}
+\end{figure}
 
 \section{Expert Review}
 \label{sec:method-expert}
@@ -220,7 +367,7 @@ A pharmacist from the Department of Pharmaceutical Sciences, North South Univers
 \item \emph{Brand check:} whether each gold brand is on the market and its generic is right.
 \item \emph{Unknown pairs:} whether 40 DDInter pairs graded Unknown matter clinically.
 \end{enumerate}
-For each misread, the pharmacist judged whether a human reader could plausibly make the same error and rated the \emph{potential} harm on a 0--4 scale (0 none, 1 minor, 2 needs monitoring or a change of treatment, 3 serious, 4 potentially life-threatening), following Dean and Barber's method of scoring how serious an error could be without patient outcome data \cite{deanbarber1999}. Each misread received a score for a typical patient and a worst-case score; a rater could answer ``not assessable''. Harm scores entered for correctly read names are not used. Appendix~\ref{app:form} lists the questions.
+For each misread, the pharmacist judged whether a human reader could plausibly make the same error and rated the \emph{potential} harm on a 0--4 scale (Table~\ref{tab:harmscale}; 0 none, 1 minor, 2 needs monitoring or a change of treatment, 3 serious, 4 potentially life-threatening), adapted from Dean and Barber's method of scoring how serious an error could be without patient outcome data \cite{deanbarber1999}. Their validated method uses a 0--10 scale and several raters; the simpler 0--4 scale and single rater used here have not been validated, so the harm scores are exploratory. Each misread received a score for a typical patient and a worst-case score; a rater could answer ``not assessable''. Harm scores entered for correctly read names are not used. Appendix~\ref{app:form} lists the questions.
 
 \section{Evaluation Metrics}
 \label{sec:method-metrics}
@@ -237,11 +384,78 @@ Recall treats every interaction alike, but missing a Major interaction matters m
 \begin{equation}
 \text{SWR} = \frac{\sum_{a \in R \cap P} w(a)}{\sum_{a \in R} w(a)}, \qquad w(a) = \begin{cases} 3 & \text{Major} \\ 2 & \text{Moderate} \\ 1 & \text{Minor.} \end{cases}
 \end{equation}
-Major-interaction recall, $|R_{\text{Major}} \cap P| / |R_{\text{Major}}|$, is reported on its own. Reading quality is measured by the character error rate,
+Major-interaction recall is reported on its own, because a missed Major interaction is the most dangerous failure:
 \begin{equation}
-\text{CER} = \frac{S + D + I}{N},
+\text{Major recall} = \frac{|R_{\text{Major}} \cap P|}{|R_{\text{Major}}|}.
+\label{eq:major}
 \end{equation}
-where $S$, $D$ and $I$ are the substitutions, deletions and insertions needed to turn the reading into the correct name and $N$ is the number of characters in the correct name; exact match is the share of names read letter for letter. At the name level, each reading is classed as \emph{correct} (same generics as the reference), \emph{dropped or flagged} (no automatic match), or \emph{wrong drug} (a different generic). Uncertainty is shown as 95\% intervals over the 10 repetitions and, for the main figures, by a bootstrap over prescriptions (1,000 resamples).
+Reading quality is measured by the character error rate,
+\begin{equation}
+\text{CER} = \frac{S + D + I}{|y|},
+\end{equation}
+where $S$, $D$ and $I$ are the substitutions, deletions and insertions needed to turn the reading into the correct name and $|y|$ is the number of characters in the correct name $y$; $S + D + I$ is the Levenshtein distance $d(y, \hat{y})$ between $y$ and the reading $\hat{y}$. Over a set of $n$ names, CER is pooled over characters, and exact match (EM) is the share of names read letter for letter:
+\begin{equation}
+\text{CER} = \frac{\sum_{i=1}^{n} d(y_i, \hat{y}_i)}{\sum_{i=1}^{n} |y_i|}, \qquad
+\text{EM} = \frac{1}{n} \sum_{i=1}^{n} \mathbf{1}\bigl[\hat{y}_i = y_i\bigr],
+\label{eq:em}
+\end{equation}
+where $\mathbf{1}[\cdot]$ is 1 when the condition holds and 0 otherwise. The CER plotted in the propagation figures is this pooled CER of the corrupted names. At the name level, each reading is classed as \emph{correct} (same generics as the reference), \emph{dropped or flagged} (no automatic match), or \emph{wrong drug} (a different generic).
+With $N(\hat{y}_i)$ the generics the normaliser returns for reading $\hat{y}_i$ ($\emptyset$ when it drops or flags the name), the three name-level rates are
+\begin{equation}
+\begin{aligned}
+r_{\text{correct}} &= \frac{1}{n} \sum_{i} \mathbf{1}\bigl[N(\hat{y}_i) = g(y_i)\bigr], \qquad
+r_{\text{wrong}} = \frac{1}{n} \sum_{i} \mathbf{1}\bigl[N(\hat{y}_i) \notin \{g(y_i), \emptyset\}\bigr],\\
+r_{\text{flag}} &= 1 - r_{\text{correct}} - r_{\text{wrong}}.
+\end{aligned}
+\label{eq:rates}
+\end{equation}
+
+\section{Statistical Analysis}
+\label{sec:method-stats}
+
+\emph{Repetitions.} Each simulated setting is run 10 times with different seeds. A result is reported as the mean $\bar{m}$ of the 10 runs with the 95\% interval $\bar{m} \pm 1.96\, s / \sqrt{10}$, where $s$ is the standard deviation over runs.
+
+\emph{Bootstrap.} For the main figures, the prescriptions of one repetition are also resampled with replacement $B = 1{,}000$ times. If $\hat{\theta}^{*}_{b}$ is the metric on the $b$-th resample, the 95\% percentile interval is
+\begin{equation}
+\bigl[\, \hat{\theta}^{*}_{(2.5)},\ \hat{\theta}^{*}_{(97.5)} \,\bigr],
+\label{eq:boot}
+\end{equation}
+the 2.5th and 97.5th percentiles of the $B$ values. Because it uses one repetition, its point estimates differ slightly from the 10-repetition means.
+
+\emph{Slope of the error curve.} SWR is regressed on the achieved CER over the $K = 12$ error levels by ordinary least squares, with both in percent:
+\begin{equation}
+\text{SWR}_k = \beta_0 + \beta_1\, \text{CER}_k + \varepsilon_k, \qquad
+\hat{\beta}_1 = \frac{\sum_{k} (x_k - \bar{x})(y_k - \bar{y})}{\sum_{k} (x_k - \bar{x})^2},
+\label{eq:slope}
+\end{equation}
+where $x_k$ and $y_k$ are the CER and SWR at level $k$. The slope $\hat{\beta}_1$ is the change in SWR, in points, for each percentage point of CER. Its 95\% interval is $\hat{\beta}_1 \pm t_{0.975,\,K-2}\, \mathrm{SE}(\hat{\beta}_1)$, with
+\begin{equation}
+\mathrm{SE}(\hat{\beta}_1) = \sqrt{\frac{\sum_{k} \hat{\varepsilon}_k^{\,2} / (K - 2)}{\sum_{k} (x_k - \bar{x})^2}}, \qquad
+R^2 = 1 - \frac{\sum_{k} \hat{\varepsilon}_k^{\,2}}{\sum_{k} (y_k - \bar{y})^2}.
+\label{eq:se}
+\end{equation}
+Curvature is checked by adding a term $\beta_2\, \text{CER}_k^2$ and comparing the residual sums of squares.
+
+\emph{Logistic regression of name failure.} For RQ3, the probability $p_i$ that name $i$ is not resolved to its correct generic (dropped or matched to another drug) is modelled as
+\begin{equation}
+\log \frac{p_i}{1 - p_i} = \beta_0 + \beta_1\, \ell_i + \beta_2 \log(1 + n_i) + \beta_3\, c_i,
+\label{eq:logit}
+\end{equation}
+where $\ell_i$ is the length of the name in characters, $n_i$ the number of catalogue brands within a Levenshtein distance of two, and $c_i$ the target CER. The model is fitted by maximum likelihood with statsmodels. The odds ratio $e^{\beta_j}$ is the factor by which the odds of failure change when that term rises by one unit.
+
+\emph{Paired comparisons.} Two normalisers, or two readers, applied to the same items are compared with the exact McNemar test. If $b$ items are wrong only under the first method and $c$ only under the second, each of these $b + c$ discordant items is equally likely to fall either way when the methods are equally good, so
+\begin{equation}
+p = \min\Bigl\{1,\ 2 \sum_{i=0}^{\min(b, c)} \binom{b + c}{i} \Bigl(\frac{1}{2}\Bigr)^{b + c}\Bigr\}.
+\label{eq:mcnemar}
+\end{equation}
+For example, 4 discordant items all in one direction give $p = 2 \times 0.5^{4} = 0.125$. Items on which the two methods agree do not affect the test.
+
+\emph{Intervals for proportions.} For a proportion $\hat{p} = k/n$ from a small sample, such as Major recall on the real pages, the 95\% Wilson score interval is
+\begin{equation}
+\frac{\hat{p} + \dfrac{z^2}{2n} \pm z \sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n} + \dfrac{z^2}{4n^2}}}{1 + \dfrac{z^2}{n}}, \qquad z = 1.96,
+\label{eq:wilson}
+\end{equation}
+which stays between 0 and 1 even when $\hat{p} = 1$; for 11 of 11 it gives 74--100\%.
 
 \section{Implementation Environment}
 
@@ -250,3 +464,5 @@ The pipeline and experiments are written in Python and published at \url{https:/
 \section{Ethical Considerations}
 
 All data are public and de-identified, and no patient or prescriber is identified. Prescription images are shown to the reviewing pharmacist only through an unlisted link that is withdrawn after the review, and are otherwise cited by their published identifiers. Machine readings are research output and are never used for dispensing.
+
+Cropped images from the two public datasets were sent to two commercial AI services for reading: Google's Gemini API, on its free tier, and Anthropic's Claude. Under free-tier terms, submitted content may be used by the provider to improve its services; this was accepted only because the images are already public and de-identified, and no other data were sent. The pharmacist took part voluntarily, reviewed only these public images, and is named in the acknowledgements. The use of AI tools in preparing this thesis is disclosed in the acknowledgements.
