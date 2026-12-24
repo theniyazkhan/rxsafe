@@ -1,0 +1,8 @@
+# Kept on GitHub but left out of release archives (and so out of the permanent Zenodo copy):
+# the thesis, the working drafts of the paper, and internal notes and review comments.
+docs/thesis export-ignore
+docs/journal/manuscript export-ignore
+docs/review export-ignore
+docs/log export-ignore
+docs/meetings export-ignore
+docs/progress export-ignore

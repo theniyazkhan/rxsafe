@@ -1,7 +1,7 @@
 {
   "title": "RxSafe: code and data for a study of reading and drug-name matching errors in drug-interaction screening of handwritten prescriptions",
   "upload_type": "software",
-  "description": "Code, configuration, AI readings, pharmacist review answers and result tables for the study \"How reading and drug-name matching errors affect automated drug-interaction screening of handwritten prescriptions in Bangladesh\". The pipeline reads a cropped handwritten medicine name, maps the brand to its generic compounds and screens each prescription against DDInter; the experiments measure how reading and normalisation errors change severity-weighted interaction recall.",
+  "description": "Code, configuration, AI readings, pharmacist review answers and result tables for the study \"How reading and drug-name matching errors affect automated drug-interaction screening of handwritten prescriptions in Bangladesh\". The pipeline reads a cropped handwritten medicine name, maps the brand to its generic compounds and screens each prescription against DDInter; the experiments measure how reading and normalisation errors change severity-weighted interaction recall. The code and the data made for this study are under the MIT licence. The included copies of third-party data keep their own terms (DDInter: CC BY-NC-SA 4.0); see NOTICE.md.",
   "creators": [
     {
       "name": "Khan, Niyaz Ahmad",

@@ -24,6 +24,7 @@ Corresponding author: Niyaz Ahmad Khan (ORCID 0009-0006-9791-9735).
 
 | Date | Work | Result |
 |---|---|---|
+| 2026-12-25 | Release 1.0.0 prepared for Zenodo | DDInter licence (CC BY-NC-SA 4.0) named in NOTICE.md; thesis, draft paper and internal notes left out of the archive (they stay on GitHub); corresponding author email updated |
 | 2026-12-24 | v4 checked against the full PLOS ONE guidelines, template 3.6 and published PLOS ONE papers | Template lines updated; journal abbreviations, p-value format, significance level and software versions added; rINN drug names; four PLOS ONE papers cited; full regression results as S2 Table |
 | 2026-12-24 | Regression corrected (`name_models` in `src/journal_analyses.py`) | Standard errors now clustered by brand. Pool B: look-alike neighbours do not clearly raise overall failure (OR 1.07, p = 0.067; the thesis gave p < 0.001), but do raise the odds of becoming a different drug (OR 1.94, 95% CI 1.58-2.38) |
 | 2026-12-24 | Manuscript v4 for PLOS ONE | New plain title; Author summary removed; AI-tool disclosure moved to its own Methods section (PLOS rule); ethics statement reworded; references before supporting information; supporting files split and named S1_Table to S1_Appendix; handwriting samples credited to RxHandBD (MIT) |
