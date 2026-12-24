@@ -35,7 +35,7 @@ exclusion count here, and email the dataset authors.
 - Stored at: `data/raw/rxhandbd/`
 - Used in: Weeks 4-5 (recognition training and evaluation)
 - Owner from Week 4: Niyaz
-- Licence checked: ____________
+- Licence checked: MIT (Zenodo record, 24 December 2026)
 
 NOTE: use their existing 80/20 split. Do not make our own.
 

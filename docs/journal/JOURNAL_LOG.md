@@ -1,8 +1,8 @@
 # Journal version: work log
 
-Target: PLOS Digital Health (Q1; open access, fee waived for Research4Life Group A).
-Backups: International Journal of Medical Informatics (Q1), Health Informatics Journal (Q2),
-Health Science Reports (Q2). All four are free for the authors.
+Target: PLOS ONE (recommended by the supervisor, 24 December 2026; open access, fee waived for
+Research4Life Group A if requested at submission).
+Backups: PLOS Digital Health, International Journal of Medical Informatics, Health Informatics Journal.
 
 Authors: Niyaz Ahmad Khan, Eshrath Jahan Esha, Md. Tanvir Haider Rabby, Ruhul Amin.
 Corresponding author: Niyaz Ahmad Khan (ORCID 0009-0006-9791-9735).
@@ -24,6 +24,8 @@ Corresponding author: Niyaz Ahmad Khan (ORCID 0009-0006-9791-9735).
 
 | Date | Work | Result |
 |---|---|---|
+| 2026-12-24 | Manuscript v4 for PLOS ONE | New plain title; Author summary removed; AI-tool disclosure moved to its own Methods section (PLOS rule); ethics statement reworded; references before supporting information; supporting files split and named S1_Table to S1_Appendix; handwriting samples credited to RxHandBD (MIT) |
+| 2026-12-24 | Data sharing | PLOS does not accept access controlled only by an author; code and data stay public on GitHub, with a Zenodo DOI to come |
 | 2026-12-22 | Two new analyses | Weight sensitivity: pool B slope -3.91 (equal 1/1/1), -3.92 (main 3/2/1), -3.93 (steep 9/3/1); real-page SWR 0.70 / 0.76 / 0.83 with plain matching (main reference). Baseline matchers at 69.7% correct: Levenshtein 2.2% wrong drugs, Jaro-Winkler 4.6%, Indel 5.2%, phonetic 14.4%. Safety-aware rules on Levenshtein: 71.8% correct, 1.8% wrong (held-out 88 correct, 1 wrong). Added to draft v3 as exploratory |
 | 2026-12-22 | Pharmacist tasks emailed | Task A: generics for the 237 verified names (independent reference). Task B: 44 more pages read by Gemini (254 lines). Reply requested around 5 January 2027 |
 | 2026-12-22 | Ethics letter drafted | For the CSE department to issue; manuscript statement waits for it |

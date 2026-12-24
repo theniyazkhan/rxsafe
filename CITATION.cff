@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
-title: "RxSafe: code and data for \"From ink to alert\""
+title: "RxSafe: code and data for a study of reading and drug-name matching errors in drug-interaction screening of handwritten prescriptions"
 type: software
 authors:
   - family-names: Khan

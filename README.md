@@ -128,7 +128,7 @@ python -m src.recognize run                                                # pag
 - Thesis v10 revised for all reviewer comments (`docs/review/`), one reviewer cleared.
 - Final copy v10.6 (18 December 2026): statistics (`src/thesis_stats.py`), method formulas,
   reference-sensitivity check and two added charts (`src/thesis_figures.py`); 59 pages.
-- Journal version for PLOS Digital Health in progress (`docs/journal/`): manuscript draft v3
+- Journal version for PLOS ONE in progress (`docs/journal/`): manuscript draft v4
   with two new analyses (`src/journal_analyses.py`). Work log: `docs/journal/JOURNAL_LOG.md`.
 
 ## Limitations
