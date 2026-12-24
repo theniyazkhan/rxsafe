@@ -33,7 +33,38 @@ Dates & 10--14 December 2026 & 10--14 December 2026\\ \hline
 \end{tabular}
 
 \newpage
-\section*{S2 Table. Baseline name matchers on Gemini's readings.}
+\section*{S2 Table. Logistic models of which names fail.}
+Names corrupted at 5\% and 10\% target CER. Standard errors are clustered by brand because each brand was corrupted many times.
+
+{\small\begin{tabular}{|p{2.35in}|r|r|r|r|c|}
+\hline
+\textbf{Term} & \textbf{Coefficient} & \textbf{SE} & \textbf{z} & \textbf{p} & \textbf{Odds ratio (95\% CI)}\\ \hline
+\multicolumn{6}{|l|}{\textit{Pool A: name fails to resolve to the correct generic (24,971 of 49,940 names, 128 brands)}}\\ \hline
+Intercept & $0.268$ & 1.505 & $0.18$ & 0.859 & --\\ \hline
+Name length (per character) & $0.125$ & 0.176 & $0.71$ & 0.477 & 1.13 (0.80--1.60)\\ \hline
+$\log(1+n)$, $n$ neighbours within two edits & $0.072$ & 0.199 & $0.36$ & 0.717 & 1.08 (0.73--1.59)\\ \hline
+CER (per percentage point) & $0.091$ & 0.009 & $9.99$ & $<0.001$ & 1.10 (1.08--1.12)\\ \hline
+Brand is in the catalogue & $-2.956$ & 0.364 & $-8.13$ & $<0.001$ & 0.05 (0.03--0.11)\\ \hline
+\multicolumn{6}{|l|}{\textit{Pool A: name resolves to a different drug (7,436 of 49,940 names, 128 brands)}}\\ \hline
+Intercept & $-4.203$ & 2.045 & $-2.05$ & 0.040 & --\\ \hline
+Name length (per character) & $0.352$ & 0.225 & $1.57$ & 0.118 & 1.42 (0.92--2.21)\\ \hline
+$\log(1+n)$, $n$ neighbours within two edits & $0.393$ & 0.295 & $1.33$ & 0.183 & 1.48 (0.83--2.64)\\ \hline
+CER (per percentage point) & $-0.024$ & 0.008 & $-2.97$ & 0.003 & 0.98 (0.96--0.99)\\ \hline
+Brand is in the catalogue & $-0.836$ & 0.396 & $-2.11$ & 0.035 & 0.43 (0.20--0.94)\\ \hline
+\multicolumn{6}{|l|}{\textit{Pool B: name fails to resolve to the correct generic (7,787 of 52,180 names, 300 brands)}}\\ \hline
+Intercept & $-2.283$ & 0.182 & $-12.57$ & $<0.001$ & --\\ \hline
+Name length (per character) & $-0.153$ & 0.017 & $-8.76$ & $<0.001$ & 0.86 (0.83--0.89)\\ \hline
+$\log(1+n)$, $n$ neighbours within two edits & $0.064$ & 0.035 & $1.83$ & 0.067 & 1.07 (0.995--1.14)\\ \hline
+CER (per percentage point) & $0.196$ & 0.006 & $33.38$ & $<0.001$ & 1.22 (1.20--1.23)\\ \hline
+\multicolumn{6}{|l|}{\textit{Pool B: name resolves to a different drug (767 of 52,180 names, 300 brands)}}\\ \hline
+Intercept & $-6.203$ & 0.497 & $-12.48$ & $<0.001$ & --\\ \hline
+Name length (per character) & $-0.035$ & 0.040 & $-0.87$ & 0.383 & 0.97 (0.89--1.04)\\ \hline
+$\log(1+n)$, $n$ neighbours within two edits & $0.663$ & 0.104 & $6.38$ & $<0.001$ & 1.94 (1.58--2.38)\\ \hline
+CER (per percentage point) & $0.117$ & 0.014 & $8.25$ & $<0.001$ & 1.12 (1.09--1.16)\\ \hline
+\end{tabular}}
+
+\newpage
+\section*{S3 Table. Baseline name matchers on Gemini's readings.}
 Every matcher accepts exact brand matches first. Thresholds were chosen on the first 464 readings as the one with the fewest wrong drugs among those at least as correct there as the safety-aware normaliser (72.2\%); the last 136 readings were held out. The plain normaliser is the Indel row at 0.85.
 
 {\small\begin{tabular}{|p{1.45in}|*{6}{>{\centering\arraybackslash}p{0.62in}|}}
@@ -50,7 +81,7 @@ Safety-aware rules, Levenshtein & see note & 71.8\% & 1.8\% & 26.3\% & -- & 88 /
 Note: the Levenshtein version uses threshold 0.82, acceptance score 0.84, rival margin 0.06 and short-name limit 4, chosen on the tuning readings by the same rule. Percentages are of all 600 readings; ``Wrong at 69.7\% correct'' is interpolated along each matcher's threshold curve.
 
 \newpage
-\section*{S3 Table. Interactions on one real page.}
+\section*{S4 Table. Interactions on one real page.}
 The pharmacist's judgement of the interactions on one prescription page, compared with the alerts raised by Stage S from DDInter.
 
 \begin{tabular}{|l|l|l|}

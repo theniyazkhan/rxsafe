@@ -1,4 +1,4 @@
-"""Two analyses added for the journal version (December 2026).
+"""Analyses added for the journal version (December 2026).
 
 1. Severity-weight sensitivity. The main metric, severity-weighted recall (SWR),
    weights a missed Major / Moderate / Minor interaction 3 / 2 / 1. Reviewers may
@@ -17,9 +17,12 @@
    normaliser's share of correct automatic matches there, and tested on the 136
    held-out readings.
 
+3. Name-level logistic models with standard errors clustered by brand, because
+   each brand is corrupted many times and its rows are not independent.
+
     python -m src.journal_analyses
 
-Writes results/tables/journal_weights.json, journal_weights_curve.csv,
+Writes results/tables/journal_name_models.csv, journal_weights.json, journal_weights_curve.csv,
 journal_baselines.json and journal_baselines_curve.csv.
 """
 
@@ -271,8 +274,43 @@ def safe_levenshtein() -> dict:
     return out
 
 
+# ----------------------------------------------------------------------------
+# 3. Which names fail: logistic models with standard errors clustered by brand
+# ----------------------------------------------------------------------------
+
+def name_models() -> pd.DataFrame:
+    """The same brand is corrupted many times, so its rows are not independent.
+    Refit the thesis model (fail) and add one for resolving to a different drug
+    (substituted), with cluster-robust standard errors by brand."""
+    import glob
+
+    import statsmodels.formula.api as smf
+    rows = []
+    for pool in "AB":
+        run = sorted(glob.glob(f"results/runs/*_drugs_{pool}"))[-1]
+        d = pd.read_csv(f"{run}/drugs.csv", keep_default_na=False).merge(
+            pd.read_csv(f"{run}/neighbourhood.csv"), on="gold_brand", how="left")
+        d["fail"] = (d.outcome != "correct").astype(int)
+        d["substituted"] = (d.outcome == "substituted").astype(int)
+        d["log_neighbours"] = np.log1p(d.neighbours_d2)
+        d["cer_points"] = d.target_cer.astype(float) * 100
+        d["in_catalogue"] = d["in_catalogue"].astype(int)
+        terms = "name_len + log_neighbours + cer_points" + (" + in_catalogue" if d.in_catalogue.nunique() > 1 else "")
+        groups = d.gold_brand.astype("category").cat.codes
+        for y in ("fail", "substituted"):
+            m = smf.logit(f"{y} ~ {terms}", data=d).fit(disp=0, cov_type="cluster", cov_kwds={"groups": groups})
+            ci = m.conf_int()
+            for k in m.params.index:
+                rows.append({"pool": pool, "outcome": y, "term": k, "n": len(d), "brands": d.gold_brand.nunique(),
+                             "events": int(d[y].sum()), "coef": m.params[k], "cluster_se": m.bse[k], "z": m.tvalues[k],
+                             "p": m.pvalues[k], "odds_ratio": np.exp(m.params[k]),
+                             "or_lo": np.exp(ci.loc[k, 0]), "or_hi": np.exp(ci.loc[k, 1])})
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     cfg = yaml.safe_load(open("config.yaml"))
+    name_models().to_csv("results/tables/journal_name_models.csv", index=False)
     sim = weights_simulated(cfg)
     sim.to_csv("results/tables/journal_weights_curve.csv", index=False)
     agg = sim.groupby(["pool", "target_cer"]).mean(numeric_only=True).reset_index()

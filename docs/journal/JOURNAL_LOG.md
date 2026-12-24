@@ -12,10 +12,10 @@ Corresponding author: Niyaz Ahmad Khan (ORCID 0009-0006-9791-9735).
 | Path | What |
 |---|---|
 | `manuscript/manuscript.tex` | Manuscript source, PLOS LaTeX template (build notes at the top) |
-| `manuscript/supporting_information.tex` | S1 to S3 Table and S1 Appendix |
+| `manuscript/supporting_information.tex` | S1 to S4 Table and S1 Appendix |
 | `manuscript/figures/` | Fig1 to Fig8 and S1 to S3 Fig (PNG; TIFF copies are made for submission) |
 | `manuscript/*_review_copy.pdf` | Draft with figures in place, for reading |
-| `../../src/journal_analyses.py` | Severity-weight sensitivity and baseline name matchers |
+| `../../src/journal_analyses.py` | Severity-weight sensitivity, baseline name matchers, clustered name-level models |
 | `../../src/journal_figures.py` | S3 Fig |
 | `../../results/tables/journal_*.json, *.csv` | Results of the two analyses |
 | `../pharmacist/journal_tasks_Dec2026.xlsx` | Blank workbook sent to the pharmacist co-author |
@@ -24,6 +24,8 @@ Corresponding author: Niyaz Ahmad Khan (ORCID 0009-0006-9791-9735).
 
 | Date | Work | Result |
 |---|---|---|
+| 2026-12-24 | v4 checked against the full PLOS ONE guidelines, template 3.6 and published PLOS ONE papers | Template lines updated; journal abbreviations, p-value format, significance level and software versions added; rINN drug names; four PLOS ONE papers cited; full regression results as S2 Table |
+| 2026-12-24 | Regression corrected (`name_models` in `src/journal_analyses.py`) | Standard errors now clustered by brand. Pool B: look-alike neighbours do not clearly raise overall failure (OR 1.07, p = 0.067; the thesis gave p < 0.001), but do raise the odds of becoming a different drug (OR 1.94, 95% CI 1.58-2.38) |
 | 2026-12-24 | Manuscript v4 for PLOS ONE | New plain title; Author summary removed; AI-tool disclosure moved to its own Methods section (PLOS rule); ethics statement reworded; references before supporting information; supporting files split and named S1_Table to S1_Appendix; handwriting samples credited to RxHandBD (MIT) |
 | 2026-12-24 | Data sharing | PLOS does not accept access controlled only by an author; code and data stay public on GitHub, with a Zenodo DOI to come |
 | 2026-12-22 | Two new analyses | Weight sensitivity: pool B slope -3.91 (equal 1/1/1), -3.92 (main 3/2/1), -3.93 (steep 9/3/1); real-page SWR 0.70 / 0.76 / 0.83 with plain matching (main reference). Baseline matchers at 69.7% correct: Levenshtein 2.2% wrong drugs, Jaro-Winkler 4.6%, Indel 5.2%, phonetic 14.4%. Safety-aware rules on Levenshtein: 71.8% correct, 1.8% wrong (held-out 88 correct, 1 wrong). Added to draft v3 as exploratory |
